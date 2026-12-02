@@ -4150,13 +4150,13 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
   /* ---------- commandes vocales ---------- */
   /* vocabulaire des commandes : variantes françaises, anglaises et erreurs de reconnaissance fréquentes */
   var MIC_BALL={
-    1:'red reds read reed rid rad rouge rouges rouj rooge ruge rouche rousse rouje rouches rush',
-    2:'yellow yellows yelow yello jello yella yeller yellah ellow yelo jaune jaunes jone jaun jonne jaunne jeune zone',
-    3:'green greens grin screen gream gren grean greene vert verte verts ver verre vair',
+    1:'red reds read reed rid rad rade raid rede rhett ride right bread rat rouge rouges rouj rooge ruge rouche rousse rouje rouches rush',
+    2:'yellow yellows yelow yello jello yella yeller yellah ellow yelo hello ielo iello yellowe jaune jaunes jone jaun jonne jaunne jeune zone',
+    3:'green greens grin grain grien screen gream gren grean greene vert verte verts ver verre vair',
     4:'brown browns braun brawn bran brow brownie crown marron marrons maron marront maronne maro brun',
     5:'blue blew blu bloo glue clue blow lou bleu bleue bleus ble',
     6:'pink pinks pinque pinch ping pinc pinked rose roses roze ros rause',
-    7:'black blacks blak blac block blank plaque back noir noire noirs noi noirre nouar'};
+    7:'black blacks blak blac blake plack block blank plaque blague back noir noire noirs noi noirre nouar'};
   var MIC_NUMW={4:'quatre four for fore 4',5:'cinq five 5',6:'six cis 6',7:'sept seven set 7'};
   var MIC_PHR={
     FMISS:'foul and a miss|fall and a miss|full and a miss|fool and a miss|foul and amiss|foul in a miss|foul an a miss|foul and a mess|foul and a missed|foul and missed|foul and a mist|faute et manquer|faute et manquer|faute et manque|faute en manque|faute et manquees|faute et manques|fote et manque|faute et ratee|foul and the miss|foul and miss|foul a miss|foul miss|faute et manque|faute et manquee|faute et rate|faute manque|faute manquee',
@@ -4192,8 +4192,52 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
       if(w.length<5||MIC_MAP[w]||MIC_WORDS[w])return w;
       var best=null,bd=9;
       MIC_FUZ.forEach(function(k){var d=lev(w,k);if(d<bd){bd=d;best=k;}});
+      if(best&&w.charAt(0)!==best.charAt(0)&&w.length<7)return w;
       return best&&bd<=(w.length>=8?2:1)?best:w;
     }).join(' ');
+  }
+  /* clé phonétique approximative (français + anglais) : « yello », « ielo », « yellow » → même clé */
+  function pkey(w){
+    var k=String(w).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+    k=k.replace(/ph/g,'f').replace(/ck|q(u)?/g,'k').replace(/dg|sch|sh|ch|tch/g,'z').replace(/j/g,'z').replace(/g(?=[eiy])/g,'z')
+       .replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/x/g,'ks').replace(/w/g,'u').replace(/^y/,'i').replace(/y/g,'i')
+       .replace(/oi/g,'ua').replace(/eau|au|aw|ow|oa/g,'o').replace(/ou|oo|eu|ue|ew|ui/g,'u').replace(/ai|ei|ay|ey/g,'e')
+       .replace(/(.)\1+/g,'$1').replace(/(?!^)[aeiouh]+$/,function(m){return m.length&&/^[eh]+$/.test(m)?'':m;})
+       .replace(/h$/,'').replace(/[std]$/,'').replace(/e$/,'');
+    return k;
+  }
+  var MIC_PH_WORDS={B1:'red rouge',B2:'yellow jaune',B3:'green vert',B4:'brown marron',B5:'blue bleu',B6:'pink rose',B7:'black noir',FOUL:'foul faute'};
+  var MIC_PH=[];
+  Object.keys(MIC_PH_WORDS).forEach(function(c){MIC_PH_WORDS[c].split(' ').forEach(function(w){MIC_PH.push({w:w,c:c,k:pkey(w)});});});
+  function micPhonTok(w){
+    var k=pkey(w);if(k.length<2)return null;
+    var best=null,bd=9,second=9;
+    MIC_PH.forEach(function(e){
+      var d=lev(k,e.k);
+      if(d<bd){if(best&&best.c!==e.c)second=bd;bd=d;best=e;}
+      else if(e.c!==(best&&best.c)&&d<second)second=d;
+    });
+    if(!best)return null;
+    /* clés courtes : correspondance exacte ; sinon 1 faute tolérée (2 si clé longue) avec la même initiale */
+    var lim=best.k.length>=6?2:(best.k.length>=4?1:0);
+    if(bd>0&&(k.length<4||k.charAt(0)!==best.k.charAt(0)))return null;
+    if(bd>lim||second<=bd)return null;
+    return best.w;
+  }
+  function micPhon(t){
+    var ws=t.split(' '),out=[],i,known=function(x){return MIC_MAP[x]||MIC_WORDS[x];};
+    var names={};[0,1].forEach(function(n){micNorm(S.seats[n]).split(' ').forEach(function(x){if(x.length>=3)names[x]=1;});});
+    for(i=0;i<ws.length;i++){
+      var w=ws[i];
+      if(!w||known(w)||names[w]||/^\d+$/.test(w)){out.push(w);continue;}
+      var r=w.length>=3?micPhonTok(w):null;
+      if(!r&&i+1<ws.length&&!known(ws[i+1])&&!names[ws[i+1]]&&!/^\d+$/.test(ws[i+1])&&(w+ws[i+1]).length>=4){
+        var jn=w+ws[i+1];if(MIC_MAP[jn]){out.push(jn);i++;continue;}
+        r=micPhonTok(jn);if(r&&jn.length>=5&&lev(pkey(jn),pkey(r))<=1){out.push(r);i++;continue;}r=null;
+      }
+      out.push(r||w);
+    }
+    return out.join(' ');
   }
   var micCur=null,micMatched=false,micTimer=null;
   function micNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
@@ -4224,7 +4268,7 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
     return MIC_LAB[w]||w;
   }
   function micCmds(text){
-    var t=micFuzzy(micNorm(text)),raw=t.match(MIC_RX)||[];
+    var t=micPhon(micFuzzy(micNorm(text))),raw=t.match(MIC_RX)||[];
     var m=raw.map(function(w){return MIC_MAP[w];});
     var pop=!$('#sh-time').hidden,fsheet=!$('#sh-foul').hidden;
     /* « poche du milieu » : la poche est réglée avant la bille, quel que soit l'ordre des mots */
@@ -4283,9 +4327,19 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
     if(!Array.isArray(texts))texts=[texts];
     try{if(NAT&&NAT.speaking)return false;if(window.speechSynthesis&&window.speechSynthesis.speaking)return false;}catch(e){}
     if(Date.now()-lastSayEnd<1100)return false;
-    var m=null;
-    for(var k=0;k<texts.length&&!(m&&m.length);k++)m=micCmds(texts[k]);
-    if(!m||!m.length)return false;
+    /* vote entre toutes les hypothèses de la reconnaissance : la commande la plus souvent entendue gagne */
+    var votes={},best=null,bs=0;
+    for(var k=0;k<texts.length;k++){
+      var c=micCmds(texts[k]);if(!c||!c.length)continue;
+      var key=c.join('|'),wt=1-k*0.13;
+      if(!votes[key])votes[key]={c:c,s:0};
+      votes[key].s+=wt;
+      if(votes[key].s>bs){bs=votes[key].s;best=votes[key];}
+    }
+    if(!best)return false;
+    var m=best.c,mk=m.join('|'),nowT=Date.now();
+    if(mk===micLastKey&&nowT-micLastT<900)return true;
+    micLastKey=mk;micLastT=nowT;
     micMatched=true;
     toast('🎤 '+(micLangCode()==='fr-FR'?'FR':'EN')+' · '+m.map(micLabel).join(' · '));
     m.forEach(function(w,i){setTimeout(function(){try{micAct(w);}catch(e){}},i*650);});
@@ -4296,7 +4350,7 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
   function micLocal(R,r){
     try{if((S.vOff||navigator.onLine===false)&&'processLocally' in R.prototype)r.processLocally=true;}catch(e){}
   }
-  var micFails=0;
+  var micFails=0,micLastKey='',micLastT=0,micMiss=0;
   function micStartNative(n){
     micActive=true;updateMic();
     function loop(){
@@ -4304,7 +4358,7 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
       micMatched=false;
       n.sr.start({language:micLangCode(),maxResults:5,prompt:'',partialResults:false,popup:false}).then(function(r){
         var ok=r&&r.matches&&r.matches.length&&handleSpeech(r.matches);
-        if(!ok)micFlip();
+        if(ok)micMiss=0;else if(++micMiss>=2){micMiss=0;micFlip();}
         setTimeout(loop,150);
       }).catch(function(){micFlip();if(navigator.onLine===false&&++micFails===3)toast('Hors ligne : installez le pack vocal dans Android (Réglages → Saisie vocale Google → Langues → Hors ligne).');setTimeout(loop,700);});
     }
@@ -4317,7 +4371,7 @@ textarea.bk{width:100%;min-height:90px;border-radius:10px;border:1px solid var(-
     clearTimeout(micTimer);
     if(S.micLang!=='auto')return;
     /* sans commande reconnue pendant 7 s, on relance l'écoute dans l'autre langue */
-    micTimer=setTimeout(function(){if(micActive)try{recog.stop();}catch(e){}},7000);
+    micTimer=setTimeout(function(){if(micActive)try{recog.stop();}catch(e){}},12000);
   }
   function micStart(){
     var nn=nat();if(nn){micStartNative(nn);return;}
