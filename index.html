@@ -974,15 +974,6 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 </div>
 
 <!-- Continuer une partie -->
-<div class="sheet" id="sh-pw" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pwT" style="max-width:420px">
-    <div class="ph"><h2 id="pwT">Mot de passe</h2></div>
-    <p class="note">Pour valider la rencontre, l’adversaire doit saisir son mot de passe de compte.</p>
-    <div class="pform" style="grid-template-columns:1fr"><label>Mot de passe<input id="pwI" type="password" autocomplete="current-password" autocapitalize="off"></label></div>
-    <p class="note" id="pwMsg"></p>
-    <div class="row"><button class="btn" id="pwNo" type="button">Annuler</button><button class="btn primary" id="pwGo" type="button">Valider</button></div>
-  </div>
-</div>
 <div class="sheet" id="sh-resume" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rsT" style="max-width:700px">
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="rsT">Continuer une partie</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
@@ -3155,34 +3146,13 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   }
   function memberOf(name){var r=null;ACC.members.forEach(function(m){if(m.player===name&&name)r=m;});return r;}
   function acLockA(){var a=acMe();return !!(acActive()&&!acAdmin()&&a.player&&S.players.indexOf(a.player)>=0);}
-  /* mot de passe de l'adversaire avant de lancer une rencontre */
+  /* un membre joue sous son propre profil ; l'adversaire peut être n'importe quel profil */
   function acGate(){
     if(!acActive()||acAdmin())return true;
     var me=acMe();
     if(me.player&&setup.a!==me.player){toast('Vous jouez sous votre profil : '+me.player+'.');return false;}
-    var m=memberOf(setup.b);
-    if(!m||m.uid===me.uid)return true;
-    if(m.status!=='active'){toast('Le compte de '+setup.b+' n’est pas validé.');return false;}
-    if(ACC.okUid===m.uid){ACC.okUid=null;return true;}
-    pwAsk(m);return false;
+    return true;
   }
-  function pwAsk(m){
-    ACC.pwM=m;$('#pwT').textContent='Mot de passe de '+m.name;
-    $('#pwI').value='';$('#pwMsg').textContent='';
-    $('#sh-start').hidden=true;openSheet('#sh-pw');
-    setTimeout(function(){try{$('#pwI').focus();}catch(e){}},60);
-  }
-  function pwCheck(){
-    var m=ACC.pwM,pw=$('#pwI').value;if(!m)return;
-    if(!pw){$('#pwMsg').textContent='Saisissez le mot de passe.';return;}
-    $('#pwGo').disabled=true;$('#pwMsg').textContent='Vérification…';
-    auCall('signInWithPassword',{email:m.email,password:pw,returnSecureToken:false}).then(function(){
-      $('#pwGo').disabled=false;$('#pwI').value='';ACC.okUid=m.uid;$('#sh-pw').hidden=true;startFrame();
-    }).catch(function(e){$('#pwGo').disabled=false;$('#pwMsg').textContent=/incorrect/i.test(e.message)?'Mot de passe incorrect.':e.message;});
-  }
-  $('#pwGo').addEventListener('click',pwCheck);
-  $('#pwI').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pwCheck();}});
-  $('#pwNo').addEventListener('click',function(){ACC.pwM=null;$('#pwI').value='';$('#sh-pw').hidden=true;$('#sh-start').hidden=false;});
   /* feuille « Compte du club » */
   function acSay(t,bad){var e=$('#acMsg');if(e){e.textContent=t||'';e.style.color=bad?'#ff9d8a':'';}}
   function acField(box,id,type,label,ph){
