@@ -2748,6 +2748,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         if(y.dels.indexOf(id)>=0)return;
         var m=r.d;if(!m.seats||!m.frames)return;
         S.history.push(m);y.pushed[id]=1;changed=true;
+        (m.seats||[]).forEach(function(nm){if(nm&&S.players.indexOf(nm)<0){S.players.push(nm);}});
       });
       return fsSince('players',Math.max(0,y.lp-120000));
     }).then(function(ps){
