@@ -3184,12 +3184,10 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(!pr||!pr.cd)return '';
     return 'Créé le '+new Date(pr.cd).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})+(pr.cn?' par '+pr.cn:'');
   }
-  function acLockA(){var a=acMe();return !!(acActive()&&!acAdmin()&&a.player&&S.players.indexOf(a.player)>=0);}
-  /* un membre joue sous son propre profil ; l'adversaire peut être n'importe quel profil */
+  function acLockA(){return false;}
+  function acBy(){return acActive()?String(acMe().name||acMe().email||''):'';}
+  /* n'importe quels deux joueurs de la liste peuvent jouer ; la rencontre garde le nom du compte qui l'a lancée */
   function acGate(){
-    if(!acActive()||acAdmin())return true;
-    var me=acMe();
-    if(me.player&&setup.a!==me.player){toast('Vous jouez sous votre profil : '+me.player+'.');return false;}
     return true;
   }
   /* feuille « Compte du club » */
@@ -3617,18 +3615,18 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       if(f.active!==null){endBreak(f);f.active=null;}
       if(f.ts){f.t+=Date.now()-f.ts;f.ts=null;}
     });
-    S.history.push({id:S.match.id,date:S.match.date,bestOf:S.match.bestOf,shoot:!!S.match.shoot,seats:S.seats.slice(),frames:fr});
+    S.history.push({id:S.match.id,date:S.match.date,bestOf:S.match.bestOf,shoot:!!S.match.shoot,by:S.match.by||'',seats:S.seats.slice(),frames:fr});
     syncSoon();
   }
   /* ---------- pause / resume / finish / cancel ---------- */
   function freshMatch(){
-    S.match={id:Date.now(),date:new Date().toISOString(),bestOf:S.match.shoot?0:(S.match.bestOf||0),shoot:false,t1:S.soT1,t2:S.soT2};
+    S.match={id:Date.now(),date:new Date().toISOString(),bestOf:S.match.shoot?0:(S.match.bestOf||0),shoot:false,t1:S.soT1,t2:S.soT2,by:acBy()||S.match.by||''};
     S.frames=[newFrame(S.startReds)];hist=[];scope=0;
   }
   function snapshotMatch(){
     var fr=JSON.parse(JSON.stringify(S.frames));
     fr.forEach(function(f){if(f.ts){f.t+=Date.now()-f.ts;f.ts=null;}});
-    return {id:S.match.id,date:S.match.date,bestOf:S.match.bestOf,shoot:!!S.match.shoot,t1:S.match.t1,t2:S.match.t2,seats:S.seats.slice(),frames:fr};
+    return {id:S.match.id,date:S.match.date,bestOf:S.match.bestOf,shoot:!!S.match.shoot,t1:S.match.t1,t2:S.match.t2,by:S.match.by||'',seats:S.seats.slice(),frames:fr};
   }
   function pauseMatch(){
     if(!matchActive())return false;
@@ -3742,7 +3740,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     var m=S.paused[k];
     S.paused.splice(k,1);
     pauseMatch();
-    S.match={id:m.id,date:m.date,bestOf:m.bestOf,shoot:!!m.shoot,t1:m.t1||S.soT1,t2:m.t2||S.soT2};
+    S.match={id:m.id,date:m.date,bestOf:m.bestOf,shoot:!!m.shoot,t1:m.t1||S.soT1,t2:m.t2||S.soT2,by:m.by||''};
     S.seats=m.seats.slice();S.frames=m.frames;hist=[];
     m.seats.forEach(function(n){if(S.players.indexOf(n)<0)S.players.push(n);});
     scope=S.frames.length-1;
@@ -3776,7 +3774,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     });
   }
   function allMatches(){
-    var list=S.history.map(function(m){return {id:m.id,date:m.date,bestOf:m.bestOf,shoot:!!m.shoot,seats:m.seats,frames:m.frames,current:false};});
+    var list=S.history.map(function(m){return {id:m.id,date:m.date,bestOf:m.bestOf,shoot:!!m.shoot,seats:m.seats,frames:m.frames,by:m.by||'',current:false};});
     return list;
   }
   function wonBy(frames,i){return frames.filter(function(f){return f.done&&f.winner===i;}).length;}
@@ -3816,7 +3814,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(pv.flt&&pv.name===name&&!pv.h2h){var ag0=aggFor(m.frames,i),k0=pv.flt.k;
       if(k0==='b10'||k0==='b20'||k0==='b30'){var th=+k0.slice(1);ex0=' · '+plural(ag0.br.filter(function(b){return b.p>=th;}).length,'break','breaks')+' '+th+'+';}
       else if(k0==='best')ex0=' · break '+ag0.best;else if(k0==='fouls')ex0=' · '+plural(ag0.fouls,'faute','fautes');}
-    mt.appendChild(h('small','',fmtDate(m.date)+(m.shoot?' · Shoot-Out':(m.bestOf?' · meilleur de '+m.bestOf:''))+ex0));
+    mt.appendChild(h('small','',fmtDate(m.date)+(m.shoot?' · Shoot-Out':(m.bestOf?' · meilleur de '+m.bestOf:''))+(m.by?' · lancée par '+m.by:'')+ex0));
     head.appendChild(mt);
     var mr=h('span','mr');
     var label,cls='badge';
@@ -3831,6 +3829,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(!pv.open[m.id]&&!m.current&&acCanDel()){var qd=h('button','qdel','🗑 Supprimer');qd.type='button';qd.dataset.del=String(m.id);card.appendChild(qd);}
     if(pv.open[m.id]){
       var body=h('div','mbody');
+      if(m.by){body.appendChild(h('p','note','Rencontre lancée depuis le compte de '+m.by+'.'));}
       var t=h('div','stable');
       fillStatTable(t,[aggFor(m.frames,i),aggFor(m.frames,1-i)],[name,opp],true);
       body.appendChild(t);
@@ -4222,7 +4221,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       pauseMatch();
       if(setup.shoot)setup.reds=15;
       S.soT1=setup.t1;S.soT2=setup.t2;
-      S.match={id:Date.now(),date:new Date().toISOString(),bestOf:setup.bestOf,shoot:!!setup.shoot,t1:setup.t1,t2:setup.t2};
+      S.match={id:Date.now(),date:new Date().toISOString(),bestOf:setup.bestOf,shoot:!!setup.shoot,t1:setup.t1,t2:setup.t2,by:acBy()};
       S.seats=[setup.a,setup.b];
       S.frames=[newFrame(setup.reds)];hist=[];scope=0;
     }else{
