@@ -3041,6 +3041,13 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     var y=S.sync;
     $('#syPid').value=y.pid;$('#syKey').value=y.key;$('#syClub').value=y.club;
     $('#syOn').checked=!!y.on;$('#syLive').checked=y.live!==false;$('#syAcct').checked=!!y.acct;$('#histClear').hidden=!acCanDel();
+    syVis();
+  }
+  /* joueurs : pas de réglages techniques ni de sauvegarde (réservés à l'administrateur) */
+  function syVis(){
+    var show=!acOn()||acAdmin();
+    ['syPid','syKey','syClub'].forEach(function(id){var l=$('#'+id).closest('label');if(l)l.style.display=show?'':'none';});
+    var d=document.querySelector('details[data-acc=data]');if(d){d.style.display=show?'':'none';if(!show)d.open=false;}
   }
   ['syPid','syKey','syClub'].forEach(function(id){$('#'+id).addEventListener('change',function(){syRead();y0();});});
   function y0(){S.sync.lm=0;S.sync.lp=0;}
@@ -3161,7 +3168,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       a.name=m.name;a.status=m.status;a.role=m.role;a.player=m.player||'';save();
       var p=(m.status==='active')?acMembers():Promise.resolve();
       return p.then(function(){if(was!==a.status||m.status==='active')syncSoon();});
-    }).then(function(){renderMenuSub();});
+    }).then(function(){renderMenuSub();syVis();});
   }
   function memberOf(name){var r=null;ACC.members.forEach(function(m){if(m.player===name&&name)r=m;});return r;}
   function vchk(n){
@@ -3252,7 +3259,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(act==='inv'){if(acApplyInvite(v('acInv'))){toast('Code appliqué.');acRender();}else acSay('Code d’invitation non reconnu.',true);return;}
     if(act==='enable'){S.sync.acct=true;S.sync.on=true;save();syFill();acRender();return;}
     if(act==='refresh'){acSay('Actualisation…');acRefresh().then(function(){acRender();}).catch(function(er){acSay(auErr(er.message),true);});return;}
-    if(act==='out'){delete S.sync.au;ACC.members=[];ACC.pend=0;save();acRender();renderMenuSub();return;}
+    if(act==='out'){delete S.sync.au;ACC.members=[];ACC.pend=0;save();acRender();renderMenuSub();syVis();return;}
     if(act==='adm'){goTo('adm');return;}
     if(act==='reset'){
       var em=v('acMail');if(!em){acSay('Saisissez d’abord votre adresse email.',true);return;}
