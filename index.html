@@ -409,6 +409,16 @@ body.mm #sh-menu [data-close]{display:none}
 .phrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pbig{flex:none;width:84px;height:84px;border-radius:50%;background:var(--bz-0) center/cover no-repeat;border:2px solid var(--bz-line)}
 @media (max-width:520px){.pform{grid-template-columns:1fr}}
+details.acc{border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1,transparent);padding:0 12px}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:54px;user-select:none;-webkit-tap-highlight-color:transparent}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary h3{margin:0!important;padding:0!important;line-height:1.2;flex:0 0 auto}
+details.acc>summary .acs{flex:1;min-width:0;font-size:12px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.acc>summary::after{content:'';flex:0 0 auto;width:9px;height:9px;border-right:2px solid var(--ink-dim);border-bottom:2px solid var(--ink-dim);transform:rotate(45deg);transition:transform .25s;margin:-4px 4px 0 auto}
+details.acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.acc[open]>summary{border-bottom:1px solid var(--bz-line);margin-bottom:10px}
+details.acc[open]>*:not(summary){animation:chIn .32s cubic-bezier(.2,.8,.2,1) both}
+details.acc[open]{padding-bottom:12px;display:flex;flex-direction:column;gap:10px}
 #sh-params .row{display:flex;flex-wrap:wrap;gap:8px}
 #sh-params .row .btn{flex:1 1 150px;min-width:0;height:auto;min-height:44px;padding:8px 10px;white-space:normal;line-height:1.15;text-align:center;font-size:14px;letter-spacing:.02em;overflow-wrap:anywhere}
 .rrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px solid var(--bz-line);background:var(--bz-2)}
@@ -499,6 +509,10 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .sheet:not([hidden])>.panel>*:nth-child(n+5){animation-delay:.16s}
 #psBody.swp>*{animation:chIn .36s cubic-bezier(.2,.8,.2,1) both}
 .mcard .mbody{animation:chIn .3s ease both}
+.vchk{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.14em;margin-left:.3em}
+.prl li.lock{opacity:.75}
+.mbr .row{display:flex;flex-wrap:wrap;gap:8px}
+.mbr .row .btn{flex:1 1 140px;min-width:0;height:auto;min-height:44px;padding:8px 10px;white-space:normal;line-height:1.15;text-align:center;font-size:14px;letter-spacing:.02em;overflow-wrap:anywhere}
 .mbr{background:var(--bz-2);border:1px solid var(--bz-line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .qdel{display:block;margin:0 10px 8px auto;border:0;background:none;color:var(--ink-dim);font-size:12px;padding:4px 6px;border-radius:8px}
 .qdel:active{background:var(--bz-line)}
@@ -878,6 +892,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         <label>Main favorite<select id="pfHand"><option value="">—</option><option value="D">Droitier</option><option value="G">Gaucher</option><option value="A">Ambidextre</option></select></label>
         <label class="full">Joueur préféré<input id="pfFav" type="text" maxlength="40"></label>
       </div>
+      <p class="note" id="pfBy"></p>
       <div class="sheetfoot">
         <button class="btn primary" id="pfSave" type="submit">Enregistrer</button>
         <button class="btn" id="pfCancel" type="button">Annuler</button>
@@ -993,12 +1008,15 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 <div class="sheet" id="sh-params" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="parT" style="max-width:640px">
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="parT">Paramètres</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
-    <div class="fl">
-      <h3>Thème</h3>
+    <details class="fl acc" data-acc="aff"><summary><h3>Affichage</h3><span class="acs">Thème, tailles, animations</span></summary>
       <div class="skins" id="skins"></div>
-    </div>
-    <div class="fl">
-      <h3>Jeu</h3>
+      <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
+      <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
+      <label class="lab" for="tsz"><span>Taille des scores et des noms : <b id="tszVal">100</b> %</span><input type="range" id="tsz" min="100" max="180" step="10" value="100"></label>
+      <label class="tgl"><span>Animation score (points, breaks, frame gagnée)</span><input type="checkbox" data-tg="fxs"></label>
+      <label class="tgl"><span>Animation billes 3D (bille qui roule vers la poche)</span><input type="checkbox" data-tg="fxb"></label>
+    </details>
+    <details class="fl acc" data-acc="jeu"><summary><h3>Jeu</h3><span class="acs">Rouges, chrono, applaudissements</span></summary>
       <div class="tgl" style="cursor:default">
         <span>Rouges par défaut<small>Nombre de rouges proposé au début de chaque frame</small></span>
         <div class="counter">
@@ -1007,25 +1025,19 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       </div>
       <label class="tgl"><span>Lancer le chrono au premier break<small>Sinon, démarrez-le avec le bouton lecture</small></span><input type="checkbox" data-tg="autoClock"></label>
       <label class="tgl"><span>Vibration<small>Un léger retour à chaque bille et chaque faute</small></span><input type="checkbox" data-tg="vibrate"></label>
-      <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
-      <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
-    </div>
-    <div class="fl">
-      <h3>Commentateur</h3>
+      <label class="tgl"><span>Choix de la poche (angle / médiane)<small>Un bouton près des billes indique la poche ; l’animation 3D et les statistiques en tiennent compte</small></span><input type="checkbox" data-tg="pocket"></label>
+      <label class="tgl"><span>Signaux sonores du Shoot-Out (bips, sirène)</span><input type="checkbox" data-tg="beeps"></label>
+      <label class="tgl"><span>Applaudissements automatiques<small>Ovation de fin de break (15+) et à 50 / 100 points. Les 3 boutons d’applaudissements entre les scores restent toujours disponibles.</small></span><input type="checkbox" data-tg="crowd"></label>
+    </details>
+    <details class="fl acc" data-acc="voix"><summary><h3>Voix et commandes</h3><span class="acs">Commentateur et micro</span></summary>
       <label class="tgl"><span>Voix activée</span><input type="checkbox" data-tg="voice"></label>
       <label class="tgl"><span>Annoncer le break à chaque bille</span><input type="checkbox" data-tg="sayPot"></label>
       <label class="tgl"><span>Annoncer le break au changement de joueur</span><input type="checkbox" data-tg="sayEnd"></label>
-      <label class="tgl"><span>Applaudissements automatiques<small>Ovation de fin de break (15+) et à 50 / 100 points. Les 3 boutons d’applaudissements entre les scores restent toujours disponibles.</small></span><input type="checkbox" data-tg="crowd"></label>
-      <label class="tgl"><span>Signaux sonores du Shoot-Out (bips, sirène)</span><input type="checkbox" data-tg="beeps"></label>
-      <label class="tgl"><span>Choix de la poche (angle / médiane)<small>Un bouton près des billes indique la poche ; l’animation 3D et les statistiques en tiennent compte</small></span><input type="checkbox" data-tg="pocket"></label>
       <label class="tgl"><span>Commandes vocales (bouton micro)<small>Dire « rouge », « noire », « faute quatre », « passe », « annule »… Nécessite la reconnaissance vocale du navigateur</small></span><input type="checkbox" data-tg="micOn"></label>
       <label class="tgl"><span>Reconnaissance vocale hors ligne<small>Essaie la reconnaissance sur la tablette (sans internet). Nécessite le pack de langue français/anglais installé dans les réglages Android. Si le réseau est coupé, elle est tentée automatiquement.</small></span><input type="checkbox" data-tg="vOff"></label>
       <label class="lab" for="micLang"><span>Langue des commandes vocales</span>
         <select class="sel" id="micLang"><option value="auto">Français et anglais (automatique)</option><option value="fr">Français seulement</option><option value="en">Anglais seulement</option></select>
       </label>
-      <label class="lab" for="tsz"><span>Taille des scores et des noms : <b id="tszVal">100</b> %</span><input type="range" id="tsz" min="100" max="180" step="10" value="100"></label>
-      <label class="tgl"><span>Animation score (points, breaks, frame gagnée)</span><input type="checkbox" data-tg="fxs"></label>
-      <label class="tgl"><span>Animation billes 3D (bille qui roule vers la poche)</span><input type="checkbox" data-tg="fxb"></label>
       <div class="row" id="vLang">
         <button class="seg" data-l="fr" type="button">Français</button>
         <button class="seg" data-l="en" type="button">English</button>
@@ -1051,9 +1063,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <p class="note" id="voiceNote"></p>
       <p class="note" id="voiceStat"></p>
       <button class="btn" id="voiceReset" type="button">Réinitialiser la voix</button>
-    </div>
-    <div class="fl" id="syBox">
-      <h3>Synchronisation entre tablettes</h3>
+    </details>
+    <details class="fl acc" id="syBox" data-acc="net"><summary><h3>En ligne</h3><span class="acs">Synchronisation, comptes, streaming</span></summary>
       <p class="note">Partage les profils, les rencontres terminées et le suivi en direct avec les autres joueurs (gratuit, via Firebase). Voir le guide LISEZ-MOI-SYNCHRO pour la création du projet.</p>
       <label class="tgl"><span>Activer la synchronisation</span><input type="checkbox" id="syOn"></label>
       <label class="tgl"><span>Comptes membres<small>Connexion par email, validation par l’administrateur (voir le guide LISEZ-MOI-COMPTES)</small></span><input type="checkbox" id="syAcct"></label>
@@ -1074,9 +1085,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <label class="full">Adresse web de l’application (pour le bandeau de streaming)<input id="syWeb" type="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://batflack46.github.io/SnookerWeb/"></label>
       <p class="note">Bandeau de score façon télé pour un live (Streamlabs, OBS…) : collez le lien copié comme « page web / URL » dans votre logiciel de streaming. Ne le publiez pas : il contient l’accès à votre club.</p>
       <p class="note" id="syStat"></p>
-    </div>
-    <div class="fl">
-      <h3>Données</h3>
+    </details>
+    <details class="fl acc" data-acc="data"><summary><h3>Données</h3><span class="acs">Sauvegarde et historique</span></summary>
       <p class="note">Les données restent dans ce navigateur. Une sauvegarde permet de les copier vers un autre appareil ou une autre version de l'application.</p>
       <div class="row">
         <button class="btn primary" id="bkFile" type="button" style="white-space:normal">Enregistrer un fichier de sauvegarde</button>
@@ -1090,7 +1100,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         <textarea class="bk" id="bkText" aria-label="Texte de la sauvegarde" spellcheck="false" placeholder="Collez ici le texte de la sauvegarde, puis touchez « Importer ce texte »."></textarea>
       </div>
       <button class="btn danger" id="histClear" type="button" style="white-space:normal">Effacer l'historique des rencontres</button>
-    </div>
+    </details>
   </div>
 </div>
 
@@ -2769,7 +2779,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       });
       /* envoi : rencontres terminées, suppressions, profils */
       var jobs=[];
-      if(!acCanDel()){y.dels=[];y.pdels=[];y.popt=[];}
+      if(!acCanDel()){y.dels=[];}
       S.history.forEach(function(m){var id=String(m.id);if(m.seats.some(function(n){return S.prof[n]&&S.prof[n].sy===false;}))return;if(!y.pushed[id]){jobs.push(function(){return fsSet('matches',id,m,Date.now(),false).then(function(){y.pushed[id]=1;},function(e){if(/permission|insufficient/i.test(String(e&&e.message))){y.pushed[id]=1;return;}throw e;});});}});
       y.dels.slice().forEach(function(id){jobs.push(function(){return fsSet('matches',id,{id:id},Date.now(),true).then(function(){y.dels=y.dels.filter(function(q){return q!==id;});});});});
       y.popt.slice().forEach(function(nm){jobs.push(function(){return fsSet('players',nm,{name:nm,k:'opt',by:y.dev},Date.now(),true).then(function(){y.popt=y.popt.filter(function(q){return q!==nm;});delete y.pp[nm];});});});
@@ -3078,6 +3088,14 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     }catch(e){toast('Code d’invitation non reconnu.');}
   });
 
+  /* sous-menus des paramètres : mémorisés */
+  (function(){
+    var K='snk-acc',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll('details.acc'),function(d){
+      if(o[d.dataset.acc])d.open=true;
+      d.addEventListener('toggle',function(){o[d.dataset.acc]=d.open?1:0;try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}});
+    });
+  })();
   /* ---------- comptes membres (Firebase Authentication, API REST) ---------- */
   function acOn(){var y=S.sync;return !!(y&&y.acct&&y.pid&&y.key&&y.club);}
   function acMe(){return (S.sync&&S.sync.au&&S.sync.au.rt)?S.sync.au:null;}
@@ -3146,6 +3164,26 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     }).then(function(){renderMenuSub();});
   }
   function memberOf(name){var r=null;ACC.members.forEach(function(m){if(m.player===name&&name)r=m;});return r;}
+  function vchk(n){
+    if(!acOn())return null;
+    var m=memberOf(n);if(!m||m.status!=='active')return null;
+    var e=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','vchk');e.setAttribute('role','img');e.setAttribute('aria-label','Membre du club');
+    e.innerHTML='<title>Membre du club</title><path fill="#1d9bf0" d="M12 1.6l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.4l-2.6-1.9-3.2.1-1-3.1L2.6 15.6l1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.9 2.9 5.5-5.8"/>';
+    return e;
+  }
+  function canProf(n){
+    if(!acOn())return true;
+    if(!acActive())return false;
+    if(acAdmin())return true;
+    var a=acMe(),pr=S.prof&&S.prof[n];
+    return a.player===n||!!(pr&&pr.cb&&pr.cb===a.uid);
+  }
+  function profBy(n){
+    var pr=S.prof&&S.prof[n];
+    if(!pr||!pr.cd)return '';
+    return 'Créé le '+new Date(pr.cd).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})+(pr.cn?' par '+pr.cn:'');
+  }
   function acLockA(){var a=acMe();return !!(acActive()&&!acAdmin()&&a.player&&S.players.indexOf(a.player)>=0);}
   /* un membre joue sous son propre profil ; l'adversaire peut être n'importe quel profil */
   function acGate(){
@@ -3300,6 +3338,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     admSet(m.uid,{player:s.value},s.value?m.name+' est lié(e) à « '+s.value+' ».':'Liaison retirée.');
   });
   $('#admRef').addEventListener('click',admLoad);
+  setTimeout(function(){if(acOn()&&acMe())acRefresh().then(function(){if(!$('#sh-players').hidden)renderPlayersSheet();}).catch(function(){});},1200);
   setInterval(function(){if(acOn()&&acMe()&&document.visibilityState==='visible'){(acActive()?acMembers():acRefresh()).then(function(){if(!$('#sh-acct').hidden)acRender();if(!$('#sh-adm').hidden)admRender();}).catch(function(){});}},90000);
 
   /* ---------- player profiles ---------- */
@@ -3334,9 +3373,12 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         var av=h('span','pav',p.photo?'':n.charAt(0).toUpperCase());
         if(p.photo)av.style.backgroundImage='url("'+p.photo+'")';
         li.appendChild(av);
-        var t=h('span','pt');t.appendChild(h('b','',n));
-        var l=profLine(n)+(S.seats.indexOf(n)>=0?((profLine(n)?' · ':'')+'à la table'):'');
-        t.appendChild(h('small','',l||'Profil à compléter'));
+        var t=h('span','pt');
+        var nb=h('b','',n);var vc=vchk(n);if(vc)nb.appendChild(vc);t.appendChild(nb);
+        var ok=canProf(n);if(!ok)li.className='lock';
+        var l=ok?(profLine(n)+(S.seats.indexOf(n)>=0?((profLine(n)?' · ':'')+'à la table'):'')):(S.seats.indexOf(n)>=0?'à la table':'');
+        t.appendChild(h('small','',ok?(l||'Profil à compléter'):(l||'Profil protégé')));
+        var by=profBy(n);if(by)t.appendChild(h('small','',by));
         li.appendChild(t);
         var fl=flagOf(p.nat);if(fl)li.appendChild(h('span','pf',fl));
         ul.appendChild(li);
@@ -3360,10 +3402,14 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     $('#pfNoPhoto').hidden=!pe.photo;
     var seated=pe.idx>=0&&S.seats.indexOf(n)>=0&&!(S.frames.length===1&&pristine(F())&&S.history.length+S.paused.length>=0&&S.players.length>2);
     $('#pfDel').hidden=pe.idx<0;
-    $('#pfDel').disabled=seated||S.players.length<=2||!acCanDel();
+    $('#pfDel').disabled=seated||S.players.length<=2||(pe.idx>=0&&!canProf(n));
+    $('#pfBy').textContent=pe.idx>=0?profBy(n):(acActive()?'Sera créé par '+(acMe().name||acMe().email)+'.':'');
     $('#pfDel').title=seated?'Ce joueur est à la table (partie commencée)':(S.players.length<=2?'Créez d’abord un autre joueur : il en faut au moins deux':'');
   }
-  function openProfile(idx){pe.idx=idx;pe.init=false;renderPlayersSheet();}
+  function openProfile(idx){
+    if(idx>=0&&!canProf(S.players[idx])){toast('Ce profil est réservé à son créateur et à l’administrateur.');return;}
+    if(idx<0&&acOn()&&!acActive()){toast('Connectez-vous avec un compte validé pour créer un profil.');return;}
+    pe.idx=idx;pe.init=false;renderPlayersSheet();}
   function readPhoto(file,cb){
     if(!file)return;
     var r=new FileReader();
@@ -3388,6 +3434,11 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(dup){toast('Ce nom existe déjà.');return;}
     var age=parseInt($('#pfAge').value,10);
     var rec={u:Date.now(),first:first,last:last,age:(age>=5&&age<=110)?age:0,nat:$('#pfNat').value,city:cleanName($('#pfCity').value),hand:$('#pfHand').value,fav:cleanName($('#pfFav').value),photo:pe.photo||'',sy:$('#pfSync').checked};
+    if(k>=0&&!canProf(old)){toast('Profil réservé à son créateur et à l’administrateur.');return;}
+    var op=(old&&S.prof[old])||null;
+    if(op&&op.cb){rec.cb=op.cb;rec.cn=op.cn;rec.cd=op.cd;}
+    else if(op&&op.cd){rec.cn=op.cn;rec.cd=op.cd;}
+    else if(k<0&&acActive()){rec.cb=acMe().uid;rec.cn=acMe().name||acMe().email;rec.cd=new Date().toISOString();}
     var wasSy=!(old&&S.prof[old]&&S.prof[old].sy===false);
     if(k<0){S.players.push(name);}
     else if(name!==old){
@@ -3406,7 +3457,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   }
   function deleteProfile(){
     var k=pe.idx;if(k<0||S.players.length<=2)return;
-    var n=S.players[k];
+    var n=S.players[k];if(!canProf(n))return;
     if(S.seats.indexOf(n)>=0){
       if(!(S.frames.length===1&&pristine(F())))return;
       var si=S.seats.indexOf(n),rep=S.players.filter(function(q){return q!==n&&S.seats.indexOf(q)<0;})[0];
@@ -4023,7 +4074,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       rows.forEach(function(r){
         var b=h('button','prow');b.type='button';b.dataset.pl=r.n;
         var l=h('span','pn');
-        l.appendChild(h('b','',r.n));
+        var nb2=h('b','',r.n);var vc2=vchk(r.n);if(vc2)nb2.appendChild(vc2);l.appendChild(nb2);
         l.appendChild(h('small','',r.s.n?plural(r.s.n,'rencontre','rencontres')+' · '+r.s.w+' V – '+r.s.l+' D'+(r.s.d?' – '+r.s.d+' N':'')+' · '+plural(r.s.fw,'frame gagnée','frames gagnées'):'Aucune rencontre'));
         b.appendChild(l);
         var pp=h('span','pp',String(r.s.pts));
