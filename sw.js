@@ -1,39 +1,21 @@
-/* Service worker v5: cache-first (stale-while-revalidate) so the app opens instantly and fully offline */
-var CACHE='snooker-v59';
-var SHELL=['./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
-function clean(res){ /* a redirected response cannot be served for a navigation */
-  if(!res.redirected)return Promise.resolve(res);
-  return res.clone().blob().then(function(b){return new Response(b,{status:200,statusText:'OK',headers:res.headers});});
-}
-self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){
-    return Promise.all(SHELL.map(function(u){
-      return fetch(u,{cache:'reload'}).then(clean).then(function(r){if(r.ok)return c.put(u,r);});
-    }));
-  }).then(function(){return self.skipWaiting();}));
+const CACHE='snooker-v61';
+const ASSETS=['./','./index.html','./manifest.webmanifest'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
-self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));
-  }).then(function(){return self.clients.claim();}));
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
-self.addEventListener('fetch',function(e){
-  var req=e.request;
-  if(req.method!=='GET')return;
-  var url=new URL(req.url);
-  if(url.origin!==location.origin)return;
-  var nav=req.mode==='navigate';
-  var key=nav?new Request(new URL('index.html',location).href):req;
-  e.respondWith(
-    caches.open(CACHE).then(function(c){
-      return c.match(key,{ignoreSearch:true}).then(function(hit){
-        var net=fetch(req).then(clean).then(function(res){
-          if(res&&res.ok)c.put(key,res.clone());
-          return res;
-        }).catch(function(){return null;});
-        if(hit){e.waitUntil(net);return hit;}
-        return net.then(function(res){return res||c.match(new URL('index.html',location).href)||new Response('Hors ligne',{status:503});});
-      });
-    })
-  );
+self.addEventListener('fetch',e=>{
+  const r=e.request;
+  if(r.method!=='GET')return;
+  const u=new URL(r.url);
+  if(u.origin!==location.origin)return; /* Firestore, Twitch, polices : toujours le réseau */
+  const nav=r.mode==='navigate'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/');
+  if(nav){
+    /* réseau d'abord (mises à jour immédiates), cache si hors ligne */
+    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res;}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res;})));
 });

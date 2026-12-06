@@ -499,6 +499,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .sheet:not([hidden])>.panel>*:nth-child(n+5){animation-delay:.16s}
 #psBody.swp>*{animation:chIn .36s cubic-bezier(.2,.8,.2,1) both}
 .mcard .mbody{animation:chIn .3s ease both}
+.mbr{background:var(--bz-2);border:1px solid var(--bz-line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .qdel{display:block;margin:0 10px 8px auto;border:0;background:none;color:var(--ink-dim);font-size:12px;padding:4px 6px;border-radius:8px}
 .qdel:active{background:var(--bz-line)}
 .fchip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bz-line);border:1px solid var(--amber);border-radius:12px;padding:8px 12px;font-weight:600}
@@ -812,6 +813,10 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>
         <span><b>Suivi en direct</b><small>Les matchs en cours sur les autres tablettes</small></span>
       </button>
+      <button class="mi " data-go="acct" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3M15 13h3"/></svg>
+        <span><b>Compte du club</b><small id="acctSub">Se connecter ou créer un compte</small></span>
+      </button>
       <button class="mi mmo" data-go="players" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>
         <span><b>Joueurs</b><small>Profils, photos et nationalités</small></span>
@@ -828,6 +833,20 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   </div>
 </div>
 
+<!-- Compte du club -->
+<div class="sheet" id="sh-acct" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="acT" style="max-width:520px">
+    <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="acT">Compte du club</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <div class="fl" id="acBody"></div>
+  </div>
+</div>
+<div class="sheet" id="sh-adm" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="admT" style="max-width:620px">
+    <div class="ph"><button class="x" data-go="acct" type="button" aria-label="Retour">‹</button><h2 id="admT">Membres du club</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <button class="btn" id="admRef" type="button">Actualiser la liste</button>
+    <div class="fl" id="admBody"></div>
+  </div>
+</div>
 <!-- Joueurs -->
 <div class="sheet" id="sh-players" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="plT" style="max-width:660px">
@@ -955,6 +974,15 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 </div>
 
 <!-- Continuer une partie -->
+<div class="sheet" id="sh-pw" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pwT" style="max-width:420px">
+    <div class="ph"><h2 id="pwT">Mot de passe</h2></div>
+    <p class="note">Pour valider la rencontre, l’adversaire doit saisir son mot de passe de compte.</p>
+    <div class="pform" style="grid-template-columns:1fr"><label>Mot de passe<input id="pwI" type="password" autocomplete="current-password" autocapitalize="off"></label></div>
+    <p class="note" id="pwMsg"></p>
+    <div class="row"><button class="btn" id="pwNo" type="button">Annuler</button><button class="btn primary" id="pwGo" type="button">Valider</button></div>
+  </div>
+</div>
 <div class="sheet" id="sh-resume" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rsT" style="max-width:700px">
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="rsT">Continuer une partie</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
@@ -1037,6 +1065,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <h3>Synchronisation entre tablettes</h3>
       <p class="note">Partage les profils, les rencontres terminées et le suivi en direct avec les autres joueurs (gratuit, via Firebase). Voir le guide LISEZ-MOI-SYNCHRO pour la création du projet.</p>
       <label class="tgl"><span>Activer la synchronisation</span><input type="checkbox" id="syOn"></label>
+      <label class="tgl"><span>Comptes membres<small>Connexion par email, validation par l’administrateur (voir le guide LISEZ-MOI-COMPTES)</small></span><input type="checkbox" id="syAcct"></label>
       <label class="tgl"><span>Diffuser mes matchs en direct<small>Les autres joueurs voient le score de ma partie</small></span><input type="checkbox" id="syLive"></label>
       <div class="pform">
         <label>ID du projet Firebase<input id="syPid" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
@@ -1051,7 +1080,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         <button class="btn primary" id="syNow" type="button">Synchroniser maintenant</button>
       </div>
       <label class="full">Chaîne Twitch (vidéo du live dans « Suivi en direct »)<input id="syTw" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="batflack46"></label>
-      <label class="full">Adresse web de l’application (pour le bandeau de streaming)<input id="syWeb" type="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://mon-snooker.netlify.app"></label>
+      <label class="full">Adresse web de l’application (pour le bandeau de streaming)<input id="syWeb" type="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://batflack46.github.io/SnookerWeb/"></label>
       <p class="note">Bandeau de score façon télé pour un live (Streamlabs, OBS…) : collez le lien copié comme « page web / URL » dans votre logiciel de streaming. Ne le publiez pas : il contient l’accès à votre club.</p>
       <p class="note" id="syStat"></p>
     </div>
@@ -1145,8 +1174,9 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   var S={players:['Joueur 1','Joueur 2'],seats:['Joueur 1','Joueur 2'],frames:[newFrame()],
     history:[],paused:[],match:{id:Date.now(),date:new Date().toISOString(),bestOf:0},
     theme:'baize',vibrate:true,keepAwake:true,showNums:true,autoClock:true,sayPot:true,sayEnd:true,beeps:true,crowd:true,fxs:true,fxb:true,soT1:15,soT2:10,
-    voice:true,vLang:'en',vGender:'m',voiceName:'',vTone:100,vAcc:'',vRate:100,vAge:'adult',pocket:true,tsz:100,micOn:false,vOff:false,micLang:'auto',startReds:15,prof:{},sync:{on:false,live:true,pid:'',key:'',club:'',dev:'',lm:0,lp:0,pushed:{},pp:{},dels:[],pdels:[],popt:[]}};
+    voice:true,vLang:'en',vGender:'m',voiceName:'',vTone:100,vAcc:'',vRate:100,vAge:'adult',pocket:true,tsz:100,micOn:false,vOff:false,micLang:'auto',startReds:15,prof:{},sync:{on:false,live:true,acct:false,pid:'',key:'',club:'',dev:'',lm:0,lp:0,pushed:{},pp:{},dels:[],pdels:[],popt:[]}};
   var hist=[];
+  var ACC={members:[],view:'in',okUid:null,pwM:null,pend:0};
   var foulBy=null,foulMiss=false,foulReds=0,endWin=null,scope=0,clockRun=null;
 
   function fixFrame(f){
@@ -2652,6 +2682,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     else if(name==='live'){renderLive();openSheet('#sh-live');pollLive();}
     else if(name==='players'){pe.idx=null;renderPlayersSheet();openSheet('#sh-players');}
     else if(name==='set'){renderSettings();openSheet('#sh-set');}
+    else if(name==='acct'){acRender();openSheet('#sh-acct');if(acMe())acRefresh().then(acRender).catch(function(e){acSay(auErr(e.message),true);});}
+    else if(name==='adm'){if(!acAdmin()){goTo('acct');return;}admRender();openSheet('#sh-adm');admLoad();}
     else if(name==='tv')openTV();
     else if(name==='leave'){
       if(!matchActive()){setCtx('main');goTo('menu');}
@@ -2662,16 +2694,22 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 
   /* ---------- synchronisation entre tablettes (Firestore, API REST, sans bibliothèque) ---------- */
   var syBusy=false,syTimer=null,liveT=null,liveLast=0,liveWas=false,liveDocs=[],liveErr='';
-  function syOk(){var y=S.sync;return !!(y&&y.on&&y.pid&&y.key&&y.club&&y.club.length>=8);}
+  function syOk(){var y=S.sync;return !!(y&&y.on&&y.pid&&y.key&&y.club&&y.club.length>=8&&(!y.acct||acActive()));}
   function fsBase(){var c=OVC||S.sync;return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(c.pid)+'/databases/(default)/documents/clubs/'+encodeURIComponent(c.club);}
   function fsFetch(path,opt){
     var url=fsBase()+path+(path.indexOf('?')<0?'?':'&')+'key='+encodeURIComponent((OVC||S.sync).key);
-    return fetch(url,opt||{}).then(function(r){
-      return r.json().catch(function(){return {};}).then(function(j){
-        if(!r.ok)throw new Error((j&&j.error&&j.error.message)||('Erreur '+r.status));
-        return j;
+    function go(tok){
+      var o=opt||{};
+      if(tok)o=Object.assign({},o,{headers:Object.assign({},o.headers||{},{Authorization:'Bearer '+tok})});
+      return fetch(url,o).then(function(r){
+        return r.json().catch(function(){return {};}).then(function(j){
+          if(!r.ok)throw new Error((j&&j.error&&j.error.message)||('Erreur '+r.status));
+          return j;
+        });
       });
-    });
+    }
+    if(!OVC&&S.sync.acct&&acMe())return auToken().then(go);
+    return go(null);
   }
   function fsSet(col,id,d,u,x){
     return fsFetch('/'+col+'/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},
@@ -2703,7 +2741,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     syTimer=setTimeout(function(){syTimer=null;syncNow();},2500);
   }
   function syncNow(manual){if(OVC)return;
-    if(!syOk()){if(manual)syStatus('Complétez les trois champs et activez la synchronisation.');return Promise.resolve();}
+    if(!syOk()){if(manual)syStatus(S.sync.acct?'Connectez-vous avec un compte validé (menu Compte du club).':'Complétez les trois champs et activez la synchronisation.');return Promise.resolve();}
     if(syBusy)return Promise.resolve();
     syBusy=true;syStatus('Synchronisation…');
     var y=S.sync,t0=Date.now(),changed=false;
@@ -2739,7 +2777,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       });
       /* envoi : rencontres terminées, suppressions, profils */
       var jobs=[];
-      S.history.forEach(function(m){var id=String(m.id);if(m.seats.some(function(n){return S.prof[n]&&S.prof[n].sy===false;}))return;if(!y.pushed[id]){jobs.push(function(){return fsSet('matches',id,m,Date.now(),false).then(function(){y.pushed[id]=1;});});}});
+      if(!acCanDel()){y.dels=[];y.pdels=[];y.popt=[];}
+      S.history.forEach(function(m){var id=String(m.id);if(m.seats.some(function(n){return S.prof[n]&&S.prof[n].sy===false;}))return;if(!y.pushed[id]){jobs.push(function(){return fsSet('matches',id,m,Date.now(),false).then(function(){y.pushed[id]=1;},function(e){if(/permission|insufficient/i.test(String(e&&e.message))){y.pushed[id]=1;return;}throw e;});});}});
       y.dels.slice().forEach(function(id){jobs.push(function(){return fsSet('matches',id,{id:id},Date.now(),true).then(function(){y.dels=y.dels.filter(function(q){return q!==id;});});});});
       y.popt.slice().forEach(function(nm){jobs.push(function(){return fsSet('players',nm,{name:nm,k:'opt',by:y.dev},Date.now(),true).then(function(){y.popt=y.popt.filter(function(q){return q!==nm;});delete y.pp[nm];});});});
       Object.keys(S.prof).forEach(function(nm){var pr=S.prof[nm];if(pr.sy===false)return;if(!pr.u)pr.u=Date.now();if((y.pp[nm]||0)<pr.u){jobs.push(function(){return fsSet('players',nm,{name:nm,p:pr},pr.u,false).then(function(){y.pp[nm]=pr.u;});});}});
@@ -2788,6 +2827,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   function relTime(ms){var s=Math.max(0,Math.round((Date.now()-ms)/1000));return s<60?'il y a '+s+' s':'il y a '+Math.round(s/60)+' min';}
   function renderLive(){
     var b=$('#lvBody');if(!b)return;b.textContent='';
+    if(!syOk()&&S.sync.acct){b.appendChild(h('p','note','Connectez-vous avec un compte validé pour suivre les matchs du club.'));var bt0=h('button','btn primary','Compte du club');bt0.type='button';bt0.dataset.go='acct';b.appendChild(bt0);return;}
     if(!syOk()){
       b.appendChild(h('p','note','La synchronisation n’est pas activée. Renseignez le projet et le code du club dans Paramètres → Synchronisation entre tablettes.'));
       var bt=h('button','btn primary','Ouvrir les paramètres');bt.type='button';bt.dataset.go='params';b.appendChild(bt);return;
@@ -2992,17 +3032,17 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     var y=S.sync;
     y.pid=$('#syPid').value.trim();y.key=$('#syKey').value.trim();
     y.club=$('#syClub').value.trim().replace(/[\/\s]+/g,'-');
-    y.on=$('#syOn').checked;y.live=$('#syLive').checked;
+    y.on=$('#syOn').checked;y.live=$('#syLive').checked;y.acct=$('#syAcct').checked;
     save();
   }
   function syFill(){
     var y=S.sync;
     $('#syPid').value=y.pid;$('#syKey').value=y.key;$('#syClub').value=y.club;
-    $('#syOn').checked=!!y.on;$('#syLive').checked=y.live!==false;
+    $('#syOn').checked=!!y.on;$('#syLive').checked=y.live!==false;$('#syAcct').checked=!!y.acct;$('#histClear').hidden=!acCanDel();
   }
   ['syPid','syKey','syClub'].forEach(function(id){$('#'+id).addEventListener('change',function(){syRead();y0();});});
   function y0(){S.sync.lm=0;S.sync.lp=0;}
-  ['syOn','syLive'].forEach(function(id){$('#'+id).addEventListener('change',function(){
+  ['syOn','syLive','syAcct'].forEach(function(id){$('#'+id).addEventListener('change',function(){
     syRead();
     if(S.sync.on&&S.sync.club.length<8){syStatus('Le code du club doit contenir au moins 8 caractères.');return;}
     if(S.sync.on)syncNow(true);else syStatus('Synchronisation désactivée.');
@@ -3014,13 +3054,15 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   })();
   (function(){
     var w=$('#syWeb');
-    if(/^https?:/.test(location.protocol))w.value=(S.sync.webUrl||(location.origin+location.pathname));else w.value=S.sync.webUrl||'';
+    var DEF='https://batflack46.github.io/SnookerWeb/',loc=/^https?:/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname);
+    var wu=S.sync.webUrl;if(/\/\/(localhost|127\.)/.test(wu||''))wu='';
+    w.value=wu||(loc?(location.origin+location.pathname):DEF);
     w.addEventListener('change',function(){S.sync.webUrl=w.value.trim();save();});
   })();
   $('#syOv').addEventListener('click',function(){
     syRead();var y=S.sync,base=($('#syWeb').value||'').trim().split('#')[0];
     if(!y.pid||!y.key||!y.club){toast('Renseignez d’abord le projet, la clé et le code du club.');return;}
-    if(!/^https?:\/\//.test(base)){toast('Indiquez l’adresse web de l’application (celle de Netlify) juste en dessous.');return;}
+    if(!/^https?:\/\//.test(base)){toast('Indiquez l’adresse web de l’application (celle de GitHub Pages) juste en dessous.');return;}
     S.sync.webUrl=base;save();
     var link=base+'#ov='+btoa(encodeURIComponent(JSON.stringify({pid:y.pid,key:y.key,club:y.club})));
     try{navigator.clipboard.writeText(link).then(function(){toast('Lien du bandeau copié : collez-le dans votre logiciel de streaming.');},function(){$('#syInvite').value=link;toast('Copiez le lien affiché dans le champ.');});}
@@ -3029,7 +3071,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   $('#syCopy').addEventListener('click',function(){
     syRead();var y=S.sync;
     if(!y.pid||!y.key||!y.club){toast('Renseignez d’abord le projet, la clé et le code du club.');return;}
-    var code='SM1:'+btoa(unescape(encodeURIComponent(JSON.stringify({p:y.pid,k:y.key,c:y.club}))));
+    var code='SM1:'+btoa(unescape(encodeURIComponent(JSON.stringify({p:y.pid,k:y.key,c:y.club,a:y.acct?1:0}))));
     try{navigator.clipboard.writeText(code).then(function(){toast('Code d’invitation copié : envoyez-le aux autres joueurs.');},function(){$('#syInvite').value=code;toast('Copiez le code affiché dans le champ.');});}
     catch(e){$('#syInvite').value=code;toast('Copiez le code affiché dans le champ.');}
   });
@@ -3039,10 +3081,255 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       if(t.indexOf('SM1:')!==0)throw 0;
       var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
       if(!o.p||!o.k||!o.c)throw 0;
-      S.sync.pid=o.p;S.sync.key=o.k;S.sync.club=o.c;S.sync.on=true;y0();save();syFill();$('#syInvite').value='';
+      S.sync.pid=o.p;S.sync.key=o.k;S.sync.club=o.c;S.sync.on=true;S.sync.acct=!!o.a;y0();save();syFill();$('#syInvite').value='';
       toast('Code appliqué.');syncNow(true);
     }catch(e){toast('Code d’invitation non reconnu.');}
   });
+
+  /* ---------- comptes membres (Firebase Authentication, API REST) ---------- */
+  function acOn(){var y=S.sync;return !!(y&&y.acct&&y.pid&&y.key&&y.club);}
+  function acMe(){return (S.sync&&S.sync.au&&S.sync.au.rt)?S.sync.au:null;}
+  function acActive(){var a=acMe();return !!(acOn()&&a&&a.status==='active');}
+  function acAdmin(){return acActive()&&acMe().role==='admin';}
+  function acCanDel(){return !acOn()||acAdmin();}
+  function auErr(m){
+    var k=String(m||''),map=[['EMAIL_EXISTS','Cette adresse email a déjà un compte.'],['INVALID_LOGIN_CREDENTIALS','Email ou mot de passe incorrect.'],['INVALID_PASSWORD','Mot de passe incorrect.'],['EMAIL_NOT_FOUND','Aucun compte avec cet email.'],['WEAK_PASSWORD','Mot de passe trop faible (6 caractères minimum).'],['INVALID_EMAIL','Adresse email invalide.'],['TOO_MANY_ATTEMPTS','Trop d’essais : réessayez dans quelques minutes.'],['USER_DISABLED','Compte désactivé.'],['OPERATION_NOT_ALLOWED','La connexion par email n’est pas activée dans Firebase.'],['MISSING_PASSWORD','Saisissez le mot de passe.'],['MISSING_EMAIL','Saisissez l’adresse email.']];
+    for(var i=0;i<map.length;i++)if(k.indexOf(map[i][0])>=0)return map[i][1];
+    return /failed to fetch|network|load failed/i.test(k)?'Hors ligne : réessayez.':k;
+  }
+  function auCall(ep,body){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+ep+'?key='+encodeURIComponent(S.sync.key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok)throw new Error(auErr(j&&j.error&&j.error.message));
+        return j;
+      });
+    },function(e){throw new Error(auErr(e&&e.message));});
+  }
+  function auStore(j){
+    var a=S.sync.au=S.sync.au||{};
+    a.uid=j.localId||a.uid;a.email=j.email||a.email;a.idt=j.idToken;a.rt=j.refreshToken;
+    a.exp=Date.now()+(+j.expiresIn||3600)*1000-60000;save();
+  }
+  function auToken(){
+    var a=acMe();if(!a)return Promise.reject(new Error('Non connecté.'));
+    if(a.idt&&Date.now()<a.exp)return Promise.resolve(a.idt);
+    return fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(S.sync.key),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)}).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok)throw new Error('Session expirée : reconnectez-vous (menu Compte).');
+        a.idt=j.id_token;a.rt=j.refresh_token||a.rt;a.exp=Date.now()+(+j.expires_in||3600)*1000-60000;save();return a.idt;
+      });
+    });
+  }
+  function mvOut(o){var f={};Object.keys(o).forEach(function(k){f[k]=typeof o[k]==='number'?{integerValue:String(o[k])}:{stringValue:String(o[k]==null?'':o[k])};});return {fields:f};}
+  function mvIn(doc){
+    var f=doc.fields||{},o={uid:String(doc.name||'').split('/').pop()};
+    Object.keys(f).forEach(function(k){o[k]=f[k].stringValue!=null?f[k].stringValue:(f[k].integerValue!=null?+f[k].integerValue:'');});
+    return o;
+  }
+  function mvGet(uid){return fsFetch('/members/'+encodeURIComponent(uid)).then(mvIn);}
+  function mvPatch(uid,o,create){
+    var q=create?'':'?'+Object.keys(o).map(function(k){return 'updateMask.fieldPaths='+encodeURIComponent(k);}).join('&');
+    return fsFetch('/members/'+encodeURIComponent(uid)+q,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(mvOut(o))});
+  }
+  function acMembers(){
+    return fsFetch('/members?pageSize=300').then(function(j){
+      ACC.members=(j.documents||[]).map(mvIn).sort(function(x,y){return (x.status==='pending'?0:1)-(y.status==='pending'?0:1)||String(x.name).localeCompare(String(y.name));});
+      ACC.pend=ACC.members.filter(function(m){return m.status==='pending';}).length;
+      var add=false;
+      ACC.members.forEach(function(m){if(m.status==='active'&&m.player&&S.players.indexOf(m.player)<0){S.players.push(m.player);add=true;}});
+      if(add){save();render();if(!$('#sh-players').hidden)renderPlayersSheet();}
+      renderMenuSub();
+    });
+  }
+  function acRefresh(){
+    var a=acMe();if(!a||!acOn())return Promise.resolve();
+    return mvGet(a.uid).catch(function(e){
+      if(/not.?found|404/i.test(String(e&&e.message)))return mvPatch(a.uid,{name:a.name||String(a.email||'').split('@')[0],email:a.email||'',status:'pending',role:'member',player:'',created:Date.now()},true).then(function(){return mvGet(a.uid);});
+      throw e;
+    }).then(function(m){
+      var was=a.status;
+      a.name=m.name;a.status=m.status;a.role=m.role;a.player=m.player||'';save();
+      var p=(m.status==='active')?acMembers():Promise.resolve();
+      return p.then(function(){if(was!==a.status||m.status==='active')syncSoon();});
+    }).then(function(){renderMenuSub();});
+  }
+  function memberOf(name){var r=null;ACC.members.forEach(function(m){if(m.player===name&&name)r=m;});return r;}
+  function acLockA(){var a=acMe();return !!(acActive()&&!acAdmin()&&a.player&&S.players.indexOf(a.player)>=0);}
+  /* mot de passe de l'adversaire avant de lancer une rencontre */
+  function acGate(){
+    if(!acActive()||acAdmin())return true;
+    var me=acMe();
+    if(me.player&&setup.a!==me.player){toast('Vous jouez sous votre profil : '+me.player+'.');return false;}
+    var m=memberOf(setup.b);
+    if(!m||m.uid===me.uid)return true;
+    if(m.status!=='active'){toast('Le compte de '+setup.b+' n’est pas validé.');return false;}
+    if(ACC.okUid===m.uid){ACC.okUid=null;return true;}
+    pwAsk(m);return false;
+  }
+  function pwAsk(m){
+    ACC.pwM=m;$('#pwT').textContent='Mot de passe de '+m.name;
+    $('#pwI').value='';$('#pwMsg').textContent='';
+    $('#sh-start').hidden=true;openSheet('#sh-pw');
+    setTimeout(function(){try{$('#pwI').focus();}catch(e){}},60);
+  }
+  function pwCheck(){
+    var m=ACC.pwM,pw=$('#pwI').value;if(!m)return;
+    if(!pw){$('#pwMsg').textContent='Saisissez le mot de passe.';return;}
+    $('#pwGo').disabled=true;$('#pwMsg').textContent='Vérification…';
+    auCall('signInWithPassword',{email:m.email,password:pw,returnSecureToken:false}).then(function(){
+      $('#pwGo').disabled=false;$('#pwI').value='';ACC.okUid=m.uid;$('#sh-pw').hidden=true;startFrame();
+    }).catch(function(e){$('#pwGo').disabled=false;$('#pwMsg').textContent=/incorrect/i.test(e.message)?'Mot de passe incorrect.':e.message;});
+  }
+  $('#pwGo').addEventListener('click',pwCheck);
+  $('#pwI').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pwCheck();}});
+  $('#pwNo').addEventListener('click',function(){ACC.pwM=null;$('#pwI').value='';$('#sh-pw').hidden=true;$('#sh-start').hidden=false;});
+  /* feuille « Compte du club » */
+  function acSay(t,bad){var e=$('#acMsg');if(e){e.textContent=t||'';e.style.color=bad?'#ff9d8a':'';}}
+  function acField(box,id,type,label,ph){
+    var l=h('label','full',label),i=h('input');i.id=id;i.type=type;i.placeholder=ph||'';
+    i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');
+    i.autocomplete=type==='password'?(ACC.view==='up'?'new-password':'current-password'):(type==='email'?'email':'off');
+    l.appendChild(i);box.appendChild(l);return i;
+  }
+  function acBtn(b,txt,act,cls){var x=h('button','btn'+(cls?' '+cls:''),txt);x.type='button';x.dataset.ac=act;b.appendChild(x);return x;}
+  function acRender(){
+    var b=$('#acBody');if(!b)return;b.textContent='';
+    var y=S.sync,a=acMe(),box;
+    if(!(y.pid&&y.key&&y.club)){
+      b.appendChild(h('p','note','Collez le code d’invitation reçu de l’administrateur du club pour rejoindre le club.'));
+      box=h('div','pform');acField(box,'acInv','text','Code d’invitation (commence par SM1:)','SM1:…');b.appendChild(box);
+      acBtn(b,'Appliquer le code','inv','primary');
+    }else if(!y.acct){
+      b.appendChild(h('p','note','Les comptes membres ne sont pas activés sur cet appareil. Activez-les pour se connecter au club avec une adresse email (l’administrateur doit d’abord avoir installé les règles de sécurité : voir le guide).'));
+      acBtn(b,'Activer les comptes membres','enable','primary');
+    }else if(!a){
+      var row=h('div','row');
+      [['in','Connexion'],['up','Créer un compte']].forEach(function(q){var s=h('button','seg'+(ACC.view===q[0]?' sel':''),q[1]);s.type='button';s.dataset.ac='view';s.dataset.v=q[0];row.appendChild(s);});
+      b.appendChild(row);
+      box=h('div','pform');
+      if(ACC.view==='up')acField(box,'acName','text','Nom de joueur souhaité','ex. Baptiste');
+      acField(box,'acMail','email','Adresse email','prenom@exemple.ch');
+      acField(box,'acPass','password','Mot de passe (6 caractères minimum)','');
+      b.appendChild(box);
+      if(ACC.view==='up')b.appendChild(h('p','note','Votre demande sera envoyée à l’administrateur. Dès qu’il l’aura acceptée, vous pourrez jouer et voir toutes les statistiques du club.'));
+      acBtn(b,ACC.view==='up'?'Envoyer ma demande':'Se connecter','go','primary');
+      if(ACC.view==='in')acBtn(b,'Mot de passe oublié','reset');
+    }else{
+      var st={active:'Compte validé',pending:'En attente de validation par l’administrateur',suspended:'Compte suspendu',refused:'Demande refusée'}[a.status]||a.status||'…';
+      var k=h('div','kv');
+      [['Compte',a.name||a.email],['Email',a.email],['Statut',st],['Rôle',a.role==='admin'?'Administrateur':'Membre'],['Joueur lié',a.player||'—']].forEach(function(r){
+        var d=h('div');d.appendChild(h('span','',r[0]));var v=h('b','',String(r[1]));v.style.fontSize='16px';v.style.wordBreak='break-word';d.appendChild(v);k.appendChild(d);
+      });
+      b.appendChild(k);
+      if(a.status==='pending')b.appendChild(h('p','note','Votre demande est en attente. Revenez ici plus tard : cette page se met à jour toute seule.'));
+      if(a.status==='active'&&!a.player)b.appendChild(h('p','note','Votre compte n’est pas encore lié à un joueur : l’administrateur doit le faire.'));
+      if(acAdmin())acBtn(b,'Gérer les membres'+(ACC.pend?' ('+ACC.pend+' demande'+(ACC.pend>1?'s':'')+')':''),'adm','primary');
+      acBtn(b,'Actualiser','refresh');
+      acBtn(b,'Se déconnecter','out','danger');
+    }
+    var m=h('p','note');m.id='acMsg';b.appendChild(m);
+  }
+  function acApplyInvite(t){
+    try{
+      if(t.indexOf('SM1:')!==0)throw 0;
+      var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
+      if(!o.p||!o.k||!o.c)throw 0;
+      S.sync.pid=o.p;S.sync.key=o.k;S.sync.club=o.c;S.sync.on=true;S.sync.acct=!!o.a;y0();save();syFill();
+      return true;
+    }catch(e){return false;}
+  }
+  $('#acBody').addEventListener('click',function(e){
+    var t=e.target.closest('[data-ac]');if(!t)return;
+    var act=t.dataset.ac,v=function(id){var x=$('#'+id);return x?x.value.trim():'';};
+    if(act==='view'){ACC.view=t.dataset.v;acRender();return;}
+    if(act==='inv'){if(acApplyInvite(v('acInv'))){toast('Code appliqué.');acRender();}else acSay('Code d’invitation non reconnu.',true);return;}
+    if(act==='enable'){S.sync.acct=true;S.sync.on=true;save();syFill();acRender();return;}
+    if(act==='refresh'){acSay('Actualisation…');acRefresh().then(function(){acRender();}).catch(function(er){acSay(auErr(er.message),true);});return;}
+    if(act==='out'){delete S.sync.au;ACC.members=[];ACC.pend=0;save();acRender();renderMenuSub();return;}
+    if(act==='adm'){goTo('adm');return;}
+    if(act==='reset'){
+      var em=v('acMail');if(!em){acSay('Saisissez d’abord votre adresse email.',true);return;}
+      auCall('sendOobCode',{requestType:'PASSWORD_RESET',email:em}).then(function(){acSay('Email envoyé : suivez le lien pour choisir un nouveau mot de passe.');}).catch(function(er){acSay(er.message,true);});return;
+    }
+    if(act==='go'){
+      var em2=v('acMail'),pw=$('#acPass').value,nm=cleanName(v('acName'));
+      if(!em2||!pw){acSay('Saisissez l’email et le mot de passe.',true);return;}
+      if(ACC.view==='up'&&!nm){acSay('Indiquez le nom de joueur souhaité.',true);return;}
+      t.disabled=true;acSay('Un instant…');
+      var p=ACC.view==='up'
+        ?auCall('signUp',{email:em2,password:pw,returnSecureToken:true}).then(function(j){auStore(j);S.sync.au.name=nm;save();return mvPatch(j.localId,{name:nm,email:em2,status:'pending',role:'member',player:'',created:Date.now()},true);})
+        :auCall('signInWithPassword',{email:em2,password:pw,returnSecureToken:true}).then(function(j){auStore(j);});
+      p.then(function(){return acRefresh();}).then(function(){acRender();renderMenuSub();toast(ACC.view==='up'?'Demande envoyée à l’administrateur.':'Connecté.');}).catch(function(er){t.disabled=false;
+        if(ACC.view==='up'&&acMe()&&!acMe().status){/* compte créé mais fiche non écrite : on se reconnectera */}
+        acSay(auErr(er.message),true);});
+    }
+  });
+  /* panneau administrateur */
+  var ST_LBL={active:'Actif',pending:'En attente',suspended:'Suspendu',refused:'Refusé'};
+  function admRender(){
+    var b=$('#admBody');if(!b)return;b.textContent='';
+    var me=acMe();
+    var names=knownNames();
+    var taken={};ACC.members.forEach(function(m){if(m.player&&m.status!=='refused')taken[m.player]=m.uid;});
+    if(!ACC.members.length){b.appendChild(h('p','note','Aucun membre pour le moment.'));return;}
+    var pend=ACC.members.filter(function(m){return m.status==='pending';});
+    function card(m){
+      var c=h('div','mbr'),top=h('div','');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap';
+      var nb=h('b','',m.name||'?');nb.style.fontSize='17px';top.appendChild(nb);
+      top.appendChild(h('span','badge'+(m.status==='active'?' win':(m.status==='pending'?'':' loss')),ST_LBL[m.status]||m.status));
+      c.appendChild(top);
+      var s2=h('small','',(m.email||'')+(m.role==='admin'?' · administrateur':'')+(m.created?' · demande du '+fmtDate(new Date(m.created).toISOString()):''));s2.style.color='var(--ink-dim)';s2.style.wordBreak='break-all';c.appendChild(s2);
+      var lb=h('label','',m.status==='pending'?'Lier à un joueur existant (ou créer un nouveau)':'Joueur lié'),sel=h('select');sel.dataset.apl=m.uid;
+      lb.style.cssText='display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-dim)';
+      sel.style.cssText='min-height:44px;border-radius:10px;border:1px solid var(--bz-line);background:var(--bz-0);color:var(--ink);font:inherit;font-size:16px;padding:0 10px';
+      var o0=h('option','',m.status==='pending'?'➕ Nouveau joueur « '+(m.name||'')+' »':'— aucun —');o0.value='';sel.appendChild(o0);
+      names.forEach(function(n){if(taken[n]&&taken[n]!==m.uid)return;var o=h('option','',n);o.value=n;if(n===m.player)o.selected=true;sel.appendChild(o);});
+      lb.appendChild(sel);c.appendChild(lb);
+      var row=h('div','row');
+      function bt(txt,act,cls){var x=h('button','btn'+(cls?' '+cls:''),txt);x.type='button';x.dataset.adm=act;x.dataset.uid=m.uid;row.appendChild(x);}
+      if(m.status==='pending'){bt('Accepter','ok','primary');bt('Refuser','no','danger');}
+      else{
+        if(m.status==='active'){if(m.uid!==me.uid)bt('Suspendre','sus','danger');}
+        else bt('Réactiver','ok2','primary');
+        if(m.status==='active'&&m.uid!==me.uid)bt(m.role==='admin'?'Retirer admin':'Nommer admin','role');
+        if(m.email)bt('Réinitialiser le mot de passe','rst');
+      }
+      c.appendChild(row);return c;
+    }
+    if(pend.length){var hp=h('h3','','Demandes en attente ('+pend.length+')');b.appendChild(hp);pend.forEach(function(m){b.appendChild(card(m));});}
+    b.appendChild(h('h3','','Membres'));
+    ACC.members.filter(function(m){return m.status!=='pending';}).forEach(function(m){b.appendChild(card(m));});
+    var mm=h('p','note');mm.id='admMsg';b.appendChild(mm);
+  }
+  function admSay(t,bad){var e=$('#admMsg');if(e){e.textContent=t||'';e.style.color=bad?'#ff9d8a':'';}}
+  function admLoad(){acMembers().then(admRender).catch(function(e){var b=$('#admBody');b.textContent='';b.appendChild(h('p','note','Erreur : '+auErr(e.message)));});}
+  function admSet(uid,o,msg){
+    return mvPatch(uid,o).then(function(){return acMembers();}).then(function(){admRender();admSay(msg||'Enregistré.');}).catch(function(e){admSay('Erreur : '+auErr(e.message),true);});
+  }
+  $('#admBody').addEventListener('click',function(e){
+    var t=e.target.closest('[data-adm]');if(!t)return;
+    var act=t.dataset.adm,uid=t.dataset.uid,m=ACC.members.filter(function(q){return q.uid===uid;})[0];if(!m)return;
+    var card=t.closest('.mbr'),sel=card.querySelector('select');
+    if(act==='ok'){
+      var p=sel.value||cleanName(m.name);
+      if(!p){admSay('Indiquez un nom de joueur.',true);return;}
+      if(S.players.indexOf(p)<0){S.players.push(p);save();}
+      admSet(uid,{status:'active',player:p},m.name+' est accepté(e), lié(e) à « '+p+' ».');return;
+    }
+    if(act==='no'){twoTap(t,'Confirmer le refus',function(){admSet(uid,{status:'refused'},'Demande refusée.');});return;}
+    if(act==='sus'){twoTap(t,'Confirmer la suspension',function(){admSet(uid,{status:'suspended'},'Compte suspendu.');});return;}
+    if(act==='ok2'){admSet(uid,{status:'active'},'Compte réactivé.');return;}
+    if(act==='role'){twoTap(t,'Confirmer',function(){admSet(uid,{role:m.role==='admin'?'member':'admin'},'Rôle modifié.');});return;}
+    if(act==='rst'){auCall('sendOobCode',{requestType:'PASSWORD_RESET',email:m.email}).then(function(){admSay('Email de réinitialisation envoyé à '+m.email+'.');}).catch(function(er){admSay(er.message,true);});}
+  });
+  $('#admBody').addEventListener('change',function(e){
+    var s=e.target.closest('[data-apl]');if(!s)return;
+    var m=ACC.members.filter(function(q){return q.uid===s.dataset.apl;})[0];if(!m||m.status==='pending')return;
+    if(s.value&&S.players.indexOf(s.value)<0){S.players.push(s.value);save();}
+    admSet(m.uid,{player:s.value},s.value?m.name+' est lié(e) à « '+s.value+' ».':'Liaison retirée.');
+  });
+  $('#admRef').addEventListener('click',admLoad);
+  setInterval(function(){if(acOn()&&acMe()&&document.visibilityState==='visible'){(acActive()?acMembers():acRefresh()).then(function(){if(!$('#sh-acct').hidden)acRender();if(!$('#sh-adm').hidden)admRender();}).catch(function(){});}},90000);
 
   /* ---------- player profiles ---------- */
   var COUNTRIES=[['CH','Suisse'],['FR','France'],['BE','Belgique'],['LU','Luxembourg'],['DE','Allemagne'],['AT','Autriche'],['IT','Italie'],['ES','Espagne'],['PT','Portugal'],['GB','Royaume-Uni'],['IE','Irlande'],['NL','Pays-Bas'],['DK','Danemark'],['SE','Suède'],['NO','Norvège'],['FI','Finlande'],['IS','Islande'],['PL','Pologne'],['CZ','Tchéquie'],['SK','Slovaquie'],['HU','Hongrie'],['RO','Roumanie'],['BG','Bulgarie'],['GR','Grèce'],['TR','Turquie'],['HR','Croatie'],['SI','Slovénie'],['RS','Serbie'],['BA','Bosnie-Herzégovine'],['AL','Albanie'],['XK','Kosovo'],['MK','Macédoine du Nord'],['ME','Monténégro'],['UA','Ukraine'],['RU','Russie'],['LT','Lituanie'],['LV','Lettonie'],['EE','Estonie'],['MT','Malte'],['CY','Chypre'],['US','États-Unis'],['CA','Canada'],['MX','Mexique'],['BR','Brésil'],['AR','Argentine'],['CL','Chili'],['CO','Colombie'],['PE','Pérou'],['UY','Uruguay'],['CN','Chine'],['HK','Hong Kong'],['TW','Taïwan'],['JP','Japon'],['KR','Corée du Sud'],['TH','Thaïlande'],['VN','Viêt Nam'],['PH','Philippines'],['MY','Malaisie'],['SG','Singapour'],['ID','Indonésie'],['IN','Inde'],['PK','Pakistan'],['LK','Sri Lanka'],['IR','Iran'],['IL','Israël'],['AE','Émirats arabes unis'],['SA','Arabie saoudite'],['QA','Qatar'],['EG','Égypte'],['MA','Maroc'],['DZ','Algérie'],['TN','Tunisie'],['SN','Sénégal'],['CI','Côte d’Ivoire'],['CM','Cameroun'],['ZA','Afrique du Sud'],['AU','Australie'],['NZ','Nouvelle-Zélande']];
@@ -3102,7 +3389,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     $('#pfNoPhoto').hidden=!pe.photo;
     var seated=pe.idx>=0&&S.seats.indexOf(n)>=0&&!(S.frames.length===1&&pristine(F())&&S.history.length+S.paused.length>=0&&S.players.length>2);
     $('#pfDel').hidden=pe.idx<0;
-    $('#pfDel').disabled=seated||S.players.length<=2;
+    $('#pfDel').disabled=seated||S.players.length<=2||!acCanDel();
     $('#pfDel').title=seated?'Ce joueur est à la table (partie commencée)':(S.players.length<=2?'Créez d’abord un autre joueur : il en faut au moins deux':'');
   }
   function openProfile(idx){pe.idx=idx;pe.init=false;renderPlayersSheet();}
@@ -3445,6 +3732,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   }
   function renderMenuSub(){
     var n=S.paused.length+(matchActive()?1:0);
+    var as=$('#acctSub');if(as){var a0=acMe();as.textContent=!(S.sync.pid&&S.sync.key&&S.sync.club)?'Rejoindre le club avec un code d’invitation':(!S.sync.acct?'Comptes membres non activés':(!a0?'Se connecter ou créer un compte':(acAdmin()&&ACC.pend?ACC.pend+' demande'+(ACC.pend>1?'s':'')+' à valider':(a0.status==='active'?(a0.name||a0.email)+(a0.role==='admin'?' · administrateur':''):(a0.status==='pending'?'Demande en attente de validation':'Compte '+a0.status)))));}
     $('#resumeSub').textContent=n?plural(n,'rencontre à reprendre','rencontres à reprendre'):'Aucune rencontre en pause';
   }
   function renderResume(){
@@ -3518,7 +3806,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     mr.appendChild(h('span','ms',wonBy(m.frames,i)+' – '+wonBy(m.frames,1-i)));
     head.appendChild(mr);
     card.appendChild(head);
-    if(!pv.open[m.id]&&!m.current){var qd=h('button','qdel','🗑 Supprimer');qd.type='button';qd.dataset.del=String(m.id);card.appendChild(qd);}
+    if(!pv.open[m.id]&&!m.current&&acCanDel()){var qd=h('button','qdel','🗑 Supprimer');qd.type='button';qd.dataset.del=String(m.id);card.appendChild(qd);}
     if(pv.open[m.id]){
       var body=h('div','mbody');
       var t=h('div','stable');
@@ -3542,9 +3830,9 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
           var eb=h('button','btn',q[1]);eb.type='button';eb.dataset.exp=q[0];eb.dataset.mid=String(m.id);eb.style.whiteSpace='normal';ex.appendChild(eb);
         });
         body.appendChild(ex);
-        var del=h('button','btn danger','Supprimer cette rencontre');del.type='button';del.dataset.del=String(m.id);
+        if(acCanDel()){var del=h('button','btn danger','Supprimer cette rencontre');del.type='button';del.dataset.del=String(m.id);
         del.style.whiteSpace='normal';
-        body.appendChild(del);
+        body.appendChild(del);}else body.appendChild(h('p','note','Seul l’administrateur peut supprimer une rencontre validée.'));
       }
       card.appendChild(body);
     }
@@ -3829,7 +4117,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     mode=mode==='match'?'match':'frame';
     setup.mode=mode;setup.reds=S.startReds||15;setup.busy=false;tossId++;
     if(mode==='match'){
-      setup.a=S.seats[0];setup.b=S.seats[1];setup.bestOf=S.match.shoot?0:(S.match.bestOf||0);setup.shoot=false;setup.t1=S.soT1||15;setup.t2=S.soT2||10;setup.starter=null;
+      setup.a=S.seats[0];setup.b=S.seats[1];if(acLockA())setup.a=acMe().player;if(acLockA()&&setup.b===setup.a)setup.b=S.players.filter(function(n){return n!==setup.a;})[0]||setup.b;setup.bestOf=S.match.shoot?0:(S.match.bestOf||0);setup.shoot=false;setup.t1=S.soT1||15;setup.t2=S.soT2||10;setup.starter=null;
       $('#tossNote').textContent='';
     }else{
       setup.shoot=!!S.match.shoot;if(setup.shoot)setup.reds=15;
@@ -3850,6 +4138,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       ['a','b'].forEach(function(k,i){
         var sel=$('#startSeat'+i);sel.textContent='';
         S.players.forEach(function(p){var o=h('option','',p);o.value=p;if(p===setup[k])o.selected=true;sel.appendChild(o);});
+        sel.disabled=(i===0&&acLockA());
       });
       Array.prototype.forEach.call(document.querySelectorAll('#fmtPick [data-b]'),function(b){b.classList.toggle('sel',+b.dataset.b===setup.bestOf);});
       Array.prototype.forEach.call(document.querySelectorAll('#modePick [data-m]'),function(b){b.classList.toggle('sel',(+b.dataset.m===1)===setup.shoot);});
@@ -3903,6 +4192,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     step();
   }
   function startFrame(){
+    if(setup.mode==='match'&&setup.starter!==null&&!setup.busy&&setup.a!==setup.b&&!acGate())return;
     setCtx('game');
     if(setup.starter===null||setup.busy)return;
     if(setup.mode==='match'){
@@ -4111,6 +4401,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   });
   $('#bkGo').addEventListener('click',function(){twoTap($('#bkGo'),'Confirmer : remplacer les données actuelles',importBackup);});
   $('#histClear').addEventListener('click',function(){
+    if(!acCanDel()){toast('Réservé à l’administrateur.');return;}
     twoTap($('#histClear'),'Confirmer : effacer l’historique',function(){S.history=[];save();toast('Historique effacé.');});
   });
   $('#psBack').addEventListener('click',function(){
@@ -4133,6 +4424,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       var fcn=document.querySelector('#psBody .fchip');if(fcn&&fcn.scrollIntoView)fcn.scrollIntoView({behavior:'smooth',block:'start'});return;}
     var del=t.closest('[data-del]');
     if(del){
+      if(!acCanDel()){toast('Réservé à l’administrateur.');return;}
       var id=del.dataset.del;
       twoTap(del,'Confirmer la suppression',function(){
         S.history=S.history.filter(function(m){return String(m.id)!==id;});
