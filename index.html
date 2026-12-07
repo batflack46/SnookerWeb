@@ -1073,7 +1073,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
         <label>ID du projet Firebase<input id="syPid" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
         <label>Clé API<input id="syKey" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
         <label class="full">Code du club (au moins 8 caractères, à garder secret)<input id="syClub" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="40"></label>
-        <label class="full">Code d’invitation d’un autre joueur<input id="syInvite" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Collez ici le code reçu (commence par SM1:)"></label>
+        <label class="full">Code d’invitation d’un autre joueur<input id="syInvite" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Collez ici le code du club reçu (ex. BCFsnooker)"></label>
       </div>
       <div class="row">
         <button class="btn" id="syPaste" type="button">Appliquer le code reçu</button>
@@ -3077,19 +3077,28 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     try{navigator.clipboard.writeText(link).then(function(){toast('Lien du bandeau copié : collez-le dans votre logiciel de streaming.');},function(){$('#syInvite').value=link;toast('Copiez le lien affiché dans le champ.');});}
     catch(e){$('#syInvite').value=link;toast('Copiez le lien affiché dans le champ.');}
   });
+  /* code d'invitation court : simplement le code du club (le projet Firebase de l'application est intégré) */
+  var DEFCFG={p:'snooker-manager-by-bat',k:'AIzaSyDRagg5fzinCoMiIo53iRpDG9LMTD2EmDA'};
+  function parseInvite(t){
+    t=String(t||'').trim();
+    if(t.indexOf('SM1:')===0){
+      var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
+      if(!o.p||!o.k||!o.c)throw 0;return o;
+    }
+    if(/^[A-Za-z0-9_-]{8,40}$/.test(t))return {p:DEFCFG.p,k:DEFCFG.k,c:t,a:1};
+    throw 0;
+  }
   $('#syCopy').addEventListener('click',function(){
     syRead();var y=S.sync;
     if(!y.pid||!y.key||!y.club){toast('Renseignez d’abord le projet, la clé et le code du club.');return;}
-    var code='SM1:'+btoa(unescape(encodeURIComponent(JSON.stringify({p:y.pid,k:y.key,c:y.club,a:y.acct?1:0}))));
+    var code=(y.pid===DEFCFG.p&&y.key===DEFCFG.k&&y.acct)?y.club:'SM1:'+btoa(unescape(encodeURIComponent(JSON.stringify({p:y.pid,k:y.key,c:y.club,a:y.acct?1:0}))));
     try{navigator.clipboard.writeText(code).then(function(){toast('Code d’invitation copié : envoyez-le aux autres joueurs.');},function(){$('#syInvite').value=code;toast('Copiez le code affiché dans le champ.');});}
     catch(e){$('#syInvite').value=code;toast('Copiez le code affiché dans le champ.');}
   });
   $('#syPaste').addEventListener('click',function(){
     var t=$('#syInvite').value.trim();
     try{
-      if(t.indexOf('SM1:')!==0)throw 0;
-      var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
-      if(!o.p||!o.k||!o.c)throw 0;
+      var o=parseInvite(t);
       S.sync.pid=o.p;S.sync.key=o.k;S.sync.club=o.c;S.sync.on=true;S.sync.acct=!!o.a;y0();save();syFill();$('#syInvite').value='';
       toast('Code appliqué.');syncNow(true);
     }catch(e){toast('Code d’invitation non reconnu.');}
@@ -3210,8 +3219,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     var b=$('#acBody');if(!b)return;b.textContent='';
     var y=S.sync,a=acMe(),box;
     if(!(y.pid&&y.key&&y.club)){
-      b.appendChild(h('p','note','Collez le code d’invitation reçu de l’administrateur du club pour rejoindre le club.'));
-      box=h('div','pform');acField(box,'acInv','text','Code d’invitation (commence par SM1:)','SM1:…');b.appendChild(box);
+      b.appendChild(h('p','note','Saisissez le code du club reçu de l’administrateur pour rejoindre le club.'));
+      box=h('div','pform');acField(box,'acInv','text','Code du club reçu de l’administrateur','ex. BCFsnooker');b.appendChild(box);
       acBtn(b,'Appliquer le code','inv','primary');
     }else if(!y.acct){
       b.appendChild(h('p','note','Les comptes membres ne sont pas activés sur cet appareil. Activez-les pour se connecter au club avec une adresse email (l’administrateur doit d’abord avoir installé les règles de sécurité : voir le guide).'));
@@ -3245,9 +3254,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   }
   function acApplyInvite(t){
     try{
-      if(t.indexOf('SM1:')!==0)throw 0;
-      var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
-      if(!o.p||!o.k||!o.c)throw 0;
+      var o=parseInvite(t);
       S.sync.pid=o.p;S.sync.key=o.k;S.sync.club=o.c;S.sync.on=true;S.sync.acct=!!o.a;y0();save();syFill();
       return true;
     }catch(e){return false;}
