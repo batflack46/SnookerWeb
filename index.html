@@ -122,6 +122,12 @@ button:disabled{cursor:default}
 .tile.warn.pulse{animation:soPulse .5s ease-in-out infinite alternate}
 @keyframes soPulse{from{background:var(--bz-1)}to{background:color-mix(in srgb,var(--alert) 28%,var(--bz-1))}}
 .hint.up{color:var(--alert);font-weight:600}
+.scr{flex-wrap:nowrap!important;overflow:visible;min-width:0}
+.scr .sc{flex:none}
+.df{flex:none;white-space:nowrap;overflow:visible;font-size:clamp(16px,3.4vh,26px)}
+.dots{flex-wrap:nowrap!important;overflow:hidden;height:14px;min-height:14px!important;flex:none}
+.bk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.5em;min-height:0!important;line-height:1.5em}
 .startbox{display:flex;justify-content:center}
 .strip.so #clock{cursor:pointer;text-decoration:underline dotted;text-underline-offset:6px}
 .startbox .btn{min-width:min(420px,90%);min-height:54px;font-size:24px}
@@ -527,6 +533,78 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 @keyframes pnBack{from{opacity:0;transform:translateX(-28px) scale(.97)}}
 @keyframes chIn{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== BÊTA : nouvel affichage du compteur ===== */
+.nr{--nf:clamp(30px,7.4vh,46px);gap:12px}
+.card{position:relative}
+.av{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:min(30%,25vh);height:auto;aspect-ratio:1;max-width:none;border-radius:50%;border-width:4px;box-shadow:0 6px 22px rgba(0,0,0,.45);background-position:center top}
+.nr:has(.av:not([hidden])){padding-right:calc(min(30%,25vh) + 28px)}
+@media (max-width:560px) and (orientation:portrait){.av{height:auto;width:30%;max-width:none;right:8px;top:auto;bottom:10px;transform:none;border-width:3px}.nr:has(.av:not([hidden])){padding-right:calc(36% + 4px)}}
+.nm{font-size:calc(clamp(30px,7.4vh,46px)*var(--ts,1));letter-spacing:.035em;line-height:1.05}
+.cards{gap:12px;margin-top:14px}
+.card.on{transform:scale(1.008)!important;box-shadow:0 0 0 4px var(--pc),0 8px 40px -6px var(--pc),0 0 18px 0 color-mix(in srgb,var(--pc) 45%,transparent),inset 0 0 60px -18px var(--pc)!important}
+.cc{font-size:clamp(16px,3.6vh,22px)!important;padding:10px 22px!important;margin-top:8px!important;border-width:2px!important;font-weight:600;background:color-mix(in srgb,var(--alert) 14%,transparent)}
+.card{transition:border-color .2s,box-shadow .25s,background .25s,opacity .25s,filter .25s,transform .25s}
+.cards:has(.card.on) .card:not(.on){opacity:.38;filter:saturate(.3) brightness(.8);transform:scale(.985)}
+.cards:has(.card.on) .card:not(.on) .av{filter:grayscale(1)}
+.card.on{border-color:var(--pc);background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 36%,var(--bz-2)),color-mix(in srgb,var(--pc) 10%,var(--bz-2)) 75%);box-shadow:0 0 0 4px var(--pc),0 0 64px -2px var(--pc),0 0 18px 0 color-mix(in srgb,var(--pc) 55%,transparent),inset 0 0 60px -18px var(--pc);transform:translateY(-3px) scale(1.012)}
+.card.on .nm{text-shadow:0 0 18px color-mix(in srgb,var(--pc) 55%,transparent)}
+.card.on .tag{align-self:flex-start;background:var(--pc);color:#0b1a12;font-weight:700;padding:2px 12px;border-radius:999px;letter-spacing:.1em}
+.card.on .sc{text-shadow:0 0 24px color-mix(in srgb,var(--pc) 45%,transparent)}
+.apb{width:clamp(62px,8.4vw,92px);height:clamp(60px,10vh,84px);border-radius:18px}
+.appl{gap:10px}
+.actrow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;flex:none}
+.actrow:has(.pkb[hidden]){grid-template-columns:1fr 1fr}
+.actrow .btn{min-height:clamp(60px,11.5vh,84px);font-size:clamp(22px,4.6vh,32px);letter-spacing:.08em;font-weight:700}
+.actrow .btn.foul{background:color-mix(in srgb,var(--alert) 16%,var(--bz-1));border-width:2px}
+.actrow .btn.foul:active:not(:disabled){background:color-mix(in srgb,var(--alert) 32%,var(--bz-1))}
+.actrow .pkb{margin:0;min-height:0;min-width:clamp(190px,24vw,280px);font-size:clamp(18px,4.2vh,26px);padding:0 24px}
+@media (orientation:landscape) and (max-height:520px){
+  .nr{--nf:clamp(22px,8vh,32px)}
+  .nm{font-size:calc(clamp(22px,8vh,32px)*var(--ts,1))}
+  .actrow{gap:6px}
+  .actrow .btn{min-height:42px;font-size:17px}
+  .actrow .pkb{min-width:150px;font-size:15px;padding:0 12px;min-height:42px}
+  .apb{width:54px;height:44px}
+}
+@media (max-width:560px) and (orientation:portrait){
+  .actrow{grid-template-columns:1fr 1fr}
+  .actrow .pkb{grid-column:1/-1;order:3;min-height:48px}
+  .actrow .btn{min-height:56px}
+  .apb{width:46px;height:46px}
+  .appl{gap:6px}
+  .nr{--nf:21px;gap:6px}
+  .nm{font-size:calc(21px*var(--ts,1))}
+}
+@media (prefers-reduced-motion:reduce){.card,.card.on{transform:none!important}}
+
+/* bêta : une seule ligne en haut */
+.top{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+.top .strip{gap:6px;min-width:0}
+.top .tile{padding:3px 10px;border-radius:10px;display:flex;flex-direction:column;justify-content:center}
+.top .tile .lb{font-size:10px;letter-spacing:.12em;line-height:1.1}
+.top .tile .val{font-size:clamp(20px,4.6vh,28px)}
+.top .tile .inl{gap:4px}
+.top .step{width:26px;height:26px;font-size:18px}
+.top .mid{white-space:nowrap}
+.top .mid b{font-size:clamp(18px,3.8vh,24px)}
+@media (max-width:700px){.top{grid-template-columns:auto 1fr auto}.top .strip{grid-column:1/-1;grid-row:2}.top .mid{justify-self:center}}
+
+/* bêta : score des frames centré + tuiles compactes centrées */
+.top .tile{align-items:center;text-align:center}
+.top .tile .lb{text-align:center;width:100%}
+.top .tile .inl{justify-content:center;gap:8px}
+.top .tile .val{text-align:center}
+.top .strip{grid-template-columns:repeat(3,auto);justify-content:start}
+.top .strip.so{grid-template-columns:repeat(4,auto)}
+.top .mid small{font-size:12px;letter-spacing:.2em}
+.top .mid b{font-size:clamp(26px,5.6vh,38px);line-height:1.05}
+@media (min-width:900px){
+  .top{position:relative;display:flex;align-items:center;gap:10px}
+  .top .strip{flex:0 1 auto;max-width:calc(50% - 130px)}
+  .top .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+  .top .r{margin-left:auto}
+}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
@@ -537,6 +615,31 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       Menu
     </button>
+    <section class="strip" id="strip" aria-label="État de la table">
+      <div class="tile">
+        <div class="lb">Rouges restantes</div>
+        <div class="inl">
+          <button class="step" id="redsDown" type="button" aria-label="Retirer une rouge">−</button>
+          <span class="val" id="reds">15</span>
+          <button class="step" id="redsUp" type="button" aria-label="Ajouter une rouge">+</button>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="lb">Points restants</div>
+        <div class="val" id="left">147</div>
+      </div>
+      <div class="tile">
+        <div class="lb" id="clockLb">Chrono</div>
+        <div class="inl">
+          <span class="val" id="clock">00:00</span>
+          <button class="step" id="clockBtn" type="button" aria-label="Lancer le chrono"></button>
+        </div>
+      </div>
+      <div class="tile" id="soTile" hidden>
+        <div class="lb">Coup</div>
+        <div class="val" id="soShot">15</div>
+      </div>
+    </section>
     <div class="mid"><small id="frameNo">Frame 1</small><b id="frameScore">0 – 0</b></div>
     <div class="r hr">
       <button class="btn ghost" id="openStats" type="button">
@@ -558,31 +661,6 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     </div>
   </header>
 
-  <section class="strip" id="strip" aria-label="État de la table">
-    <div class="tile">
-      <div class="lb">Rouges restantes</div>
-      <div class="inl">
-        <button class="step" id="redsDown" type="button" aria-label="Retirer une rouge">−</button>
-        <span class="val" id="reds">15</span>
-        <button class="step" id="redsUp" type="button" aria-label="Ajouter une rouge">+</button>
-      </div>
-    </div>
-    <div class="tile">
-      <div class="lb">Points restants</div>
-      <div class="val" id="left">147</div>
-    </div>
-    <div class="tile">
-      <div class="lb" id="clockLb">Chrono</div>
-      <div class="inl">
-        <span class="val" id="clock">00:00</span>
-        <button class="step" id="clockBtn" type="button" aria-label="Lancer le chrono"></button>
-      </div>
-    </div>
-    <div class="tile" id="soTile" hidden>
-      <div class="lb">Coup</div>
-      <div class="val" id="soShot">15</div>
-    </div>
-  </section>
 
   <section class="cards" aria-label="Joueurs">
     <button class="card p0" id="c0" type="button" aria-pressed="false">
@@ -595,9 +673,9 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <span class="cc" id="cc0" role="button" tabindex="0" hidden>Concéder la frame</span>
     </button>
     <div class="appl" id="appl" role="group" aria-label="Applaudissements">
-      <button class="apb" data-l="1" type="button" aria-label="Applaudissements légers" style="font-size:18px">👏</button>
-      <button class="apb" data-l="2" type="button" aria-label="Applaudissements moyens" style="font-size:25px">👏</button>
-      <button class="apb" data-l="3" type="button" aria-label="Applaudissements forts" style="font-size:34px">👏</button>
+      <button class="apb" data-l="1" type="button" aria-label="Applaudissements légers" style="font-size:24px">👏</button>
+      <button class="apb" data-l="2" type="button" aria-label="Applaudissements moyens" style="font-size:32px">👏</button>
+      <button class="apb" data-l="3" type="button" aria-label="Applaudissements forts" style="font-size:44px">👏</button>
     </div>
     <button class="card p1" id="c1" type="button" aria-pressed="false">
       <span class="nr"><span class="av" id="av1" hidden></span><span class="fg" id="fg1" hidden></span><span class="nm" id="n1"></span><span class="tb" id="tb1" hidden>Touching ball</span></span>
@@ -610,7 +688,12 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     </button>
   </section>
 
-  <div class="hintrow"><button class="pkb" id="pkBtn" type="button" aria-label="Poche d’angle ou médiane" hidden>Poche : angle</button><div class="hint" id="hint" aria-live="polite"></div></div>
+  <div class="hint" id="hint" aria-live="polite"></div>
+  <div class="actrow" id="actrow">
+    <button class="btn foul" id="foulBtn" type="button">Faute</button>
+    <button class="pkb" id="pkBtn" type="button" aria-label="Poche d’angle ou médiane" hidden>Poche : angle</button>
+    <button class="btn free" id="freeBtn" type="button">Free ball</button>
+  </div>
   <div class="startbox" id="soStartBox" hidden><button class="btn primary" id="soStart" type="button">Start · lancer le chrono</button></div>
 
   <section class="dock">
@@ -625,8 +708,6 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <button class="ball c7" data-v="7" type="button" aria-label="Noire, 7 points">7</button>
     </div>
     <div class="acts">
-      <button class="btn foul" id="foulBtn" type="button">Faute</button>
-      <button class="btn free" id="freeBtn" type="button">Free ball</button>
       <button class="btn" id="touchBtn" type="button">Touching ball</button>
       <button class="btn" id="undoBtn" type="button" aria-label="Annuler la dernière action">
         <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
@@ -679,7 +760,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     <button class="seg" id="foulMissBtn" type="button" aria-pressed="false">Miss : aucune bille touchée</button>
     <div class="fl"><h3 id="foulValT">Points pour l'adversaire</h3>
       <div class="fl" id="foulVals">
-        <button class="seg fnone" data-f="4" type="button"><span>Aucune bille touchée / blanche empochée</span><b>4</b></button>
+        <button class="seg fnone" data-f="4" type="button"><span>Bille blanche empochée</span><b>4</b></button>
         <button class="seg fnone" id="foulSO" data-f="5" type="button" hidden><span>Ni bille empochée ni bande touchée</span><b>5</b></button>
         <div class="row">
           <button class="seg fv c4" data-f="4" type="button"><b>4</b><small>Jaune · verte · marron</small></button>
@@ -1012,6 +1093,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       <div class="skins" id="skins"></div>
       <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
       <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
+      <label class="tgl"><span>Photo de profil sur le tableau de score<small>Affiche la photo du joueur (si elle existe dans son profil) à côté de son nom</small></span><input type="checkbox" data-tg="showPhoto"></label>
       <label class="lab" for="tsz"><span>Taille des scores et des noms : <b id="tszVal">100</b> %</span><input type="range" id="tsz" min="100" max="180" step="10" value="100"></label>
       <label class="tgl"><span>Animation score (points, breaks, frame gagnée)</span><input type="checkbox" data-tg="fxs"></label>
       <label class="tgl"><span>Animation billes 3D (bille qui roule vers la poche)</span><input type="checkbox" data-tg="fxb"></label>
@@ -1174,7 +1256,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   ];
   var S={players:['Joueur 1','Joueur 2'],seats:['Joueur 1','Joueur 2'],frames:[newFrame()],
     history:[],paused:[],match:{id:Date.now(),date:new Date().toISOString(),bestOf:0},
-    theme:'baize',vibrate:true,keepAwake:true,showNums:true,autoClock:true,sayPot:true,sayEnd:true,beeps:true,crowd:true,fxs:true,fxb:true,soT1:15,soT2:10,
+    theme:'baize',vibrate:true,keepAwake:true,showNums:true,showPhoto:true,autoClock:true,sayPot:true,sayEnd:true,beeps:true,crowd:true,fxs:true,fxb:true,soT1:15,soT2:10,
     voice:true,vLang:'en',vGender:'m',voiceName:'',vTone:100,vAcc:'',vRate:100,vAge:'adult',pocket:true,tsz:100,micOn:false,vOff:false,micLang:'auto',startReds:15,prof:{},sync:{on:false,live:true,acct:false,pid:'',key:'',club:'',dev:'',lm:0,lp:0,pushed:{},pp:{},dels:[],pdels:[],popt:[]}};
   var hist=[];
   var ACC={members:[],view:'in',okUid:null,pwM:null,pend:0};
@@ -1220,7 +1302,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     o.match.shoot=!!o.match.shoot;
     if(!SKINS.some(function(k){return k.id===o.theme;}))o.theme='baize';
     if(typeof o.fx==='boolean'){if(typeof o.fxs!=='boolean')o.fxs=o.fx;if(typeof o.fxb!=='boolean')o.fxb=o.fx;}
-    ['vibrate','keepAwake','showNums','autoClock','sayPot','sayEnd','voice','beeps','crowd','fxs','fxb'].forEach(function(k){if(typeof o[k]!=='boolean')o[k]=true;});
+    ['vibrate','keepAwake','showNums','showPhoto','autoClock','sayPot','sayEnd','voice','beeps','crowd','fxs','fxb'].forEach(function(k){if(typeof o[k]!=='boolean')o[k]=true;});
     if(o.vLang!=='fr'&&o.vLang!=='en')o.vLang='en';
     if(o.vGender!=='m'&&o.vGender!=='f')o.vGender='m';
     if(typeof o.voiceName!=='string')o.voiceName='';
@@ -1299,6 +1381,8 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     soAskStop=false;
     var f=F();if(!f.done&&!f.ts)startClock(f);
   }
+  /* Shoot-Out : après « Temps dépassé », le chrono repart toujours tout seul */
+  function soForceRun(){var f=F();if(so()&&!f.done&&f.active!==null&&!f.ts&&!soWaiting(f)&&soFrameLeft(f)>0){startClock(f);save();}}
   function soBallOn(f){
     if(f.reds>0)return f.expect==='red'?1:7;
     if(f.free)return 7;
@@ -1430,7 +1514,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       toast('Temps écoulé : le joueur à la table termine son coup, puis la frame est terminée.');
       return;
     }
-    if(soAsk){if($('#sh-time').hidden){soAsk=false;soAskResume();soReset(f);}return;}
+    if(soAsk){if($('#sh-time').hidden){soAsk=false;soAskResume();soReset(f);soForceRun();}return;}
     if(soBeepPend&&el>=(f.shotBase||0)){soBeepPend=false;sigShotStart();}
     var sl=soShotLeft(f);
     if(sl<=0){soAskTime();return;}
@@ -1941,7 +2025,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     if(f.rb&&f.clear<=7){put('Noire re-spotted',' : '+nm+' à la table. Le premier qui empoche la noire gagne ; une faute donne la frame à l’adversaire.');return;}
     if(f.fb){
       var val=f.reds>0?1:f.clear;
-      put('Free ball',' : touchez la bille empochée, elle compte '+val+' point'+(val>1?'s':'')+'.');
+      put('Free ball',' : touchez la bille empochée ('+val+' pt'+(val>1?'s':'')+')');
       return;
     }
     if(f.reds>0){put(nm,f.expect==='red'?' : une rouge':' : une couleur');return;}
@@ -2182,15 +2266,20 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     var pkM=fxPk==='m',usePh=pkM&&fxImgM.complete&&fxImgM.naturalWidth>0,img=usePh?fxImgM:fxImg;
     var Y0=usePh?.2:.27,Y1=usePh?.95:.93,ASP=img.naturalWidth/img.naturalHeight,IW=img.naturalWidth,IH=img.naturalHeight;
     var maxH=Math.min(window.innerHeight*.68,rr.bottom+6-8),CH=Math.round(Math.min(maxH,(window.innerWidth-16)*(Y1-Y0)/ASP,760*(Y1-Y0)/ASP)),CW=Math.round(CH*ASP/(Y1-Y0));
+    /* bêta : l'animation prend la place de la carte du joueur inactif (recadrée pour la remplir) */
+    var cardT=document.querySelector('.cards .card:not(.on)'),T=cardT&&cardT.getBoundingClientRect(),useCard=!!(T&&T.width>120&&T.height>80&&document.querySelector('.cards .card.on')),clip=null;
+    if(useCard){CH=Math.round(Math.max(T.height,T.width*(Y1-Y0)/ASP));CW=Math.round(CH*ASP/(Y1-Y0));}
     var dpr=Math.min(2,window.devicePixelRatio||1);
     var wrap=document.createElement('div');
-    wrap.style.cssText='left:'+Math.round((window.innerWidth-CW)/2)+'px;top:'+Math.max(8,Math.round(rr.bottom+6-CH))+'px;width:'+CW+'px;height:'+CH+'px;border-radius:18px;overflow:hidden;opacity:0;transition:opacity .16s;background:#2b2024;border:1px solid rgba(255,255,255,.16);box-shadow:0 -6px 30px rgba(0,0,0,.6)';
+    wrap.style.cssText=(useCard?'position:absolute;left:'+Math.round((T.width-CW)/2)+'px;top:'+Math.round((T.height-CH)/2)+'px;':'left:'+Math.round((window.innerWidth-CW)/2)+'px;top:'+Math.max(8,Math.round(rr.bottom+6-CH))+'px;')+'width:'+CW+'px;height:'+CH+'px;border-radius:18px;overflow:hidden;opacity:0;transition:opacity .16s;background:#2b2024;border:1px solid rgba(255,255,255,.16);box-shadow:0 -6px 30px rgba(0,0,0,.6)';
     var c2=document.createElement('canvas');c2.width=Math.round(CW*dpr);c2.height=Math.round(CH*dpr);c2.style.cssText='position:absolute;left:0;top:0;width:'+CW+'px;height:'+CH+'px';
     var cv=G.cv;cv.width=c2.width;cv.height=c2.height;cv.style.cssText='position:absolute;left:0;top:0;width:'+CW+'px;height:'+CH+'px;display:block';
     var lab=document.createElement('div');
     lab.style.cssText='position:absolute;left:0;top:0;font:700 46px var(--f-display,sans-serif);color:'+col+';text-shadow:0 2px 12px #000;opacity:0;white-space:nowrap';
     lab.textContent='+'+(fxPts||v);
-    wrap.appendChild(c2);wrap.appendChild(cv);wrap.appendChild(lab);fxLayer().appendChild(wrap);
+    wrap.appendChild(c2);wrap.appendChild(cv);wrap.appendChild(lab);
+    if(useCard){clip=document.createElement('div');clip.className='fxclip';clip.style.cssText='left:'+Math.round(T.left)+'px;top:'+Math.round(T.top)+'px;width:'+Math.round(T.width)+'px;height:'+Math.round(T.height)+'px;overflow:hidden;border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 10px 40px rgba(0,0,0,.5);background:#0b1a12';clip.appendChild(wrap);fxLayer().appendChild(clip);}
+    else fxLayer().appendChild(wrap);
     requestAnimationFrame(function(){wrap.style.opacity='1';});
     var g=c2.getContext('2d');g.scale(dpr,dpr);
     /* géométrie en fractions de la photo non retournée : bord du filet de la poche, horizon, taille de la bille à la poche */
@@ -2198,7 +2287,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     function radius(fy){return RE*(fy-YH)/(YE-YH);}
     var u0=Math.max(-.85,Math.min(.85,((br.left+br.width/2)-(rr.left+rr.width/2))/(rr.width/2)));
     var X0=XE+u0*.1*mir,Y_0=.9,DUR=1100,DROP=440,FLT=800,total=DUR+DROP+FLT,t0=performance.now(),done=false,Rm=[1,0,0,0,1,0,0,0,1],prevY=Y_0,buzzed=false;
-    function end(){if(done)return;done=true;fxPrev=null;if(wrap.parentNode)wrap.parentNode.removeChild(wrap);}
+    function end(){if(done)return;done=true;fxPrev=null;var h0=clip||wrap;if(h0.parentNode)h0.parentNode.removeChild(h0);}
     fxPrev=end;
     var rgb=FX_BALLC3[v]||[.8,.8,.8];
     function frame(){
@@ -3361,10 +3450,13 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     try{return String.fromCodePoint.apply(null,c.toUpperCase().split('').map(function(x){return 127397+x.charCodeAt(0);}));}catch(e){return '';}
   }
   function profOf(n){return (S.prof&&S.prof[n])||null;}
+  /* pas de photo sans profil photo */
+  function silh(c1,c2){return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="38" r="19" fill="#f1d4b8"/><path d="M14 100c2-26 17-38 36-38s34 12 36 38z" fill="#1c2a24"/><path d="M31 34c2-16 36-20 40 0-8-8-30-9-40 0z" fill="#3a2a1c"/></svg>');}
+  var BETA_PHOTOS=[null,null];
   function renderIdent(i){
     var p=profOf(S.seats[i]),av=$('#av'+i),fg=$('#fg'+i);
     if(!av||!fg)return;
-    var ph=p&&p.photo,fl=p&&flagOf(p.nat);
+    var ph=S.showPhoto!==false&&((p&&p.photo)||BETA_PHOTOS[i]),fl=p&&flagOf(p.nat);
     av.hidden=!ph;av.style.backgroundImage=ph?'url("'+ph+'")':'';
     fg.hidden=!fl;fg.textContent=fl||'';
   }
@@ -3548,6 +3640,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
     S[key]=on;
     if(key==='keepAwake'){if(on)keepAwake();else releaseWake();}
     if(key==='showNums'||key==='pocket'||key==='micOn')applyLook();
+    if(key==='showPhoto'){renderIdent(0);renderIdent(1);}
     if(key==='voice'){updateVoiceBtn();if(!on){try{window.speechSynthesis.cancel();}catch(e){}}}
     save();
   }
@@ -4374,13 +4467,14 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       var f=F(),val=n;
       if(f.done||f.active===null)return;
       soAsk=false;soAskResume();foulBy=f.active;foulReds=0;foulMiss=false;
-      applyFoul(val);
+      applyFoul(val);soForceRun();
       toast('Faute de temps : '+val+' points · blanche en main.');
     });
   });
   $('#timeNext').addEventListener('click',function(){
     var f=F();soAsk=false;closeSheets();soAskResume();
     if(!f.done&&f.active!==null)tapPlayer(1-f.active);
+    soForceRun();
   });
   function soOpenAdj(){
     var f=F();
@@ -4528,25 +4622,25 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   /* ---------- commandes vocales ---------- */
   /* vocabulaire des commandes : variantes françaises, anglaises et erreurs de reconnaissance fréquentes */
   var MIC_BALL={
-    1:'red reds read reed rid rad rade raid rede rhett ride right bread rat rouge rouges rouj rooge ruge rouche rousse rouje rouches rush',
-    2:'yellow yellows yelow yello jello yella yeller yellah ellow yelo hello ielo iello yellowe jaune jaunes jone jaun jonne jaunne jeune zone',
-    3:'green greens grin grain grien screen gream gren grean greene vert verte verts ver verre vair',
-    4:'brown browns braun brawn bran brow brownie crown marron marrons maron marront maronne maro brun',
-    5:'blue blew blu bloo glue clue blow lou bleu bleue bleus ble',
-    6:'pink pinks pinque pinch ping pinc pinked rose roses roze ros rause',
-    7:'black blacks blak blac blake plack block blank plaque blague back noir noire noirs noi noirre nouar'};
+    1:'red reds read reed rid rad rade raid rede rhett ride right bread rat rouge rouges rouj rooge ruge rouche rousse rouje rouches rush rogue rouget rouch rouz rouze rouche route rouges roux rousses rooj rouque',
+    2:'yellow yellows yelow yello jello yella yeller yellah ellow yelo hello ielo iello yellowe jaune jaunes jone jaun jonne jaunne jeune zone chaune gaune jaunes jaonne jaone yaune hone',
+    3:'green greens grin grain grien screen gream gren grean greene vert verte verts ver verre vair vers vaire veer bert verd verde vere',
+    4:'brown browns braun brawn bran brow brownie crown marron marrons maron marront maronne maro brun marone marrant marin barron maroon marone maronne marronne marrons',
+    5:'blue blew blu bloo glue clue blow lou bleu bleue bleus ble bleux blues blu bleuh bleuf bleus blouse',
+    6:'pink pinks pinque pinch ping pinc pinked rose roses roze ros rause roz rosse rosee pinke pinkie rosa roses',
+    7:'black blacks blak blac blake plack block blank plaque blague back noir noire noirs noi noirre nouar nuar noar nwar noire noires noirre noirs noi nor'};
   var MIC_NUMW={4:'quatre four for fore 4',5:'cinq five 5',6:'six cis 6',7:'sept seven set 7'};
   var MIC_PHR={
     FMISS:'foul and a miss|fall and a miss|full and a miss|fool and a miss|foul and amiss|foul in a miss|foul an a miss|foul and a mess|foul and a missed|foul and missed|foul and a mist|faute et manquer|faute et manquer|faute et manque|faute en manque|faute et manquees|faute et manques|fote et manque|faute et ratee|foul and the miss|foul and miss|foul a miss|foul miss|faute et manque|faute et manquee|faute et rate|faute manque|faute manquee',
     MID:'poche du milieu|poche au milieu|poche de milieu|poche centrale|poche mediane|poche median|middle pocket|centre pocket|center pocket|central pocket|side pocket|poche laterale|middle|milieu|mediane|median|centre|center',
     COR:'poche d angle|poche dangle|poche de coin|poche du coin|corner pocket|top pocket|angle|coin|corner',
-    PASS:'end of the break|end of break|end break|fin du break|fin de break|fin de la serie|fin de serie|fin de tour|next player|joueur suivant|au suivant|a toi|your turn|passed|passer|passe|pass|switch|changer|change|next|suivante|suivant',
-    FREE:'free ball|freeball|free bal|bille libre|balle libre',
-    TOUCH:'touching ball|touching|bille collee|balle collee|collee',
+    PASS:'c est fini|c est termine|j ai fini|jai fini|j ai termine|a toi de jouer|au tour de|tour suivant|joueur d en face|manque|manquee|manques|manquer|rate|ratee|rates|rater|loupe|loupee|miss|missed|no pot|termine|fini|finis|end of the break|end of break|end break|fin du break|fin de break|fin de la serie|fin de serie|fin de tour|next player|joueur suivant|au suivant|a toi|your turn|passed|passer|passe|pass|switch|changer|change|next|suivante|suivant',
+    FREE:'free ball|freeball|free bal|free ball a|three ball|fri ball|fry ball|bille libre|balle libre|bille gratuite',
+    TOUCH:'touching ball|touching|touching bal|touchin ball|touch ball|touche ball|bille collee|balle collee|bille touchee|balle touchee|collee|collees',
     FOUL:'faute|fautes|foul|fool|foule|fowl|foal|fall|full|faul|fault|faut|fote|fotte|fot|photo|forte|fo',
-    UNDO:'annuler|annule|undo|cancel',
-    STOP:'stopper|stoppe|stop|arreter|arrete|arret|pause|halt',
-    PLAY:'continuer|continue|reprendre|reprends|reprise|resume|play'};
+    UNDO:'annuler|annule|annulez|annulation|undo|cancel|retour|retour arriere|reviens|revenir|efface|effacer|supprime|supprimer|corrige|corriger|oups|oops|erreur|pas bon|c est faux|go back|step back|take back',
+    STOP:'stopper|stoppe|stoppez|stop|stop chrono|arreter|arrete|arretez|arret|pause|mets en pause|met en pause|mettre en pause|halt|freeze|gele',
+    PLAY:'continuer|continue|continuez|reprendre|reprends|reprenez|reprise|resume|play|start|demarre|demarrer|demarrez|lance|lancer|lancez|relance|relancer|redemarre|redemarrer|c est parti'};
   var MIC_MAP={};   /* mot ou expression normalisée -> commande */
   Object.keys(MIC_BALL).forEach(function(v){MIC_BALL[v].split(' ').forEach(function(w){MIC_MAP[w]='B'+v;});});
   Object.keys(MIC_NUMW).forEach(function(v){MIC_NUMW[v].split(' ').forEach(function(w){MIC_MAP[w]='N'+v;});});
@@ -4704,7 +4798,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   function handleSpeech(texts){
     if(!Array.isArray(texts))texts=[texts];
     try{if(NAT&&NAT.speaking)return false;if(window.speechSynthesis&&window.speechSynthesis.speaking)return false;}catch(e){}
-    if(Date.now()-lastSayEnd<1100)return false;
+    if(Date.now()-lastSayEnd<800)return false;
     /* vote entre toutes les hypothèses de la reconnaissance : la commande la plus souvent entendue gagne */
     var votes={},best=null,bs=0;
     for(var k=0;k<texts.length;k++){
@@ -4728,7 +4822,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
   function micLocal(R,r){
     try{if((S.vOff||navigator.onLine===false)&&'processLocally' in R.prototype)r.processLocally=true;}catch(e){}
   }
-  var micFails=0,micLastKey='',micLastT=0,micMiss=0;
+  var micFails=0,micLastKey='',micLastT=0,micMiss=0,micHeard=false,micMissW=0;
   function micStartNative(n){
     micActive=true;updateMic();
     function loop(){
@@ -4736,9 +4830,10 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       micMatched=false;
       n.sr.start({language:micLangCode(),maxResults:5,prompt:'',partialResults:false,popup:false}).then(function(r){
         var ok=r&&r.matches&&r.matches.length&&handleSpeech(r.matches);
-        if(ok)micMiss=0;else if(++micMiss>=2){micMiss=0;micFlip();}
+        if(ok)micMiss=0;else if(r&&r.matches&&r.matches.length&&++micMiss>=3){micMiss=0;micFlip();}
         setTimeout(loop,150);
-      }).catch(function(){micFlip();if(navigator.onLine===false&&++micFails===3)toast('Hors ligne : installez le pack vocal dans Android (Réglages → Saisie vocale Google → Langues → Hors ligne).');setTimeout(loop,700);});
+      })
+      .catch(function(){if(navigator.onLine===false&&++micFails===3)toast('Hors ligne : installez le pack vocal dans Android (Réglages → Saisie vocale Google → Langues → Hors ligne).');setTimeout(loop,700);});
     }
     n.sr.requestPermissions().then(function(pm){
       if(pm&&pm.speechRecognition&&pm.speechRecognition!=='granted'){micActive=false;updateMic();toast('Micro refusé : autorisez-le dans les réglages Android de l’application.');return;}
@@ -4760,6 +4855,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       recog.onresult=function(e){
         for(var i=e.resultIndex;i<e.results.length;i++){
           if(!e.results[i].isFinal)continue;
+          micHeard=true;
           var alts=[];for(var j=0;j<e.results[i].length;j++)alts.push(e.results[i][j].transcript);
           if(handleSpeech(alts))micArm();
         }
@@ -4775,8 +4871,9 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
       recog.onend=function(){
         clearTimeout(micTimer);
         if(!micActive)return;
-        if(!micMatched)micFlip();
-        micMatched=false;
+        /* on ne change de langue que si on a entendu parler sans rien comprendre 3 fois de suite (jamais sur un simple silence) */
+        if(micMatched)micMissW=0;else if(micHeard&&++micMissW>=3){micMissW=0;micFlip();}
+        micHeard=false;micMatched=false;
         setTimeout(function(){try{recog.lang=micLangCode();recog.start();micArm();}catch(x){}},250);
       };
       micActive=true;micMatched=false;recog.start();micArm();updateMic();toast('🎤 Commandes vocales actives (français et anglais)');
