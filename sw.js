@@ -1,4 +1,4 @@
-const CACHE='snooker-v84';
+const CACHE='snooker-v85';
 const ASSETS=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   const nav=r.mode==='navigate'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/');
   if(nav){
     /* réseau d'abord (mises à jour immédiates), cache si hors ligne */
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res;}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res;}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res;})));
