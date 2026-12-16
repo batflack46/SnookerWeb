@@ -3561,6 +3561,7 @@ details>summary{transition:background .2s}
         if(S.players.indexOf(nm)<0){S.players.push(nm);changed=true;}
         if(r.d.p&&(!loc||(r.d.p.u||0)>(loc.u||0))){S.prof[nm]=r.d.p;y.pp[nm]=r.d.p.u||r.u;changed=true;}
       });
+      if(pruneDefaultPlayers())changed=true;
       /* envoi : rencontres terminées, suppressions, profils */
       var jobs=[];
       if(!acCanDel()){y.dels=[];}
@@ -4038,6 +4039,7 @@ details>summary{transition:background .2s}
       ACC.pend=ACC.members.filter(function(m){return m.status==='pending';}).length;
       var add=false;
       ACC.members.forEach(function(m){if(m.status==='active'&&m.player&&S.players.indexOf(m.player)<0){S.players.push(m.player);add=true;}});
+      if(pruneDefaultPlayers())add=true;
       if(add){save();render();if(!$('#sh-players').hidden)renderPlayersSheet();}
       renderMenuSub();
     });
@@ -4499,6 +4501,25 @@ details>summary{transition:background .2s}
   }
 
   /* ---------- history: matches of every player ---------- */
+  /* Une fois relié au club, les joueurs de départ « Joueur 1 » / « Joueur 2 » n'ont plus de raison d'exister : on les retire s'ils ne servent à rien */
+  function pruneDefaultPlayers(){
+    var ch=false;
+    if(!(S.sync&&S.sync.pid&&S.sync.club))return false;
+    ['Joueur 1','Joueur 2'].forEach(function(n){
+      var i=S.players.indexOf(n);
+      if(i<0||S.players.length<=2||S.prof[n])return;
+      if(S.history.concat(S.paused).some(function(m){return (m.seats||[]).indexOf(n)>=0;}))return;
+      var k=S.seats.indexOf(n);
+      if(k>=0){
+        if(matchActive())return;
+        var rep=S.players.filter(function(q){return q!==n&&S.seats.indexOf(q)<0;})[0];
+        if(!rep)return;
+        S.seats[k]=rep;
+      }
+      S.players.splice(i,1);ch=true;
+    });
+    return ch;
+  }
   function matchActive(){return S.frames.some(function(f){return !pristine(f);});}
   function archiveMatch(){
     var fr=S.frames.filter(function(f){return !pristine(f);});
