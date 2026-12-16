@@ -618,6 +618,12 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .somid{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;text-align:center;align-self:stretch;padding:8px 6px}
 .somid[hidden]{display:none}
 .somid .smb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:inherit;font:inherit;padding:4px 0;border-radius:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.somid .smb.susp,.somid .smb.susp *{color:#7d8a83!important;opacity:.8;animation:none!important}
+.phero .pav[style*="url"],#pfPhoto[style*="url"]{cursor:zoom-in}
+#photoBig{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:4vmin;cursor:zoom-out}
+#photoBig[hidden]{display:none}
+#photoBig img{max-width:94vw;max-height:88vh;width:auto;height:auto;min-width:min(80vw,80vh);border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.7);object-fit:contain;background:#000}
+#photoBig button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:28px;line-height:1}
 .somid .smb:active{background:rgba(255,255,255,.1)}
 .somid .sml{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
 .somid .smv{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8.5vh,58px);line-height:1;font-variant-numeric:tabular-nums}
@@ -920,7 +926,7 @@ details>summary{transition:background .2s}
     </div>
     <div class="somid" id="soMid" hidden>
       <button class="smb" id="smClockB" type="button" aria-label="Modifier le temps restant du match"><span class="sml">Temps du match ✎</span><span class="smv" id="smClock">10:00</span></button>
-      <button class="smb" id="smShotB" type="button" aria-label="Modifier le temps restant du coup"><span class="sml">Coup ✎</span><span class="smv smshot" id="smShot">15</span></button>
+      <button class="smb" id="smShotB" type="button" aria-label="Suspendre ou relancer le décompte du coup (appui long : modifier)"><span class="sml" id="smShotLb">Coup</span><span class="smv smshot" id="smShot">15</span></button>
       <button class="smp" id="smPause" type="button"><span class="smi" id="smIco"></span><span id="smLb">Pause</span></button>
     </div>
     <button class="card p1" id="c1" type="button" aria-pressed="false">
@@ -1008,7 +1014,12 @@ details>summary{transition:background .2s}
       <div class="fl" id="foulVals">
         <button class="seg fnone" data-f="4" type="button"><span>Bille blanche empochée</span><b>4</b></button>
         <button class="seg fnone" id="foulSO" data-f="5" type="button" hidden><span>Ni bille empochée ni bande touchée</span><b>5</b></button>
-        <div class="row">
+        <div class="row" id="foulSO3" hidden>
+          <button class="seg fv c5" data-f="5" type="button"><b>5</b><small>points</small></button>
+          <button class="seg fv c6" data-f="6" type="button"><b>6</b><small>points</small></button>
+          <button class="seg fv c7" data-f="7" type="button"><b>7</b><small>points</small></button>
+        </div>
+        <div class="row" id="foulStd">
           <button class="seg fv c4" data-f="4" type="button"><b>4</b><small>Jaune · verte · marron</small></button>
           <button class="seg fv c5" data-f="5" type="button"><b>5</b><small>Bleue</small></button>
           <button class="seg fv c6" data-f="6" type="button"><b>6</b><small>Rose</small></button>
@@ -1026,16 +1037,14 @@ details>summary{transition:background .2s}
 
 <!-- Shoot-Out : temps du coup dépassé -->
 <div class="sheet" id="sh-time" hidden>
-  <div class="panel" role="alertdialog" aria-modal="true" aria-labelledby="timeT" style="max-width:520px">
-    <div class="ph"><h2 id="timeT">Temps dépassé</h2></div>
+  <div class="panel" role="alertdialog" aria-modal="true" aria-labelledby="timeT" style="max-width:480px">
+    <div class="ph"><h2 id="timeT">Temps dépassé ?</h2></div>
     <p class="note" id="timeNote" style="font-size:16px"></p>
     <div class="sheetfoot">
-      <div class="row" id="timeFouls" style="display:flex;gap:8px;flex:1 1 100%;min-width:0">
-        <button class="btn foul" id="timeFoul5" data-val="5" type="button" style="flex:1 1 0;min-width:0;padding:8px 4px;height:auto;min-height:56px;white-space:normal;line-height:1.1;overflow:hidden;text-align:center;flex-direction:column;justify-content:center">Faute · 5 pts</button>
-        <button class="btn foul" id="timeFoul6" data-val="6" type="button" style="flex:1 1 0;min-width:0;padding:8px 4px;height:auto;min-height:56px;white-space:normal;line-height:1.1;overflow:hidden;text-align:center;flex-direction:column;justify-content:center">Faute · 6 pts</button>
-        <button class="btn foul" id="timeFoul7" data-val="7" type="button" style="flex:1 1 0;min-width:0;padding:8px 4px;height:auto;min-height:56px;white-space:normal;line-height:1.1;overflow:hidden;text-align:center;flex-direction:column;justify-content:center">Faute · 7 pts</button>
+      <div class="row" style="display:flex;gap:8px;flex:1 1 100%;min-width:0">
+        <button class="btn foul" id="timeYes" type="button" style="flex:1 1 0;min-height:56px">Oui (5 points)</button>
+        <button class="btn" id="timeNo" type="button" style="flex:1 1 0;min-height:56px">Non</button>
       </div>
-      <button class="btn primary" id="timeNext" type="button" style="flex:1 1 100%">Joueur suivant</button>
     </div>
   </div>
 </div>
@@ -1166,6 +1175,7 @@ details>summary{transition:background .2s}
     </div>
   </div>
 </div>
+<div id="photoBig" hidden><img alt="Photo du joueur"><button type="button" aria-label="Fermer">×</button></div>
 <div id="spec" hidden>
   <div class="sphd"><button class="btn" id="spQ" type="button">‹ Quitter</button><b>En direct</b><span id="spSt"></span></div>
   <div id="spLogin" class="splg" hidden>
@@ -1448,6 +1458,14 @@ details>summary{transition:background .2s}
       <label class="lab" for="vTone"><span>Hauteur de la voix : <b id="vToneVal">100</b> %</span>
         <input type="range" id="vTone" min="40" max="140" step="5" value="100">
       </label>
+      <p class="note" style="margin-top:10px"><b>Annonce du Shoot-Out</b> (« … second shot clock now in operation » aux 5 dernières minutes) : voix anglaise, indépendante des réglages ci-dessus.</p>
+      <div class="field">
+        <select class="sel" id="soVoiceSel" aria-label="Voix de l’annonce du Shoot-Out"></select>
+        <button class="btn" id="soVoiceTest" type="button">Écouter</button>
+      </div>
+      <label class="lab" for="soRate"><span>Vitesse de l’annonce : <b id="soRateVal">108</b> %</span>
+        <input type="range" id="soRate" min="70" max="140" step="5" value="108">
+      </label>
       <div class="field">
         <select class="sel" id="voiceSel" aria-label="Voix du commentateur"></select>
         <button class="btn" id="voiceTest" type="button">Écouter</button>
@@ -1622,6 +1640,8 @@ details>summary{transition:background .2s}
     if(typeof o.vRate!=='number'||o.vRate<50||o.vRate>160)o.vRate=100;
     if(!VAGES[o.vAge])o.vAge='adult';
     if(typeof o.pocket!=='boolean')o.pocket=true;
+    if(typeof o.soVoice!=='string')o.soVoice='';
+    if(typeof o.soRate!=='number'||o.soRate<70||o.soRate>150)o.soRate=108;
     if(typeof o.micOn!=='boolean')o.micOn=false;
     if(['auto','fr','en'].indexOf(o.micLang)<0)o.micLang='auto';
     if(typeof o.tsz!=='number'||o.tsz<100||o.tsz>180)o.tsz=100;
@@ -1683,20 +1703,23 @@ details>summary{transition:background .2s}
     save();updateClock();
   }
   /* ---------- Snooker Shoot-Out: 10-minute frame, shot clock 15 s (10 s in the last 5 min), signals ---------- */
-  var soVoiceSec=null,SO_FRAME=600000,AC=null,soKey='',soM5=false,soM1=false,soUpSeen=false,soLastSec=null,soAsk=false,soAskStop=false,soBeepPend=false,soAdjRun=null,SO_DELAY=2;
+  var soVoiceSec=null,SO_FRAME=600000,AC=null,soKey='',soM5=false,soM1=false,soUpSeen=false,soLastSec=null,soAsk=false,soAskStop=false,soBeepPend=false,soAdjRun=null,soOver=false,SO_DELAY=0;
   function so(){return !!S.match.shoot;}
   function soLimit(f){return 1000*((f.shotBase||0)<300000?(S.match.t1||15):(S.match.t2||10));}
-  function soShotLeft(f){return soLimit(f)-(elapsed(f)-(f.shotBase||0));}
+  function soShotLeft(f){return soLimit(f)-((f.sp!=null?f.sp:elapsed(f))-(f.shotBase||0));}
   function soShotShown(f){return Math.min(soLimit(f),soShotLeft(f));}
   function soFrameLeft(f){return SO_FRAME-elapsed(f);}
-  function soReset(f,delay){f.shotBase=elapsed(f)+(delay?delay*1000:0);soLastSec=null;soBeepPend=true;}
-  function soAskResume(){
-    if(!soAskStop)return;
-    soAskStop=false;
-    var f=F();if(!f.done&&!f.ts)startClock(f);
+  function soReset(f,delay){f.shotBase=elapsed(f)+(delay?delay*1000:0);f.sp=null;soOver=false;soLastSec=null;soBeepPend=true;}
+  /* toucher le décompte du coup : le suspend (gris, sans bips) ou le relance */
+  function soShotToggle(){
+    var f=F();if(!so()||f.done||(!f.t&&!f.ts))return;
+    if(f.sp!=null){f.shotBase+=elapsed(f)-f.sp;f.sp=null;soLastSec=null;}
+    else{f.sp=elapsed(f);}
+    save();updateClock();
   }
+  function soAskResume(){}
   /* Shoot-Out : après « Temps dépassé », le chrono repart toujours tout seul */
-  function soForceRun(){var f=F();if(so()&&!f.done&&f.active!==null&&!f.ts&&!soWaiting(f)&&soFrameLeft(f)>0){startClock(f);save();}}
+  function soForceRun(){}
   function soBallOn(f){
     if(f.reds>0)return f.expect==='red'?1:7;
     if(f.free)return 7;
@@ -1827,10 +1850,8 @@ details>summary{transition:background .2s}
   function soAskTime(){
     var f=F();
     if(f.done||f.active===null)return;
-    soAsk=true;soAskStop=!!f.ts;stopClock(f);save();sigShotOut();
-    var val=soFoulPts(f),by=f.active;
-    $('#timeNote').textContent=S.seats[by]+' a dépassé le temps du coup ('+(soLimit(f)/1000)+' s). Que s’est-il passé ?';
-    [5,6,7].forEach(function(n){var b=$('#timeFoul'+n);b.innerHTML='<span style="display:block;font-size:1.05em;font-weight:700">'+n+' pts</span><small style="display:block;font-weight:400;opacity:.85;font-size:.7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(n===val?'suggéré':'faute')+'</small>';b.classList.toggle('sel',n===val);});
+    soAsk=true;soOver=true;sigShotOut();
+    $('#timeNote').textContent=S.seats[f.active]+' : le temps du coup ('+(soLimit(f)/1000)+' s) est écoulé. 5 points à '+S.seats[1-f.active]+' ?';
     closeSheets();openSheet('#sh-time');
   }
   function soBegin(f){
@@ -1854,20 +1875,26 @@ details>summary{transition:background .2s}
     }
     if(f.done||!f.ts)return;
     var el=elapsed(f);
-    if(el>=300000&&!soM5){soM5=true;sigMark5();toast('5 minutes : 10 secondes par coup.');}
+    if(el>=300000&&!soM5){soM5=true;sigMark5();var t2=S.match.t2||10;toast('5 minutes : '+t2+' secondes par coup.');sayShotClock(t2);}
     if(SO_FRAME-el<=60000&&!soM1){soM1=true;sigMark1();}
     var vs=Math.ceil((SO_FRAME-el)/1000);
     if(vs>10)soVoiceSec=null;
     else if(vs>=1&&vs!==soVoiceSec){soVoiceSec=vs;sayEn(numWords(vs));}
     if(el>=SO_FRAME&&!soUpSeen){
-      soUpSeen=true;soVoiceSec=0;sayEn('zero');stopClock(f);save();sigEnd();render();
+      soUpSeen=true;soVoiceSec=0;sayEn('zero');stopClock(f);if(soAsk){soAsk=false;closeSheets();}save();sigEnd();render();
       toast('Temps écoulé : le joueur à la table termine son coup, puis la frame est terminée.');
       return;
     }
-    if(soAsk){if($('#sh-time').hidden){soAsk=false;soAskResume();soReset(f);soForceRun();}return;}
+    if(soAsk&&$('#sh-time').hidden)soAsk=false;
+    if(soAsk)return;
     if(soBeepPend&&el>=(f.shotBase||0)){soBeepPend=false;sigShotStart();}
+    if(f.sp!=null)return;
     var sl=soShotLeft(f);
-    if(sl<=0){soAskTime();return;}
+    if(sl>0)soOver=false;
+    if(sl<=0){
+      if(!soOver&&f.active!==null&&!document.querySelector('.sheet:not([hidden])'))soAskTime();
+      return;
+    }
     var sec=Math.ceil(sl/1000);
     if(sec<=5&&sec!==soLastSec){soLastSec=sec;sigTick(sec);}
   }
@@ -1886,7 +1913,9 @@ details>summary{transition:background .2s}
       $('#clock').textContent=fmt(Math.ceil(left/1000)*1000);
       var sl=Math.max(0,soShotShown(f)),sec=Math.ceil(sl/1000);
       $('#soShot').textContent=f.done||left<=0?'–':sec;
-      var warn=!f.done&&left>0&&sec<=5&&f.active!==null;
+      var susp=f.sp!=null&&!f.done;
+      var warn=!f.done&&left>0&&sec<=5&&f.active!==null&&!susp;
+      $('#smShotB').classList.toggle('susp',susp);$('#smShotLb').textContent=susp?'Coup · suspendu':'Coup';
       $('#soTile').classList.toggle('warn',warn);
       $('#soTile').classList.toggle('pulse',warn&&!!f.ts&&sec<=3);
       $('#smClock').textContent=fmt(Math.ceil(left/1000)*1000);
@@ -2078,6 +2107,12 @@ details>summary{transition:background .2s}
     }catch(e){try{console.error('voix: '+e.message);toast('Voix : erreur ('+e.message+')');}catch(e2){}}
   }
   /* décompte du temps : toujours en anglais, quelle que soit la langue choisie pour les annonces */
+  /* voix féminine douce : annonce du changement de décompte (dernières 5 minutes) */
+  function sayShotClock(n){
+    var o={l:S.vLang,g:S.vGender,v:S.voiceName,r:S.vRate,t:S.vTone,a:S.vAcc,e:S.vAge};
+    try{S.vLang='en';S.vGender='f';S.voiceName=S.soVoice||'';S.vAcc='';S.vRate=S.soRate||108;S.vTone=100;S.vAge='adult';say(numWords(n)+' second shot clock now in operation.');}
+    finally{S.vLang=o.l;S.vGender=o.g;S.voiceName=o.v;S.vRate=o.r;S.vTone=o.t;S.vAcc=o.a;S.vAge=o.e;}
+  }
   function sayEn(text){
     if(!S.voice)return;
     var old=S.vLang;S.vLang='en';
@@ -2267,6 +2302,7 @@ details>summary{transition:background .2s}
     var who=f.active,p=f.brk.p,miss=foulMiss;
     foulMiss=false;
     if(f.active!==null)endBreak(f);
+    if(so())val=Math.max(5,val);
     var by=foulBy,opp=1-by;
     f.score[opp]+=val;f.foulPts[opp]+=val;f.fouls[by]++;
     var n=Math.min(foulReds,f.reds);
@@ -2337,7 +2373,7 @@ details>summary{transition:background .2s}
       /* the clock keeps its real elapsed time; undo only changes the game state */
       var r=F();
       if(r.t||r.ts){var run=!!r.ts;r.t=E;r.ts=run?Date.now():null;}
-      if(so()){r.shotBase=elapsed(r);soBeepPend=false;}
+      if(so()){r.shotBase=elapsed(r);r.sp=null;soOver=false;soBeepPend=false;}
     }
     if(scope!=='total'&&scope>=S.frames.length)scope=S.frames.length-1;
     save();render();
@@ -2872,9 +2908,15 @@ details>summary{transition:background .2s}
     $('#foulMissBtn').classList.toggle('sel',foulMiss);
     $('#foulMissBtn').setAttribute('aria-pressed',foulMiss?'true':'false');
     $('#foulValT').textContent=foulBy===null?'Choisissez d’abord le fautif':'Points pour '+S.seats[1-foulBy];
-    var fso=$('#foulSO');fso.hidden=!so();
-    if(so()){var sp=soFoulPts(f);fso.dataset.f=sp;fso.querySelector('b').textContent=sp;}
-    $('#foulRedsBox').hidden=f.reds===0;
+    var sh=so();
+    /* Shoot-Out : seulement 5, 6 ou 7 points, appliqués au joueur à la table */
+    $('#foulSO').hidden=true;
+    $('#foulSO3').hidden=!sh;$('#foulStd').hidden=sh;
+    Array.prototype.forEach.call(document.querySelectorAll('#foulVals .fnone'),function(b){b.hidden=true;});
+    $('#foulMissBtn').hidden=sh;
+    $('#foulBy').hidden=sh&&foulBy!==null;
+    if(sh)$('#foulValT').textContent=foulBy===null?'Choisissez d’abord le joueur fautif':'Faute de '+S.seats[foulBy]+' : points pour '+S.seats[1-foulBy];
+    $('#foulRedsBox').hidden=sh||f.reds===0;
     foulReds=Math.min(foulReds,f.reds);
     $('#frv').textContent=foulReds;
     $('#frMinus').disabled=foulReds<=0;
@@ -3317,6 +3359,13 @@ details>summary{transition:background .2s}
       if(S.voiceName===v.name)o.selected=true;
       sel.appendChild(o);
     });
+    var ss=$('#soVoiceSel');
+    if(ss){
+      ss.textContent='';
+      var a0=h('option','','Automatique (voix anglaise féminine)');a0.value='';ss.appendChild(a0);
+      voicesFor('en','f').forEach(function(v){var g=genderOf(v);var o=h('option','',v.name+' ('+v.lang+(g==='m'?', homme':(g==='f'?', femme':''))+') · '+(isLocal(v)?'hors ligne':'internet requis'));o.value=v.name;if(S.soVoice===v.name)o.selected=true;ss.appendChild(o);});
+      $('#soRate').value=S.soRate;$('#soRateVal').textContent=S.soRate;
+    }
     $('#vTone').value=S.vTone;$('#vToneVal').textContent=S.vTone;
     $('#tsz').value=S.tsz;$('#tszVal').textContent=S.tsz;$('#micLang').value=S.micLang;
     $('#vRate').value=S.vRate;$('#vRateVal').textContent=S.vRate;
@@ -4257,9 +4306,9 @@ details>summary{transition:background .2s}
     r.onload=function(){
       var img=new Image();
       img.onload=function(){
-        var sz=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=240;
-        c.getContext('2d').drawImage(img,(img.width-sz)/2,(img.height-sz)/2,sz,sz,0,0,240,240);
-        cb(c.toDataURL('image/jpeg',.8));
+        var sz=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=480;
+        c.getContext('2d').drawImage(img,(img.width-sz)/2,(img.height-sz)/2,sz,sz,0,0,480,480);
+        cb(c.toDataURL('image/jpeg',.82));
       };
       img.onerror=function(){toast('Image illisible.');};
       img.src=r.result;
@@ -5455,20 +5504,31 @@ details>summary{transition:background .2s}
   [['soT1m','t1',-5],['soT1p','t1',5],['soT2m','t2',-5],['soT2p','t2',5]].forEach(function(a){
     $('#'+a[0]).addEventListener('click',function(){setup[a[1]]=Math.max(5,Math.min(60,setup[a[1]]+a[2]));renderStart();});
   });
-  [5,6,7].forEach(function(n){
-    $('#timeFoul'+n).addEventListener('click',function(){
-      var f=F(),val=n;
-      if(f.done||f.active===null)return;
-      soAsk=false;soAskResume();foulBy=f.active;foulReds=0;foulMiss=false;
-      applyFoul(val);soForceRun();
-      toast('Faute de temps : '+val+' points · blanche en main.');
-    });
+  /* « Temps dépassé ? » : Oui = 5 points à l'adversaire ; Non / clic à côté = on ferme, l'action en cours reste à saisir */
+  $('#timeYes').addEventListener('click',function(){
+    var f=F();soAsk=false;
+    if(f.done||f.active===null){closeSheets();return;}
+    foulBy=f.active;foulReds=0;foulMiss=false;
+    applyFoul(5);
+    toast('Temps dépassé : 5 points · blanche en main.');
   });
-  $('#timeNext').addEventListener('click',function(){
-    var f=F();soAsk=false;closeSheets();soAskResume();
-    if(!f.done&&f.active!==null)tapPlayer(1-f.active);
-    soForceRun();
-  });
+  function timeNo(){soAsk=false;closeSheets();}
+  $('#timeNo').addEventListener('click',timeNo);
+  $('#sh-time').addEventListener('click',function(e){if(e.target===this)timeNo();});
+
+  /* aperçu agrandi de la photo de profil */
+  (function(){
+    var pb=$('#photoBig');if(!pb)return;
+    function show(u){pb.querySelector('img').src=u;pb.hidden=false;}
+    pb.addEventListener('click',function(){pb.hidden=true;});
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('.phero .pav, #pfPhoto, .ppav, .pbig');
+      if(!t)return;
+      var m=/url\(["']?(.*?)["']?\)$/.exec(t.style.backgroundImage||'');
+      if(m&&m[1]){e.stopPropagation();show(m[1]);}
+    },true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pb.hidden){pb.hidden=true;e.stopPropagation();}},true);
+  })();
   function soOpenAdj(){
     var f=F();
     if(!so()||f.done)return;
@@ -5491,13 +5551,20 @@ details>summary{transition:background .2s}
     [lim,10,5].filter(function(v,i,a){return v<=lim&&a.indexOf(v)===i;}).forEach(function(v){var b=h('button','btn',v+' s');b.type='button';b.dataset.q=v;q.appendChild(b);});
     updateClock();openSheet('#sh-adjs');
   }
-  $('#smShotB').addEventListener('click',soOpenAdjShot);
+  (function(){
+    var b=$('#smShotB'),tm=null,long=false;
+    function clr(){if(tm){clearTimeout(tm);tm=null;}}
+    b.addEventListener('pointerdown',function(){long=false;clr();tm=setTimeout(function(){tm=null;long=true;soOpenAdjShot();},650);});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,clr);});
+    b.addEventListener('click',function(e){if(long){long=false;e.preventDefault();return;}soShotToggle();});
+    b.addEventListener('contextmenu',function(e){e.preventDefault();});
+  })();
   $('#adjShotQ').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)$('#adjShot').value=b.dataset.q;});
   $('#adjsApply').addEventListener('click',function(){
     var f=F(),lim=soLimit(f)/1000;
     var v=Math.max(1,Math.min(lim,parseInt($('#adjShot').value,10)||lim));
-    f.shotBase=elapsed(f)-(lim-v)*1000;
-    soKey='';soLastSec=null;
+    f.shotBase=elapsed(f)-(lim-v)*1000;if(f.sp!=null)f.sp=elapsed(f);
+    soOver=false;soKey='';soLastSec=null;
     closeSheets();save();render();
     toast('Temps du coup : '+v+' s.');
   });
@@ -5508,7 +5575,7 @@ details>summary{transition:background .2s}
     var R=Math.min(SO_FRAME,(m*60+sc)*1000);
     var L=Math.min(soLimit(f),soShotLeft(f));
     f.t=Math.max(1,SO_FRAME-R);f.ts=null;
-    f.shotBase=f.t-(soLimit(f)-L);
+    f.shotBase=f.t-(soLimit(f)-L);if(f.sp!=null)f.sp=f.t;soOver=false;
     soKey='';
     closeSheets();save();render();
     toast('Temps restant : '+fmt(R)+'.');
@@ -5794,8 +5861,8 @@ details>summary{transition:background .2s}
   function micAct(w){
     var f=F();
     if(w.charAt(0)==='@'){var i=+w.charAt(1);if(f.active!==i)tapPlayer(i);return;}
-    if(w.indexOf('SOFOUL:')===0){var bt=$('#timeFoul'+w.slice(7));if(bt)bt.click();return;}
-    if(w==='SONEXT'){$('#timeNext').click();return;}
+    if(w.indexOf('SOFOUL:')===0){$('#timeYes').click();return;}
+    if(w==='SONEXT'){$('#timeNo').click();if(!f.done&&f.active!==null)tapPlayer(1-f.active);return;}
     if(/^B\d$/.test(w)){
       var b=document.querySelector('#rack .ball[data-v="'+w.slice(1)+'"]');
       if(b&&!b.disabled)b.click();else toast('Bille non jouable maintenant');
@@ -5993,6 +6060,10 @@ details>summary{transition:background .2s}
   (function(){var sel=$('#bpSel');BEEPS.forEach(function(b){var o=document.createElement('option');o.value=b.id;o.textContent=b.n;sel.appendChild(o);});sel.value=beepSet().id;
     sel.addEventListener('change',function(){S.bpS=sel.value;save();previewBeep();});
     $('#bpTest').addEventListener('click',previewBeep);})();
+  $('#soVoiceSel').addEventListener('change',function(e){S.soVoice=e.target.value;save();sayShotClock(S.match.t2||10);});
+  $('#soVoiceTest').addEventListener('click',function(){sayShotClock(S.match.t2||10);});
+  $('#soRate').addEventListener('input',function(e){S.soRate=+e.target.value;$('#soRateVal').textContent=S.soRate;});
+  $('#soRate').addEventListener('change',function(){save();sayShotClock(S.match.t2||10);});
   $('#voiceTest').addEventListener('click',function(){
     say(testPhrase());
     var st=$('#voiceStat');if(st){st.dataset.busy='1';st.textContent='Test en cours…';setTimeout(function(){var v=pickVoice();st.textContent='Dernier essai : '+(!S.voice?'la voix est désactivée (bouton haut-parleur)':(voiceStat||'rien envoyé'))+(v?' · voix '+v.name+' ('+v.lang+')':' · aucune voix choisie')+' · débit '+S.vRate+' %, hauteur '+Math.round(vPitch*100)+' %';},900);}
