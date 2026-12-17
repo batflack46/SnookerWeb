@@ -904,11 +904,14 @@ body.beta.mm .menu .mi[data-go=resume]{grid-column:span 3;order:-1;min-height:12
 body.beta.mm .menu .mi[data-go=resume]>svg{width:58px;height:58px;padding:13px;border-radius:19px;background:color-mix(in srgb,var(--chalk) 18%,transparent);border-color:color-mix(in srgb,var(--chalk) 38%,transparent);stroke:var(--chalk)}
 body.beta .menu .mi[data-go=resume] b{font-size:22px}
 .mbadge{position:absolute;top:12px;right:14px;min-width:26px;height:26px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:var(--chalk);color:var(--on-chalk)}
-.mdot{display:none}
-body.beta .mdot{display:block;position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--alert);box-shadow:0 0 0 0 color-mix(in srgb,var(--alert) 60%,transparent);animation:mdotP 1.8s ease-out infinite}
+.mdot,.mbadge[hidden]{display:none}
+.mdot:not(.on){animation:none!important;opacity:.0}
+#liveBadge{top:10px;right:28px;min-width:22px;height:22px;font-size:12px;background:var(--alert);color:#fff}
+.mi:has(#liveBadge:not([hidden])) .mdot{right:12px;top:18px}
+body.beta .mdot.on{display:block;position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--alert);box-shadow:0 0 0 0 color-mix(in srgb,var(--alert) 60%,transparent);animation:mdotP 1.8s ease-out infinite}
 @keyframes mdotP{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--alert) 55%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
 body.beta:not(.mm) #sh-menu .menu .mi{grid-column:span 3}
-body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi[data-go=params]{grid-column:span 3}
+body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi[data-go=params],body.beta.mm #sh-menu .menu .mi[data-go=pstats],body.beta.mm #sh-menu .menu .mi[data-go=live]{grid-column:span 3}
 body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
 body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
 body.beta .menu .mi:active{transform:scale(.975)}
@@ -924,7 +927,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
-<body>
+<body class="beta">
 <div class="app">
   <header class="top">
     <button class="btn ghost" id="openMenu" type="button" aria-label="Menu principal">
@@ -1274,7 +1277,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
       <div class="mlogo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif">147</text></svg></div>
       <div class="mbrand"><b>Snooker Manager</b><small>powered by Bat</small></div>
       <button class="mchip" id="mhAcct" type="button" data-go="acct"><span class="mav" id="mhAv">?</span><span class="mtx"><b id="mhName">Club</b><small id="mhSub"></small></span></button>
-      <button class="mbeta" id="mhBeta" type="button" title="Revenir au design classique">Bêta</button>
     </div>
     <div class="menu">
       <button class="mi mi-wide mmo" data-go="resume" type="button">
@@ -1299,11 +1301,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
       </button>
       <button class="mi mmo" data-go="live" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>
-        <span><b>Suivi en direct</b><small>Les matchs en cours sur les autres tablettes</small></span><i class="mdot" aria-hidden="true"></i>
-      </button>
-      <button class="mi " data-go="acct" type="button">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3M15 13h3"/></svg>
-        <span><b>Compte du club</b><small id="acctSub">Se connecter ou créer un compte</small></span>
+        <span><b>Suivi en direct</b><small>Les matchs en cours sur les autres tablettes</small></span><i class="mdot" id="liveDot" aria-hidden="true"></i><i class="mbadge" id="liveBadge" hidden></i>
       </button>
       <button class="mi mmo" data-go="players" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>
@@ -1318,7 +1316,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
         <span><b>Retour au menu principal</b><small>Mettre la partie en pause, la terminer ou l’abandonner</small></span>
       </button>
     </div>
-    <button class="betaTry" id="betaTry" type="button">✨ Essayer le nouveau design des menus (bêta)</button>
   </div>
 </div>
 
@@ -1485,7 +1482,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="parT">Paramètres</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <details class="fl acc" data-acc="aff"><summary><h3>Affichage</h3><span class="acs">Thème, tailles, animations</span></summary>
       <div class="skins" id="skins"></div>
-      <label class="tgl"><span>Mode bêta : nouveau design des menus<small>Menus plus modernes (accueil, paramètres, statistiques…). Désactivable à tout moment.</small></span><input type="checkbox" data-tg="beta"></label>
       <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
       <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
       <label class="tgl"><span>Photo de profil sur le tableau de score<small>Affiche la photo du joueur (si elle existe dans son profil) à côté de son nom</small></span><input type="checkbox" data-tg="showPhoto"></label>
@@ -1717,7 +1713,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
     if(typeof o.vRate!=='number'||o.vRate<50||o.vRate>160)o.vRate=100;
     if(!VAGES[o.vAge])o.vAge='adult';
     if(typeof o.pocket!=='boolean')o.pocket=true;
-    if(typeof o.beta!=='boolean')o.beta=false;
+    
     if(typeof o.soVoice!=='string')o.soVoice='';
     if(typeof o.soRate!=='number'||o.soRate<70||o.soRate>150)o.soRate=108;
     if(typeof o.micOn!=='boolean')o.micOn=false;
@@ -3494,7 +3490,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
   }
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')hideSysBars();});
   function applyLook(){
-    document.body.classList.toggle('beta',!!S.beta);
+    document.body.classList.add('beta');
     hideSysBars();
     var ap=$('#appl');if(ap)ap.hidden=!!S.match.shoot;
     applySkin(S.theme);
@@ -3972,10 +3968,16 @@ body.beta .menu .mi:active{transform:scale(.975)}
   if(spHash!==null){
     if(spHash){setTimeout(function(){if(!enterSpec(spHash))openSpecLogin();},0);}else{setTimeout(openSpecLogin,0);}
   }
+
+  function liveCount(){return liveDocs.filter(function(r){return !r.x&&r.d&&r.d.sc&&r.d.dev!==S.sync.dev&&Date.now()-r.u<150000;}).length;}
+  function liveBadge(){var n=syOk()?liveCount():0,d=$('#liveDot'),b=$('#liveBadge');if(!d||!b)return;d.classList.toggle('on',n>0);b.hidden=n<2;b.textContent=n;}
+  function pollLiveMenu(){if(!syOk()){liveBadge();return;}var m=$('#sh-menu');if(!m||m.hidden)return;
+    fsSince('live',Date.now()-150000).then(function(r){liveDocs=r;liveBadge();}).catch(function(){});}
+  setInterval(pollLiveMenu,8000);setTimeout(pollLiveMenu,1500);
   function pollLive(){
     if($('#sh-live').hidden)return;
     if(!syOk()){renderLive();return;}
-    fsSince('live',Date.now()-150000).then(function(r){liveDocs=r;liveErr='';renderLive();}).catch(function(e){
+    fsSince('live',Date.now()-150000).then(function(r){liveDocs=r;liveErr='';renderLive();liveBadge();}).catch(function(e){
       var m=String(e&&e.message||e);liveErr=/failed to fetch|network|load failed/i.test(m)?'Hors ligne.':'Erreur : '+m;renderLive();
     });
   }
@@ -4507,7 +4509,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
     S[key]=on;
     if(key==='keepAwake'){if(on)keepAwake();else releaseWake();}
     if(key==='showNums'||key==='pocket'||key==='micOn')applyLook();
-    if(key==='beta'){applyLook();renderMenuSub();toast(on?'Mode bêta activé : nouveau design des menus.':'Design classique rétabli.');}
     if(key==='showPhoto'){renderIdent(0);renderIdent(1);}
     if(key==='voice'){updateVoiceBtn();if(!on){try{window.speechSynthesis.cancel();}catch(e){}}}
     save();
@@ -4755,6 +4756,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
       var n=S.paused.length+(matchActive()?1:0),bd=$('#resumeBadge');
       if(bd){bd.hidden=!n;bd.textContent=n;}
     })();
+    liveBadge();
     var n=S.paused.length+(matchActive()?1:0);
     var as=$('#acctSub');if(as){var a0=acMe();as.textContent=!(S.sync.pid&&S.sync.key&&S.sync.club)?'Rejoindre le club avec un code d’invitation':(!S.sync.acct?'Comptes membres non activés':(!a0?'Se connecter ou créer un compte':(acAdmin()&&ACC.pend?ACC.pend+' demande'+(ACC.pend>1?'s':'')+' à valider':(a0.status==='active'?(a0.name||a0.email)+(a0.role==='admin'?' · administrateur':''):(a0.status==='pending'?'Demande en attente de validation':'Compte '+a0.status)))));}
     $('#resumeSub').textContent=n?plural(n,'rencontre à reprendre','rencontres à reprendre'):'Aucune rencontre en pause';
@@ -6175,8 +6177,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
   $('#soVoiceTest').addEventListener('click',function(){sayShotClock(S.match.t2||10);});
   $('#soRate').addEventListener('input',function(e){S.soRate=+e.target.value;$('#soRateVal').textContent=S.soRate;});
   $('#soRate').addEventListener('change',function(){save();sayShotClock(S.match.t2||10);});
-  $('#betaTry').addEventListener('click',function(){setToggle('beta',true);});
-  $('#mhBeta').addEventListener('click',function(e){e.stopPropagation();setToggle('beta',false);});
   $('#voiceTest').addEventListener('click',function(){
     say(testPhrase());
     var st=$('#voiceStat');if(st){st.dataset.busy='1';st.textContent='Test en cours…';setTimeout(function(){var v=pickVoice();st.textContent='Dernier essai : '+(!S.voice?'la voix est désactivée (bouton haut-parleur)':(voiceStat||'rien envoyé'))+(v?' · voix '+v.name+' ('+v.lang+')':' · aucune voix choisie')+' · débit '+S.vRate+' %, hauteur '+Math.round(vPitch*100)+' %';},900);}
