@@ -852,6 +852,75 @@ details>summary{transition:background .2s}
   .top .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
   .top .r{margin-left:auto}
 }
+
+/* ===== Mode bêta : nouveau design des menus ===== */
+.mhero,.betaTry{display:none}
+.betaTry{margin:2px auto 0;padding:8px 16px;border-radius:999px;border:1px dashed var(--bz-line);background:transparent;color:var(--ink-dim);font-size:13px}
+body.mm:not(.beta) .betaTry{display:block}
+body.beta{--r-xl:28px;--r-lg:20px;--r-md:14px;--glass:color-mix(in srgb,var(--bz-1) 64%,transparent);--hair:rgba(255,255,255,.11)}
+body.beta .sheet{background:rgba(2,8,5,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.beta .panel{border-radius:var(--r-xl);padding:20px 22px;gap:14px;background:var(--glass);border:1px solid var(--hair);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+body.beta .ph h2{font-family:var(--f-body);font-weight:700;font-size:26px;letter-spacing:-.01em;text-transform:none}
+body.beta .x{background:rgba(255,255,255,.08);border-color:transparent;transition:background .2s,transform .15s}
+body.beta .x:active{background:rgba(255,255,255,.18);transform:scale(.92)}
+body.beta .fl h3,body.beta .panel h3{font-family:var(--f-body);font-weight:600;font-size:12.5px;letter-spacing:.14em}
+body.beta .seg{border-radius:var(--r-md);border-width:1.5px;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600;font-size:17px;background:rgba(255,255,255,.05)}
+body.beta .seg.sel{background:color-mix(in srgb,var(--amber) 18%,transparent)}
+body.beta .btn,body.beta .field input,body.beta select.sel{border-radius:var(--r-md)}
+body.beta .btn{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:700;font-size:17px}
+body.beta .field input,body.beta select.sel{background:rgba(0,0,0,.28);border-color:var(--hair)}
+body.beta details.acc{border-radius:var(--r-lg);background:rgba(255,255,255,.04);border-color:var(--hair);padding:0 16px;transition:background .2s}
+body.beta details.acc[open]{background:rgba(255,255,255,.06)}
+body.beta details.acc>summary{min-height:60px}
+body.beta details.acc>summary h3{font-family:var(--f-body);font-size:16px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--ink)}
+body.beta .tgl{border-bottom-color:var(--hair)}
+body.beta .prow,body.beta .rrow,body.beta .sum>div{border-radius:var(--r-lg)}
+/* menu principal */
+body.beta #sh-menu .panel{max-width:880px!important;position:relative;padding:26px 28px 22px;gap:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--bz-1) 70%,transparent),color-mix(in srgb,var(--bz-0) 66%,transparent))}
+body.beta #sh-menu .ph{position:absolute;top:16px;right:16px;z-index:3}
+body.beta #sh-menu .ph h2{display:none}
+body.beta #sh-menu .mhero{display:flex;align-items:center;gap:16px;padding-right:60px;flex-wrap:wrap}
+.mlogo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#2a2000;background:linear-gradient(145deg,#ffe08a,var(--amber) 55%,#c48f1c);box-shadow:0 8px 24px color-mix(in srgb,var(--amber) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.5);flex:none}
+.mlogo svg{width:40px;height:40px}
+.mbrand{display:flex;flex-direction:column;gap:1px;flex:1 1 200px;min-width:0}
+.mbrand b{font-family:var(--f-body);font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.05}
+.mbrand small{color:var(--ink-dim);font-size:13px;letter-spacing:.08em}
+.mchip{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--hair);text-align:left;transition:background .2s,transform .15s}
+.mchip:active{transform:scale(.97);background:rgba(255,255,255,.14)}
+.mav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--on-chalk);background:linear-gradient(145deg,#b9d9ff,var(--chalk))}
+.mtx{display:flex;flex-direction:column;line-height:1.15}.mtx b{font-size:15px;font-weight:700}.mtx small{font-size:11.5px;color:var(--ink-dim)}
+.mbeta{padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--amber) 55%,transparent);color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent);font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+body.beta #sh-menu .menu{grid-template-columns:repeat(6,1fr);gap:12px}
+body.beta .menu .mi{position:relative;grid-column:span 2;min-height:96px;padding:16px 16px;gap:14px;border-radius:var(--r-lg);border:1px solid var(--hair);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 6px 20px rgba(0,0,0,.22);overflow:hidden;transition:transform .16s,background .2s,border-color .2s,box-shadow .25s}
+body.beta .menu .mi:hover{border-color:color-mix(in srgb,var(--amber) 45%,var(--hair));box-shadow:0 10px 28px rgba(0,0,0,.32)}
+body.beta .menu .mi>svg{width:46px;height:46px;padding:11px;border-radius:15px;background:color-mix(in srgb,var(--amber) 15%,transparent);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);stroke-width:1.9}
+body.beta .menu .mi b{font-family:var(--f-body);font-weight:700;font-size:18px;letter-spacing:-.005em;text-transform:none;line-height:1.15}
+body.beta .menu .mi small{font-size:12.5px;margin-top:3px;color:var(--ink-dim)}
+body.beta.mm .menu .mi[data-go=new]{grid-column:span 3;order:-2;min-height:128px;color:var(--on-amber);border-color:transparent;background:linear-gradient(135deg,#ffe08a 0%,var(--amber) 48%,#d9a026 100%);box-shadow:0 14px 36px color-mix(in srgb,var(--amber) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+body.beta.mm .menu .mi[data-go=new] b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+body.beta.mm .menu .mi[data-go=new] small{color:color-mix(in srgb,var(--on-amber) 78%,transparent);font-size:13px}
+body.beta.mm .menu .mi[data-go=new]>svg{width:58px;height:58px;padding:13px;border-radius:19px;background:rgba(42,32,0,.14);border-color:rgba(42,32,0,.22);stroke:var(--on-amber)}
+body.beta.mm .menu .mi[data-go=resume]{grid-column:span 3;order:-1;min-height:128px;background:linear-gradient(160deg,color-mix(in srgb,var(--chalk) 18%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--chalk) 35%,var(--hair))}
+body.beta.mm .menu .mi[data-go=resume]>svg{width:58px;height:58px;padding:13px;border-radius:19px;background:color-mix(in srgb,var(--chalk) 18%,transparent);border-color:color-mix(in srgb,var(--chalk) 38%,transparent);stroke:var(--chalk)}
+body.beta .menu .mi[data-go=resume] b{font-size:22px}
+.mbadge{position:absolute;top:12px;right:14px;min-width:26px;height:26px;padding:0 8px;border-radius:999px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:var(--chalk);color:var(--on-chalk)}
+.mdot{display:none}
+body.beta .mdot{display:block;position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--alert);box-shadow:0 0 0 0 color-mix(in srgb,var(--alert) 60%,transparent);animation:mdotP 1.8s ease-out infinite}
+@keyframes mdotP{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--alert) 55%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
+body.beta:not(.mm) #sh-menu .menu .mi{grid-column:span 3}
+body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi[data-go=params]{grid-column:span 3}
+body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
+body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
+body.beta .menu .mi:active{transform:scale(.975)}
+@media (max-width:820px){
+  body.beta #sh-menu .menu{grid-template-columns:1fr 1fr}
+  body.beta .menu .mi,body.beta.mm .menu .mi[data-go=new],body.beta.mm .menu .mi[data-go=resume]{grid-column:span 1}
+  body.beta.mm .menu .mi[data-go=new],body.beta.mm .menu .mi[data-go=resume]{grid-column:1/-1;min-height:104px}
+  body.beta #sh-menu .menu .mi-wide{grid-column:1/-1}
+  body.beta #sh-menu .panel{padding:20px 16px 16px}
+}
+@media (max-width:560px){body.beta .sheet{align-items:flex-end;padding:0}body.beta .panel{border-radius:26px 26px 0 0;max-height:94%;padding:18px 16px}body.beta #sh-menu .menu{grid-template-columns:1fr}body.beta .menu .mi{grid-column:1/-1!important}}
+@media (prefers-reduced-motion:reduce){body.beta .mdot{animation:none}}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
@@ -1201,10 +1270,16 @@ details>summary{transition:background .2s}
 <div class="sheet" id="sh-menu" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menuT" style="max-width:620px">
     <div class="ph"><h2 id="menuT">Menu principal</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <div class="mhero" aria-hidden="false">
+      <div class="mlogo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif">147</text></svg></div>
+      <div class="mbrand"><b>Snooker Manager</b><small>powered by Bat</small></div>
+      <button class="mchip" id="mhAcct" type="button" data-go="acct"><span class="mav" id="mhAv">?</span><span class="mtx"><b id="mhName">Club</b><small id="mhSub"></small></span></button>
+      <button class="mbeta" id="mhBeta" type="button" title="Revenir au design classique">Bêta</button>
+    </div>
     <div class="menu">
       <button class="mi mi-wide mmo" data-go="resume" type="button">
         <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>
-        <span><b>Continuer une partie</b><small id="resumeSub">Reprendre une rencontre en pause</small></span>
+        <span><b>Continuer une partie</b><small id="resumeSub">Reprendre une rencontre en pause</small></span><i class="mbadge" id="resumeBadge" hidden></i>
       </button>
       <button class="mi mmo" data-go="new" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
@@ -1224,7 +1299,7 @@ details>summary{transition:background .2s}
       </button>
       <button class="mi mmo" data-go="live" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>
-        <span><b>Suivi en direct</b><small>Les matchs en cours sur les autres tablettes</small></span>
+        <span><b>Suivi en direct</b><small>Les matchs en cours sur les autres tablettes</small></span><i class="mdot" aria-hidden="true"></i>
       </button>
       <button class="mi " data-go="acct" type="button">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3M15 13h3"/></svg>
@@ -1243,6 +1318,7 @@ details>summary{transition:background .2s}
         <span><b>Retour au menu principal</b><small>Mettre la partie en pause, la terminer ou l’abandonner</small></span>
       </button>
     </div>
+    <button class="betaTry" id="betaTry" type="button">✨ Essayer le nouveau design des menus (bêta)</button>
   </div>
 </div>
 
@@ -1409,6 +1485,7 @@ details>summary{transition:background .2s}
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="parT">Paramètres</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <details class="fl acc" data-acc="aff"><summary><h3>Affichage</h3><span class="acs">Thème, tailles, animations</span></summary>
       <div class="skins" id="skins"></div>
+      <label class="tgl"><span>Mode bêta : nouveau design des menus<small>Menus plus modernes (accueil, paramètres, statistiques…). Désactivable à tout moment.</small></span><input type="checkbox" data-tg="beta"></label>
       <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
       <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
       <label class="tgl"><span>Photo de profil sur le tableau de score<small>Affiche la photo du joueur (si elle existe dans son profil) à côté de son nom</small></span><input type="checkbox" data-tg="showPhoto"></label>
@@ -1640,6 +1717,7 @@ details>summary{transition:background .2s}
     if(typeof o.vRate!=='number'||o.vRate<50||o.vRate>160)o.vRate=100;
     if(!VAGES[o.vAge])o.vAge='adult';
     if(typeof o.pocket!=='boolean')o.pocket=true;
+    if(typeof o.beta!=='boolean')o.beta=false;
     if(typeof o.soVoice!=='string')o.soVoice='';
     if(typeof o.soRate!=='number'||o.soRate<70||o.soRate>150)o.soRate=108;
     if(typeof o.micOn!=='boolean')o.micOn=false;
@@ -3416,6 +3494,7 @@ details>summary{transition:background .2s}
   }
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')hideSysBars();});
   function applyLook(){
+    document.body.classList.toggle('beta',!!S.beta);
     hideSysBars();
     var ap=$('#appl');if(ap)ap.hidden=!!S.match.shoot;
     applySkin(S.theme);
@@ -4428,6 +4507,7 @@ details>summary{transition:background .2s}
     S[key]=on;
     if(key==='keepAwake'){if(on)keepAwake();else releaseWake();}
     if(key==='showNums'||key==='pocket'||key==='micOn')applyLook();
+    if(key==='beta'){applyLook();renderMenuSub();toast(on?'Mode bêta activé : nouveau design des menus.':'Design classique rétabli.');}
     if(key==='showPhoto'){renderIdent(0);renderIdent(1);}
     if(key==='voice'){updateVoiceBtn();if(!on){try{window.speechSynthesis.cancel();}catch(e){}}}
     save();
@@ -4665,6 +4745,16 @@ details>summary{transition:background .2s}
     else if(pristine(f))openStart('frame');
   }
   function renderMenuSub(){
+    (function(){
+      var a=acMe(),nm=a&&(a.name||a.n||a.email)||'';
+      var linked=!!(S.sync.pid&&S.sync.key&&S.sync.club);
+      var el=$('#mhName');if(!el)return;
+      el.textContent=nm||(linked?'Club connecté':'Hors club');
+      $('#mhSub').textContent=nm?'Compte du club':(linked?(S.sync.acct?'Se connecter':'Synchronisé'):'Rejoindre le club');
+      $('#mhAv').textContent=(nm||(linked?'C':'+')).trim().charAt(0).toUpperCase()||'?';
+      var n=S.paused.length+(matchActive()?1:0),bd=$('#resumeBadge');
+      if(bd){bd.hidden=!n;bd.textContent=n;}
+    })();
     var n=S.paused.length+(matchActive()?1:0);
     var as=$('#acctSub');if(as){var a0=acMe();as.textContent=!(S.sync.pid&&S.sync.key&&S.sync.club)?'Rejoindre le club avec un code d’invitation':(!S.sync.acct?'Comptes membres non activés':(!a0?'Se connecter ou créer un compte':(acAdmin()&&ACC.pend?ACC.pend+' demande'+(ACC.pend>1?'s':'')+' à valider':(a0.status==='active'?(a0.name||a0.email)+(a0.role==='admin'?' · administrateur':''):(a0.status==='pending'?'Demande en attente de validation':'Compte '+a0.status)))));}
     $('#resumeSub').textContent=n?plural(n,'rencontre à reprendre','rencontres à reprendre'):'Aucune rencontre en pause';
@@ -6085,6 +6175,8 @@ details>summary{transition:background .2s}
   $('#soVoiceTest').addEventListener('click',function(){sayShotClock(S.match.t2||10);});
   $('#soRate').addEventListener('input',function(e){S.soRate=+e.target.value;$('#soRateVal').textContent=S.soRate;});
   $('#soRate').addEventListener('change',function(){save();sayShotClock(S.match.t2||10);});
+  $('#betaTry').addEventListener('click',function(){setToggle('beta',true);});
+  $('#mhBeta').addEventListener('click',function(e){e.stopPropagation();setToggle('beta',false);});
   $('#voiceTest').addEventListener('click',function(){
     say(testPhrase());
     var st=$('#voiceStat');if(st){st.dataset.busy='1';st.textContent='Test en cours…';setTimeout(function(){var v=pickVoice();st.textContent='Dernier essai : '+(!S.voice?'la voix est désactivée (bouton haut-parleur)':(voiceStat||'rien envoyé'))+(v?' · voix '+v.name+' ('+v.lang+')':' · aucune voix choisie')+' · débit '+S.vRate+' %, hauteur '+Math.round(vPitch*100)+' %';},900);}
