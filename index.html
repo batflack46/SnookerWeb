@@ -953,6 +953,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 .tb span{color:var(--ink-dim)}.tb b{color:var(--ink)}.mchart .mc em{color:var(--ink)}.mchart .mc span{color:var(--ink-dim);opacity:1}
 .kv>div small{color:var(--ink-dim);opacity:1}.recbig{color:var(--amber)}.crec .rv{color:var(--amber)}
 .tb i{background:linear-gradient(90deg,var(--chalk),color-mix(in srgb,var(--chalk) 55%,var(--bz-2)))}
+.rball{display:block;width:26px;height:26px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 7%,rgba(255,255,255,0) 22%),radial-gradient(circle at 40% 36%,#ff5a4a,#d4180f 55%,#7d0a06);box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.35)}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
@@ -5400,7 +5401,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var lg=h('div','sgrp');lg.appendChild(h('h3','','Derniers résultats'));var ll=h('div','crecs');
     D.last.forEach(function(m){
       var w0=wonBy(m.frames,0),w1=wonBy(m.frames,1),wi=matchWinner(m);
-      var r=h('div','crec');r.appendChild(h('span','ri',wi===null?'🤝':'🎱'));
+      var r=h('div','crec');var ic=h('span','ri',wi===null?'🤝':'');if(wi!==null)ic.appendChild(h('i','rball'));r.appendChild(ic);
       var mm=h('span','rm');mm.appendChild(h('b','',m.seats[0]+' – '+m.seats[1]));mm.appendChild(h('small','',fmtDate(m.date)+(m.shoot?' · Shoot-Out':(m.bestOf?' · meilleur de '+m.bestOf:''))));r.appendChild(mm);
       r.appendChild(h('span','rv',w0+' – '+w1));ll.appendChild(r);
     });
