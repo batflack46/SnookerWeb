@@ -3977,7 +3977,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   }
   function livePayload(){
     var f=F();
-    return {dev:S.sync.dev,seats:S.seats.slice(),sc:f.score.slice(),w:[wins(0),wins(1)],act:f.active,brk:f.brk?f.brk.p:0,fr:S.frames.length,bo:S.match.bestOf||0,so:!!S.match.shoot,reds:f.reds,lg:(f.log||[]).slice(-140).map(function(e){return e[0]-e[1];}),rem:remaining(f),el:elapsed(f),run:!!f.ts,ap:liveAp,st:liveStats(),fl:[0,1].map(function(i){try{return flagOf((profOf(S.seats[i])||{}).nat)||'';}catch(e){return '';}}),bc:(function(){var c=[0,0,0,0,0,0,0,0];try{(f.brk.seq||[]).forEach(function(v){if(v>=1&&v<=7)c[v]++;});}catch(e){}return c.slice(1);})(),t:Date.now()};
+    return {dev:S.sync.dev,seats:S.seats.slice(),sc:f.score.slice(),w:[wins(0),wins(1)],act:f.active,brk:f.brk?f.brk.p:0,fr:S.frames.length,bo:S.match.bestOf||0,so:!!S.match.shoot,reds:f.reds,sr:(S.frames[0]?redsStart(S.frames[0]):0),lg:(f.log||[]).slice(-140).map(function(e){return e[0]-e[1];}),rem:remaining(f),el:elapsed(f),run:!!f.ts,ap:liveAp,st:liveStats(),fl:[0,1].map(function(i){try{return flagOf((profOf(S.seats[i])||{}).nat)||'';}catch(e){return '';}}),bc:(function(){var c=[0,0,0,0,0,0,0,0];try{(f.brk.seq||[]).forEach(function(v){if(v>=1&&v<=7)c[v]++;});}catch(e){}return c.slice(1);})(),t:Date.now()};
   }
   function liveSoon(){if(OVC||SPC)return;
     if(!syOk()||!S.sync.live||liveT)return;
@@ -5272,9 +5272,14 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     return '<svg class="bi" width="'+px+'" height="'+px+'" viewBox="0 0 80 80" aria-hidden="true" focusable="false">'+g+'</svg>';
   }
   function ballIcon(t,px){var e=h('span','bic');e.innerHTML=ballSvg(t,px||24);return e;}
+  var LTM=null;
   function liveType(d){
     if(d.so)return 'so';
-    var r=d.reds,best='15',m=99;if(r==null)return '15';
+    var r=d.sr||0,best='15',m=99;
+    if(!r){/* ancienne version : on retient le maximum de rouges vu pour cette table */
+      LTM=LTM||{};var k=d.dev||'?';if(d.reds!=null)LTM[k]=Math.max(LTM[k]||0,d.reds);r=LTM[k];
+    }
+    if(r==null)return '15';
     [['15',15],['10',10],['6',6]].forEach(function(t){var x=Math.abs(r-t[1]);if(x<m){m=x;best=t[0];}});
     return best;
   }
