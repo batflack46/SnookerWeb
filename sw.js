@@ -1,4 +1,4 @@
-const CACHE='snooker-v97';
+const CACHE='snooker-v98';
 const ASSETS=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
