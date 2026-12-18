@@ -924,6 +924,25 @@ body.beta .menu .mi:active{transform:scale(.975)}
 }
 @media (max-width:560px){body.beta .sheet{align-items:flex-end;padding:0}body.beta .panel{border-radius:26px 26px 0 0;max-height:94%;padding:18px 16px}body.beta #sh-menu .menu{grid-template-columns:1fr}body.beta .menu .mi{grid-column:1/-1!important}}
 @media (prefers-reduced-motion:reduce){body.beta .mdot{animation:none}}
+
+.mav.ph{background-size:cover;background-position:center;color:transparent;border:2px solid rgba(255,255,255,.55)}
+.crecs{display:flex;flex-direction:column;gap:7px}
+.crec{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--bz-line);background:linear-gradient(165deg,var(--bz-2),color-mix(in srgb,var(--bz-0) 38%,var(--bz-2)));color:inherit;font:inherit}
+button.crec{cursor:pointer}button.crec:active{transform:scale(.985)}
+.crec .ri{font-size:24px;width:34px;text-align:center;flex:none}
+.crec .rm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.crec .rm b{font-size:15px}.crec .rm small{opacity:.72;font-size:12.5px;line-height:1.3}
+.crec .rv{font-weight:800;font-size:22px;color:var(--amber);white-space:nowrap}
+#psBody.swp .crec{animation:popIn .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--j,0)*35ms + .08s)}
+.kv>div small{display:block;opacity:.7;font-size:11.5px}
+.mchart{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:130px;padding:6px 4px 0}
+.mchart .mc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.mchart .mc i{display:block;width:100%;max-width:46px;height:calc(var(--hh,0)*0.78%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--amber),color-mix(in srgb,var(--amber) 45%,transparent))}
+.mchart .mc em{font-style:normal;font-weight:700;font-size:12px}.mchart .mc span{font-size:11.5px;opacity:.7}
+.tbars{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.tb{display:grid;grid-template-columns:84px 1fr 28px;align-items:center;gap:8px;font-size:13px}
+.tb i{display:block;height:9px;width:calc(var(--w,0)*1%);border-radius:6px;background:linear-gradient(90deg,var(--chalk),color-mix(in srgb,var(--chalk) 40%,transparent))}
+.tb b{text-align:right}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
@@ -4745,6 +4764,12 @@ body.beta .menu .mi:active{transform:scale(.975)}
     else if(f.done)showRecap();
     else if(pristine(f))openStart('frame');
   }
+  function photoOfName(nm){
+    var k=String(nm||'').trim().toLowerCase();if(!k||!S.prof)return '';
+    var ks=Object.keys(S.prof);
+    for(var i=0;i<ks.length;i++)if(ks[i].trim().toLowerCase()===k&&S.prof[ks[i]]&&S.prof[ks[i]].photo)return S.prof[ks[i]].photo;
+    return '';
+  }
   function renderMenuSub(){
     (function(){
       var a=acMe(),nm=a&&(a.name||a.n||a.email)||'';
@@ -4752,7 +4777,9 @@ body.beta .menu .mi:active{transform:scale(.975)}
       var el=$('#mhName');if(!el)return;
       el.textContent=nm||(linked?'Club connecté':'Hors club');
       $('#mhSub').textContent=nm?'Compte du club':(linked?(S.sync.acct?'Se connecter':'Synchronisé'):'Rejoindre le club');
-      $('#mhAv').textContent=(nm||(linked?'C':'+')).trim().charAt(0).toUpperCase()||'?';
+      var av=$('#mhAv'),ph=nm?photoOfName(nm):'';
+      av.textContent=ph?'':((nm||(linked?'C':'+')).trim().charAt(0).toUpperCase()||'?');
+      av.style.backgroundImage=ph?'url("'+ph+'")':'';av.classList.toggle('ph',!!ph);
       var n=S.paused.length+(matchActive()?1:0),bd=$('#resumeBadge');
       if(bd){bd.hidden=!n;bd.textContent=n;}
     })();
@@ -5218,6 +5245,124 @@ body.beta .menu .mi:active{transform:scale(.975)}
       return {n:n,m:mm.length,w:w,pct:mm.length?Math.round(w/mm.length*100):0,best:best,ppf:Math.round(mean*10)/10,reg:(pts.length>=3&&mean>0)?Math.max(0,Math.round(100*(1-sd/mean))):null,fr:pts.length};
     }).filter(function(r){return r.m>0;});
   }
+
+  /* ---------- statistiques générales du club ---------- */
+  function fmtDur(ms){
+    var m=Math.round(ms/60000);if(m<60)return m+' min';
+    var hh=Math.floor(m/60),mm=m%60;return hh+' h'+(mm?(' '+(mm<10?'0':'')+mm):'');
+  }
+  var MOIS_C=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],JOURS_C=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function clubData(ms){
+    var D={n:ms.length,fr:0,pts:0,pot:0,fouls:0,foulPts:0,time:0,b10:0,b20:0,b30:0,so:0,
+      best:{p:0},bigF:{p:0},gap:{p:0},long:{t:0},short:{t:1e12},pl:{},days:[0,0,0,0,0,0,0],types:{'15':0,'10':0,'6':0,so:0},months:{}};
+    function P(n){return D.pl[n]||(D.pl[n]={n:n,m:0,w:0,l:0,fr:0,pts:0,b10:0,fouls:0,best:0,cur:0,bestStreak:0,streakEnd:''});}
+    var asc=ms.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+    asc.forEach(function(m){
+      var w=matchWinner(m),dt=new Date(m.date),dd=fmtDate(m.date);
+      if(m.shoot)D.so++;
+      D.types[matchType(m)]++;
+      if(!isNaN(dt)){D.days[dt.getDay()]++;var mk=dt.getFullYear()*12+dt.getMonth();D.months[mk]=(D.months[mk]||0)+1;}
+      [0,1].forEach(function(i){
+        var nm=m.seats[i],p=P(nm);p.m++;
+        if(w===i){p.w++;p.cur++;if(p.cur>p.bestStreak){p.bestStreak=p.cur;p.streakEnd=dd;}}
+        else{p.cur=0;if(w===1-i)p.l++;}
+      });
+      m.frames.forEach(function(f){
+        if(!f.done)return;
+        D.fr++;var t=elapsed(f);
+        if(t>5000){D.time+=t;if(t>D.long.t)D.long={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice()};if(t>60000&&t<D.short.t)D.short={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice()};}
+        [0,1].forEach(function(i){
+          var nm=m.seats[i],p=P(nm),sc=f.score[i];
+          p.fr++;p.pts+=sc;p.fouls+=f.fouls[i];
+          D.pts+=sc;D.pot+=f.potted[i];D.fouls+=f.fouls[i];D.foulPts+=f.foulPts[i];
+          if(sc>D.bigF.p)D.bigF={p:sc,n:nm,d:dd};
+        });
+        var g=Math.abs(f.score[0]-f.score[1]);
+        if(g>D.gap.p){var wi=f.score[0]>f.score[1]?0:1;D.gap={p:g,n:m.seats[wi],o:m.seats[1-wi],d:dd,s:[f.score[wi],f.score[1-wi]]};}
+      });
+      [0,1].forEach(function(i){
+        var nm=m.seats[i],p=P(nm);
+        m.frames.reduce(function(l,f){return l.concat(f.breaks[i]||[]);},[]).forEach(function(b){
+          if(b.p>=10){D.b10++;p.b10++;}if(b.p>=20)D.b20++;if(b.p>=30)D.b30++;
+          if(b.p>p.best)p.best=b.p;
+          if(b.p>D.best.p)D.best={p:b.p,n:nm,d:dd};
+        });
+      });
+    });
+    D.players=Object.keys(D.pl).map(function(k){return D.pl[k];});
+    D.last=asc.slice(-5).reverse();
+    return D;
+  }
+  function renderClub(body){
+    var ms=fMatches();
+    if(!ms.length){body.appendChild(h('p','note',sfActive()?'Aucune rencontre ne correspond à ces filtres.':'Aucune rencontre pour le moment. Les statistiques du club apparaissent dès qu’une partie est jouée.'));return;}
+    var D=clubData(ms),jx=0;
+    function tile(label,val,acc,sub){
+      var d=h('div',acc||'');d.style.setProperty('--j',String(jx++));
+      d.appendChild(h('span','',label));
+      var bv=h('b','',String(val));if(typeof val==='number')bv.dataset.cu=String(val);d.appendChild(bv);
+      if(sub)d.appendChild(h('small','',sub));return d;
+    }
+    function grp(title,els,cls){var g=h('div','sgrp');g.appendChild(h('h3','',title));var kv=h('div',cls||'kv');els.forEach(function(t){kv.appendChild(t);});g.appendChild(kv);body.appendChild(g);}
+    var sum=h('div','sum');
+    [['Temps de jeu',fmtDur(D.time),'var(--win)'],['Points marqués',D.pts,'var(--amber)'],['Billes empochées',D.pot,'var(--chalk)'],['Fautes',D.fouls,'var(--loss)']].forEach(function(q,k){
+      var d=h('div');d.style.setProperty('--ac',q[2]);d.style.setProperty('--j',String(k));
+      var bb=h('b','',''+q[1]);if(typeof q[1]==='number')bb.dataset.cu=String(q[1]);d.appendChild(bb);d.appendChild(h('span','',q[0]));sum.appendChild(d);
+    });
+    body.appendChild(sum);
+    /* records */
+    var recs=[];
+    function rec(ico,label,val,sub,pl){var b=h(pl?'button':'div','crec');if(pl){b.type='button';b.dataset.pl=pl;}
+      b.style.setProperty('--j',String(recs.length));
+      b.appendChild(h('span','ri',ico));var m=h('span','rm');m.appendChild(h('b','',label));m.appendChild(h('small','',sub));b.appendChild(m);b.appendChild(h('span','rv',String(val)));recs.push(b);}
+    if(D.best.p)rec('🏆','Meilleur break',D.best.p,D.best.n+' · '+D.best.d,D.best.n);
+    var bs=D.players.slice().sort(function(a,b){return b.bestStreak-a.bestStreak||b.w-a.w;})[0];
+    if(bs&&bs.bestStreak>=2)rec('🔥','Meilleure série de victoires',bs.bestStreak,bs.n+' · jusqu’au '+bs.streakEnd,bs.n);
+    var cs=D.players.slice().sort(function(a,b){return b.cur-a.cur;})[0];
+    if(cs&&cs.cur>=2)rec('📈','Série en cours',cs.cur,cs.n+' · victoires d’affilée',cs.n);
+    if(D.bigF.p)rec('💥','Plus gros score en une frame',D.bigF.p,D.bigF.n+' · '+D.bigF.d,D.bigF.n);
+    if(D.gap.p)rec('📏','Plus large victoire en frame',D.gap.s[0]+' – '+D.gap.s[1],D.gap.n+' devant '+D.gap.o+' · '+D.gap.d,D.gap.n);
+    var kb=D.players.slice().sort(function(a,b){return b.b10-a.b10;})[0];
+    if(kb&&kb.b10>0)rec('👑','Roi des breaks 10+',kb.b10,kb.n+' · '+plural(kb.b10,'break','breaks')+' de 10 points ou plus',kb.n);
+    var ac=D.players.slice().sort(function(a,b){return b.m-a.m||a.n.localeCompare(b.n);})[0];
+    if(ac)rec('🎯','Joueur le plus assidu',ac.m,ac.n+' · '+plural(ac.m,'rencontre','rencontres'),ac.n);
+    var pc=D.players.filter(function(p){return p.m>=3;}).sort(function(a,b){return b.w/b.m-a.w/a.m||b.m-a.m;})[0];
+    if(pc)rec('⭐','Meilleur taux de victoires',Math.round(pc.w/pc.m*100)+' %',pc.n+' · '+pc.w+' V sur '+pc.m+' rencontres (3 min.)',pc.n);
+    var av=D.players.filter(function(p){return p.fr>=3;}).sort(function(a,b){return b.pts/b.fr-a.pts/a.fr;})[0];
+    if(av)rec('⚡','Meilleure moyenne par frame',(av.pts/av.fr).toFixed(1),av.n+' · points par frame (3 frames min.)',av.n);
+    var cl=D.players.filter(function(p){return p.fr>=3;}).sort(function(a,b){return a.fouls/a.fr-b.fouls/b.fr;})[0];
+    if(cl)rec('🧼','Jeu le plus propre',(cl.fouls/cl.fr).toFixed(2),cl.n+' · fautes par frame (3 frames min.)',cl.n);
+    if(D.long.t)rec('⏳','Frame la plus longue',fmtDur(D.long.t),D.long.a+' – '+D.long.b+' · '+D.long.s[0]+' – '+D.long.s[1]+' · '+D.long.d);
+    if(D.short.t<1e12)rec('⏱️','Frame la plus courte',fmtDur(D.short.t),D.short.a+' – '+D.short.b+' · '+D.short.s[0]+' – '+D.short.s[1]+' · '+D.short.d);
+    var rg=h('div','sgrp');rg.appendChild(h('h3','','Records du club'));var rl=h('div','crecs');recs.forEach(function(r){rl.appendChild(r);});rg.appendChild(rl);body.appendChild(rg);
+    /* chiffres */
+    var fav=D.fr?D.pts/(D.fr*2):0;
+    grp('Chiffres du club',[tile('Joueurs actifs',D.players.length,'acc'),tile('Points offerts en fautes',D.foulPts,'acl'),
+      tile('Breaks 10+',D.b10,'acb'),tile('Breaks 20+',D.b20,'acb'),tile('Breaks 30+',D.b30,'acw'),
+      tile('Moy. par joueur / frame',fav.toFixed(1),'acc'),tile('Durée moy. d’une frame',D.time&&D.fr?fmtDur(D.time/D.fr):'–','acc'),tile('Rencontres Shoot-Out',D.so,'acb')]);
+    /* activité */
+    var act=h('div','sgrp');act.appendChild(h('h3','','Activité'));
+    var now=new Date(),cur=now.getFullYear()*12+now.getMonth(),mx=1,cols=[];
+    for(var k=5;k>=0;k--){var key=cur-k,v=D.months[key]||0;mx=Math.max(mx,v);cols.push({k:key,v:v});}
+    var ch=h('div','mchart');
+    cols.forEach(function(c){var col=h('div','mc');var bar=h('i','');bar.style.setProperty('--hh',String(Math.round(c.v/mx*100)));col.appendChild(h('em','',String(c.v)));col.appendChild(bar);col.appendChild(h('span','',MOIS_C[c.k%12]));ch.appendChild(col);});
+    act.appendChild(ch);act.appendChild(h('p','note','Rencontres jouées ces 6 derniers mois.'));
+    var di=D.days.indexOf(Math.max.apply(null,D.days));
+    if(D.days[di]>0)act.appendChild(h('p','note','Jour préféré du club : '+JOURS_C[di]+' ('+plural(D.days[di],'rencontre','rencontres')+').'));
+    var tl={'15':'15 billes','10':'10 billes','6':'6 billes',so:'Shoot-Out'},tm=Math.max.apply(null,Object.keys(D.types).map(function(k){return D.types[k];}).concat([1]));
+    var tb=h('div','tbars');
+    Object.keys(tl).forEach(function(k){if(!D.types[k])return;var r=h('div','tb');r.appendChild(h('span','',tl[k]));var b=h('i','');b.style.setProperty('--w',String(Math.max(4,Math.round(D.types[k]/tm*100))));r.appendChild(b);r.appendChild(h('b','',String(D.types[k])));tb.appendChild(r);});
+    act.appendChild(tb);body.appendChild(act);
+    /* derniers résultats */
+    var lg=h('div','sgrp');lg.appendChild(h('h3','','Derniers résultats'));var ll=h('div','crecs');
+    D.last.forEach(function(m){
+      var w0=wonBy(m.frames,0),w1=wonBy(m.frames,1),wi=matchWinner(m);
+      var r=h('div','crec');r.appendChild(h('span','ri',wi===null?'🤝':'🎱'));
+      var mm=h('span','rm');mm.appendChild(h('b','',m.seats[0]+' – '+m.seats[1]));mm.appendChild(h('small','',fmtDate(m.date)+(m.shoot?' · Shoot-Out':(m.bestOf?' · meilleur de '+m.bestOf:''))));r.appendChild(mm);
+      r.appendChild(h('span','rv',w0+' – '+w1));ll.appendChild(r);
+    });
+    lg.appendChild(ll);body.appendChild(lg);
+  }
   function renderRank(body){
     var q=sfGet(),rows=rankData(),key=q.rk;
     var tb=h('div','fsegs rkseg');
@@ -5297,10 +5442,11 @@ body.beta .menu .mi:active{transform:scale(.975)}
       }
       var q1=sfGet();
       var tabs=h('div','fsegs ptabs');
-      [['pl','Joueurs'],['rk','Classement']].forEach(function(t){var b=h('button','seg'+(q1.tab===t[0]?' sel':''),t[1]);b.type='button';b.dataset.tab=t[0];tabs.appendChild(b);});
+      [['pl','Joueurs'],['rk','Classement'],['cl','Club']].forEach(function(t){var b=h('button','seg'+(q1.tab===t[0]?' sel':''),t[1]);b.type='button';b.dataset.tab=t[0];tabs.appendChild(b);});
       body.appendChild(tabs);
       body.appendChild(filterBar(null));
       if(q1.tab==='rk'){renderRank(body);return;}
+      if(q1.tab==='cl'){renderClub(body);return;}
       if(rows.length>=2){var hb0=h('button','btn primary','Face-à-face entre deux joueurs');hb0.type='button';hb0.dataset.h2h='';body.appendChild(hb0);}
       if(!rows.some(function(r){return r.s.n>0;})){
         body.appendChild(h('p','note',sfActive()?'Aucune rencontre ne correspond à ces filtres.':'Aucune rencontre pour le moment. Elles apparaissent ici dès qu’une partie est jouée.'));
