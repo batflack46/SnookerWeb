@@ -940,7 +940,7 @@ button.crec{cursor:pointer}button.crec:active{transform:scale(.985)}
 .mchart .mc i{display:block;width:100%;max-width:46px;height:calc(var(--hh,0)*0.78%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--amber),color-mix(in srgb,var(--amber) 45%,transparent))}
 .mchart .mc em{font-style:normal;font-weight:700;font-size:12px}.mchart .mc span{font-size:11.5px;opacity:.7}
 .tbars{display:flex;flex-direction:column;gap:6px;margin-top:4px}
-.tb{display:grid;grid-template-columns:84px 1fr 28px;align-items:center;gap:8px;font-size:13px}
+.tb{display:grid;grid-template-columns:104px 1fr 28px;align-items:center;gap:8px;font-size:13px}
 .tb i{display:block;height:9px;width:calc(var(--w,0)*1%);border-radius:6px;background:linear-gradient(90deg,var(--chalk),color-mix(in srgb,var(--chalk) 40%,transparent))}
 .tb b{text-align:right}
 .recbig{font-size:44px;font-weight:800;color:var(--amber);text-align:center;line-height:1.1;padding:6px 0}
@@ -948,6 +948,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 .drows{display:flex;flex-direction:column;border:1px solid var(--bz-line);border-radius:14px;overflow:hidden}
 .drow{display:flex;justify-content:space-between;gap:12px;padding:9px 13px;font-size:14px;background:var(--bz-2)}
 .drow+.drow{border-top:1px solid var(--bz-line)}.drow span{opacity:.72}.drow b{text-align:right}
+
+.crec{color:var(--ink)}.crec .rm small{color:var(--ink-dim);opacity:1}.drow{color:var(--ink)}.drow span{color:var(--ink-dim);opacity:1}
+.tb span{color:var(--ink-dim)}.tb b{color:var(--ink)}.mchart .mc em{color:var(--ink)}.mchart .mc span{color:var(--ink-dim);opacity:1}
+.kv>div small{color:var(--ink-dim);opacity:1}.recbig{color:var(--amber)}.crec .rv{color:var(--amber)}
+.tb i{background:linear-gradient(90deg,var(--chalk),color-mix(in srgb,var(--chalk) 55%,var(--bz-2)))}
 </style>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 </head>
