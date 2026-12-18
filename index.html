@@ -925,7 +925,7 @@ body.beta .menu .mi:active{transform:scale(.975)}
 @media (max-width:560px){body.beta .sheet{align-items:flex-end;padding:0}body.beta .panel{border-radius:26px 26px 0 0;max-height:94%;padding:18px 16px}body.beta #sh-menu .menu{grid-template-columns:1fr}body.beta .menu .mi{grid-column:1/-1!important}}
 @media (prefers-reduced-motion:reduce){body.beta .mdot{animation:none}}
 
-.mav.ph{background-size:cover;background-position:center;color:transparent;border:2px solid rgba(255,255,255,.55)}
+.mav.mavp{background-size:cover;background-position:center;color:transparent;border:2px solid rgba(255,255,255,.55);order:0;margin:0;flex:none;box-sizing:border-box}
 .crecs{display:flex;flex-direction:column;gap:7px}
 .crec{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--bz-line);background:linear-gradient(165deg,var(--bz-2),color-mix(in srgb,var(--bz-0) 38%,var(--bz-2)));color:inherit;font:inherit}
 button.crec{cursor:pointer}button.crec:active{transform:scale(.985)}
@@ -4797,7 +4797,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       $('#mhSub').textContent=nm?'Compte du club':(linked?(S.sync.acct?'Se connecter':'Synchronisé'):'Rejoindre le club');
       var av=$('#mhAv'),ph=a?photoOfAcct(a):'';
       av.textContent=ph?'':((nm||(linked?'C':'+')).trim().charAt(0).toUpperCase()||'?');
-      av.style.backgroundImage=ph?'url("'+ph+'")':'';av.classList.toggle('ph',!!ph);
+      av.style.backgroundImage=ph?'url("'+ph+'")':'';av.classList.toggle('mavp',!!ph);
       var n=S.paused.length+(matchActive()?1:0),bd=$('#resumeBadge');
       if(bd){bd.hidden=!n;bd.textContent=n;}
     })();
