@@ -1617,7 +1617,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="recT" style="max-width:560px">
     <div class="ph"><button class="x" id="recBack" type="button" aria-label="Retour">‹</button><h2 id="recT">Statistique</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <div id="recBody" style="display:flex;flex-direction:column;gap:12px"></div>
-    <button class="btn danger" id="recExcl" type="button" style="margin-top:12px;width:100%">Exclure des statistiques du club</button>
+    <button class="btn danger" id="recExcl" type="button" style="margin-top:12px;width:100%">Exclure ce record des statistiques du club</button>
   </div>
 </div>
 <div class="sheet" id="sh-set" hidden>
@@ -1748,6 +1748,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(typeof o.soVoice!=='string')o.soVoice='';
     if(typeof o.soRate!=='number'||o.soRate<70||o.soRate>150)o.soRate=108;
     if(!o.cx||typeof o.cx!=='object'||Array.isArray(o.cx))o.cx={};
+    Object.keys(o.cx).forEach(function(k){if(!/^(break|big|gap|long|short):/.test(k))delete o.cx[k];});
     if(typeof o.micOn!=='boolean')o.micOn=false;
     if(['auto','fr','en'].indexOf(o.micLang)<0)o.micLang='auto';
     if(typeof o.tsz!=='number'||o.tsz<100||o.tsz>180)o.tsz=100;
@@ -5270,6 +5271,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var hh=Math.floor(m/60),mm=m%60;return hh+' h'+(mm?(' '+(mm<10?'0':'')+mm):'');
   }
   var MOIS_C=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],JOURS_C=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function cxHas(k,mid,fi){return !!(S.cx&&S.cx[k+':'+mid+':'+fi]);}
   function clubData(ms){
     var D={n:ms.length,fr:0,pts:0,pot:0,fouls:0,foulPts:0,time:0,b10:0,b20:0,b30:0,so:0,
       best:{p:0},bigF:{p:0},gap:{p:0},long:{t:0},short:{t:1e12},pl:{},days:[0,0,0,0,0,0,0],types:{'15':0,'10':0,'6':0,so:0},months:{}};
@@ -5288,22 +5290,22 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       m.frames.forEach(function(f,fi){
         if(!f.done)return;
         D.fr++;var t=elapsed(f);
-        if(t>5000){D.time+=t;if(t>D.long.t)D.long={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};if(t>60000&&t<D.short.t)D.short={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};}
+        if(t>5000){D.time+=t;if(t>D.long.t&&!cxHas('long',m.id,fi))D.long={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};if(t>60000&&t<D.short.t&&!cxHas('short',m.id,fi))D.short={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};}
         [0,1].forEach(function(i){
           var nm=m.seats[i],p=P(nm),sc=f.score[i];
           p.fr++;p.pts+=sc;p.fouls+=f.fouls[i];
           D.pts+=sc;D.pot+=f.potted[i];D.fouls+=f.fouls[i];D.foulPts+=f.foulPts[i];
-          if(sc>D.bigF.p)D.bigF={p:sc,n:nm,d:dd,mid:m.id,fi:fi};
+          if(sc>D.bigF.p&&!cxHas('big',m.id,fi))D.bigF={p:sc,n:nm,d:dd,mid:m.id,fi:fi};
         });
         var g=Math.abs(f.score[0]-f.score[1]);
-        if(g>D.gap.p){var wi=f.score[0]>f.score[1]?0:1;D.gap={p:g,n:m.seats[wi],o:m.seats[1-wi],d:dd,s:[f.score[wi],f.score[1-wi]],mid:m.id,fi:fi};}
+        if(g>D.gap.p&&!cxHas('gap',m.id,fi)){var wi=f.score[0]>f.score[1]?0:1;D.gap={p:g,n:m.seats[wi],o:m.seats[1-wi],d:dd,s:[f.score[wi],f.score[1-wi]],mid:m.id,fi:fi};}
       });
       [0,1].forEach(function(i){
         var nm=m.seats[i],p=P(nm);
         m.frames.reduce(function(l,f,k){return l.concat((f.breaks[i]||[]).map(function(b){return {p:b.p,fi:k};}));},[]).forEach(function(b){
           if(b.p>=10){D.b10++;p.b10++;}if(b.p>=20)D.b20++;if(b.p>=30)D.b30++;
           if(b.p>p.best)p.best=b.p;
-          if(b.p>D.best.p)D.best={p:b.p,n:nm,d:dd,mid:m.id,fi:b.fi};
+          if(b.p>D.best.p&&!cxHas('break',m.id,b.fi))D.best={p:b.p,n:nm,d:dd,mid:m.id,fi:b.fi};
         });
       });
     });
@@ -5312,9 +5314,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     return D;
   }
   function renderClub(body){
-    var all=fMatches(),ms=all.filter(function(m){return !(S.cx&&S.cx[String(m.id)]);}),exl=all.filter(function(m){return S.cx&&S.cx[String(m.id)];});
-    if(!ms.length&&!exl.length){body.appendChild(h('p','note',sfActive()?'Aucune rencontre ne correspond à ces filtres.':'Aucune rencontre pour le moment. Les statistiques du club apparaissent dès qu’une partie est jouée.'));return;}
-    if(!ms.length){body.appendChild(h('p','note','Toutes les rencontres sont exclues des statistiques du club.'));}
+    var ms=fMatches();
+    if(!ms.length){body.appendChild(h('p','note',sfActive()?'Aucune rencontre ne correspond à ces filtres.':'Aucune rencontre pour le moment. Les statistiques du club apparaissent dès qu’une partie est jouée.'));return;}
     var D=clubData(ms),jx=0;
     function tile(label,val,acc,sub){
       var d=h('div',acc||'');d.style.setProperty('--j',String(jx++));
@@ -5339,8 +5340,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(bs&&bs.bestStreak>=2)rec('🔥','Meilleure série de victoires',bs.bestStreak,bs.n+' · jusqu’au '+bs.streakEnd,bs.n);
     var cs=D.players.slice().sort(function(a,b){return b.cur-a.cur;})[0];
     if(cs&&cs.cur>=2)rec('📈','Série en cours',cs.cur,cs.n+' · victoires d’affilée',cs.n);
-    if(D.bigF.p)rec('💥','Plus gros score en une frame',D.bigF.p,D.bigF.n+' · '+D.bigF.d,D.bigF.n,D.bigF,'frame');
-    if(D.gap.p)rec('📏','Plus large victoire en frame',D.gap.s[0]+' – '+D.gap.s[1],D.gap.n+' devant '+D.gap.o+' · '+D.gap.d,D.gap.n,D.gap,'frame');
+    if(D.bigF.p)rec('💥','Plus gros score en une frame',D.bigF.p,D.bigF.n+' · '+D.bigF.d,D.bigF.n,D.bigF,'big');
+    if(D.gap.p)rec('📏','Plus large victoire en frame',D.gap.s[0]+' – '+D.gap.s[1],D.gap.n+' devant '+D.gap.o+' · '+D.gap.d,D.gap.n,D.gap,'gap');
     var kb=D.players.slice().sort(function(a,b){return b.b10-a.b10;})[0];
     if(kb&&kb.b10>0)rec('👑','Roi des breaks 10+',kb.b10,kb.n+' · '+plural(kb.b10,'break','breaks')+' de 10 points ou plus',kb.n);
     var ac=D.players.slice().sort(function(a,b){return b.m-a.m||a.n.localeCompare(b.n);})[0];
@@ -5351,8 +5352,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(av)rec('⚡','Meilleure moyenne par frame',(av.pts/av.fr).toFixed(1),av.n+' · points par frame (3 frames min.)',av.n);
     var cl=D.players.filter(function(p){return p.fr>=3;}).sort(function(a,b){return a.fouls/a.fr-b.fouls/b.fr;})[0];
     if(cl)rec('🧼','Jeu le plus propre',(cl.fouls/cl.fr).toFixed(2),cl.n+' · fautes par frame (3 frames min.)',cl.n);
-    if(D.long.t)rec('⏳','Frame la plus longue',fmtDur(D.long.t),D.long.a+' – '+D.long.b+' · '+D.long.s[0]+' – '+D.long.s[1]+' · '+D.long.d,null,D.long,'frame');
-    if(D.short.t<1e12)rec('⏱️','Frame la plus courte',fmtDur(D.short.t),D.short.a+' – '+D.short.b+' · '+D.short.s[0]+' – '+D.short.s[1]+' · '+D.short.d,null,D.short,'frame');
+    if(D.long.t)rec('⏳','Frame la plus longue',fmtDur(D.long.t),D.long.a+' – '+D.long.b+' · '+D.long.s[0]+' – '+D.long.s[1]+' · '+D.long.d,null,D.long,'long');
+    if(D.short.t<1e12)rec('⏱️','Frame la plus courte',fmtDur(D.short.t),D.short.a+' – '+D.short.b+' · '+D.short.s[0]+' – '+D.short.s[1]+' · '+D.short.d,null,D.short,'short');
     var rg=h('div','sgrp');rg.appendChild(h('h3','','Records du club'));var rl=h('div','crecs');recs.forEach(function(r){rl.appendChild(r);});rg.appendChild(rl);body.appendChild(rg);
     /* chiffres */
     var fav=D.fr?D.pts/(D.fr*2):0;
@@ -5381,23 +5382,27 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       r.appendChild(h('span','rv',w0+' – '+w1));ll.appendChild(r);
     });
     lg.appendChild(ll);body.appendChild(lg);
-    clubExclList(body,exl);
+    clubExclList(body);
   }
-  function clubExclList(body,exl){
-    if(!exl.length)return;
-    var g=h('div','sgrp');g.appendChild(h('h3','','Rencontres exclues du club ('+exl.length+')'));
+  var CX_L={break:'Meilleur break',big:'Plus gros score en une frame',gap:'Plus large victoire en frame',long:'Frame la plus longue',short:'Frame la plus courte'};
+  function clubExclList(body){
+    var keys=Object.keys(S.cx||{}).filter(function(k){return CX_L[k.split(':')[0]];});
+    if(!keys.length)return;
+    var g=h('div','sgrp');g.appendChild(h('h3','','Statistiques exclues des records ('+keys.length+')'));
     var l=h('div','crecs');
-    exl.forEach(function(m){
+    keys.forEach(function(k){
+      var p=k.split(':'),m=allMatches().filter(function(q){return String(q.id)===p[1];})[0];
       var r=h('div','crec');r.appendChild(h('span','ri','🚫'));
-      var mm=h('span','rm');mm.appendChild(h('b','',m.seats[0]+' – '+m.seats[1]));mm.appendChild(h('small','',fmtDate(m.date)+' · toujours comptée dans les statistiques des joueurs'));r.appendChild(mm);
-      var b=h('button','btn','Rétablir');b.type='button';b.dataset.recRestore=String(m.id);b.style.flex='none';r.appendChild(b);l.appendChild(r);
+      var mm=h('span','rm');mm.appendChild(h('b','',CX_L[p[0]]));
+      mm.appendChild(h('small','',m?(m.seats[0]+' – '+m.seats[1]+' · '+fmtDate(m.date)+(m.frames[+p[2]]?' · frame '+(+p[2]+1):'')):'Rencontre introuvable'));r.appendChild(mm);
+      var b=h('button','btn','Rétablir');b.type='button';b.dataset.recRestore=k;b.style.flex='none';r.appendChild(b);l.appendChild(r);
     });
     g.appendChild(l);body.appendChild(g);
   }
   var recSel=null;
   function openRecDetail(mid,fi,label,val,kind){
     var m=allMatches().filter(function(q){return String(q.id)===String(mid);})[0];if(!m)return;
-    recSel={mid:String(mid)};
+    recSel={key:kind+':'+mid+':'+fi};
     $('#recT').textContent=label;
     var b=$('#recBody');b.textContent='';
     var big=h('div','recbig',String(val));b.appendChild(big);
@@ -5412,7 +5417,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       t('Breaks 10+',[0,1].map(function(i){return (f.breaks[i]||[]).filter(function(x){return x.p>=10;}).length;}).join(' – '));
       t('Fautes',f.fouls[0]+' – '+f.fouls[1]);}
     box.appendChild(kv);b.appendChild(box);
-    b.appendChild(h('p','note','Une valeur qui vous paraît incohérente (par exemple un chrono arrêté par erreur) peut être exclue : la rencontre reste dans les statistiques des joueurs, mais n’est plus prise en compte dans les statistiques du club. La statistique suivante prend sa place. Vous pouvez la rétablir à tout moment depuis l’onglet Club.'));
+    b.appendChild(h('p','note','Une valeur qui vous paraît incohérente (par exemple un chrono arrêté par erreur) peut être exclue de ce record uniquement : la rencontre reste comptée partout ailleurs (points, billes, autres records, statistiques des joueurs). Le record suivant prend sa place. Vous pouvez la rétablir à tout moment depuis l’onglet Club.'));
     openSheet('#sh-rec');
   }
   function renderRank(body){
@@ -5928,8 +5933,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   });
   $('#recBack').addEventListener('click',function(){$('#sh-rec').hidden=true;});
   $('#recExcl').addEventListener('click',function(){
-    if(!recSel)return;S.cx[recSel.mid]=1;save();recSel=null;$('#sh-rec').hidden=true;
-    if(!$('#sh-pstats').hidden)renderPStats();toast('Rencontre exclue des statistiques du club.');
+    if(!recSel)return;S.cx[recSel.key]=1;save();recSel=null;$('#sh-rec').hidden=true;
+    if(!$('#sh-pstats').hidden)renderPStats();toast('Statistique exclue des records du club.');
   });
   $('#psBack').addEventListener('click',function(){
     document.documentElement.setAttribute('data-nav','back');if(pv.h2h){pv.h2h=null;renderPStats();}else if(pv.name!==null){pv.name=null;pv.flt=null;renderPStats();}else goTo('menu');
@@ -5952,7 +5957,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var rr=t.closest('[data-rec]');
     if(rr){openRecDetail(rr.dataset.mid,rr.dataset.fi,rr.dataset.lb,rr.dataset.val,rr.dataset.rec);return;}
     var rs=t.closest('[data-rec-restore]');
-    if(rs){delete S.cx[rs.dataset.recRestore];save();renderPStats();toast('Rencontre rétablie dans les statistiques du club.');return;}
+    if(rs){delete S.cx[rs.dataset.recRestore];save();renderPStats();toast('Statistique rétablie dans les records du club.');return;}
     var pl=t.closest('[data-pl]');
     if(pl){pv.name=pl.dataset.pl;pv.open={};pv.flt=null;q9.opp='all';renderPStats();return;}
     var fc=t.closest('[data-fclr]');
