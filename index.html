@@ -4777,6 +4777,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     else if(f.done)showRecap();
     else if(pristine(f))openStart('frame');
   }
+  function photoOfAcct(a){
+    var ph=photoOfName(a.player)||'';
+    if(!ph&&a.uid&&S.prof)Object.keys(S.prof).forEach(function(k){if(!ph&&S.prof[k]&&S.prof[k].cb===a.uid&&S.prof[k].photo)ph=S.prof[k].photo;});
+    return ph||photoOfName(a.name||a.n)||photoOfName(String(a.email||'').split('@')[0]);
+  }
   function photoOfName(nm){
     var k=String(nm||'').trim().toLowerCase();if(!k||!S.prof)return '';
     var ks=Object.keys(S.prof);
@@ -4790,7 +4795,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       var el=$('#mhName');if(!el)return;
       el.textContent=nm||(linked?'Club connecté':'Hors club');
       $('#mhSub').textContent=nm?'Compte du club':(linked?(S.sync.acct?'Se connecter':'Synchronisé'):'Rejoindre le club');
-      var av=$('#mhAv'),ph=nm?photoOfName(nm):'';
+      var av=$('#mhAv'),ph=a?photoOfAcct(a):'';
       av.textContent=ph?'':((nm||(linked?'C':'+')).trim().charAt(0).toUpperCase()||'?');
       av.style.backgroundImage=ph?'url("'+ph+'")':'';av.classList.toggle('ph',!!ph);
       var n=S.paused.length+(matchActive()?1:0),bd=$('#resumeBadge');
