@@ -5314,7 +5314,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       m.frames.forEach(function(f,fi){
         if(!f.done)return;
         D.fr++;var t=elapsed(f);
-        if(t>5000){D.time+=t;if(t>D.long.t&&!cxHas('long',m.id,fi))D.long={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};if(t>60000&&t<D.short.t&&!cxHas('short',m.id,fi))D.short={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};}
+        if(t>5000){D.time+=t;if(t>D.long.t&&!cxHas('long',m.id,fi))D.long={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};if(t>60000&&t<D.short.t&&!m.shoot&&!cxHas('short',m.id,fi))D.short={t:t,a:m.seats[0],b:m.seats[1],d:dd,s:f.score.slice(),mid:m.id,fi:fi};}
         [0,1].forEach(function(i){
           var nm=m.seats[i],p=P(nm),sc=f.score[i];
           p.fr++;p.pts+=sc;p.fouls+=f.fouls[i];
@@ -5378,7 +5378,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var cl=D.players.filter(function(p){return p.fr>=3;}).sort(function(a,b){return a.fouls/a.fr-b.fouls/b.fr;})[0];
     if(cl)rec('🧼','Jeu le plus propre',(cl.fouls/cl.fr).toFixed(2),cl.n+' · fautes par frame (3 frames min.)',cl.n);
     if(D.long.t)rec('⏳','Frame la plus longue',fmtDur(D.long.t),D.long.a+' – '+D.long.b+' · '+D.long.s[0]+' – '+D.long.s[1]+' · '+D.long.d,null,D.long,'long');
-    if(D.short.t<1e12)rec('⏱️','Frame la plus courte',fmtDur(D.short.t),D.short.a+' – '+D.short.b+' · '+D.short.s[0]+' – '+D.short.s[1]+' · '+D.short.d,null,D.short,'short');
+    if(D.short.t<1e12&&sfGet().type!=='so')rec('⏱️','Frame la plus courte',fmtDur(D.short.t),D.short.a+' – '+D.short.b+' · '+D.short.s[0]+' – '+D.short.s[1]+' · '+D.short.d,null,D.short,'short');
     var rg=h('div','sgrp');rg.appendChild(h('h3','','Records du club'));var rl=h('div','crecs');recs.forEach(function(r){rl.appendChild(r);});rg.appendChild(rl);body.appendChild(rg);
     /* chiffres */
     var fav=D.fr?D.pts/(D.fr*2):0;
