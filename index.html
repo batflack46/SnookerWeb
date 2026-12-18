@@ -915,6 +915,19 @@ body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi
 body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
 body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
 body.beta .menu .mi:active{transform:scale(.975)}
+#plMerge .mgrow{border:1px solid var(--bz-line);border-radius:12px;padding:8px 12px;background:var(--bz-1);display:flex;flex-direction:column;gap:4px}
+#plMerge .mgl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+#plMerge .mgv{font-size:16px}
+#plMerge .mgeq{color:var(--ink-dim);font-size:12px;margin-left:8px}
+#plMerge .mgch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#plMerge .mgopt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;border:1px solid var(--bz-line);background:var(--bz-2);cursor:pointer;min-height:44px;color:var(--ink);font-size:15px}
+#plMerge .mgopt:has(input:checked){border-color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+#plMerge .mgopt small{flex-basis:100%;color:var(--ink-dim);font-size:12px}
+#plMerge .mgrad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#plMerge .mgph{display:inline-block;width:56px;height:56px;border-radius:50%;background:center/cover var(--bz-2);border:1px solid var(--bz-line)}
+#plMerge .mgbox{border-left:3px solid var(--amber);padding:6px 12px;background:color-mix(in srgb,var(--amber) 10%,transparent);border-radius:8px}
+#plMerge .mgbox p{margin:2px 0}
+@media (max-width:480px){#plMerge .mgch,#plMerge .mgrad{grid-template-columns:1fr}}
 /* guide intégré */
 #sh-guide .gsrch{position:sticky;top:-2px;z-index:2;padding:4px 0 10px;background:var(--bz-1)}
 #sh-guide .gsrch input{width:100%;height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--bz-line);background:var(--bz-2);color:var(--ink);font:inherit;font-size:16px}
@@ -1536,7 +1549,9 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 </details>
 
 <details class="fl acc" data-gd="params"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><h3>Joueurs et paramètres</h3><span class="acs">Profils, thèmes, voix, sons</span></summary>
-<ul><li><b>Joueurs :</b> créer ou modifier un profil, ajouter une photo et une nationalité. La photo s’affiche dans la puce du compte et, si l’option est active, sur le tableau de score.</li>
+<ul><li><b>Joueurs :</b> profils, photos et nationalités. La photo s’affiche dans la puce du compte et, si l’option est active, sur le tableau de score.</li>
+<li><b>Date de naissance :</b> elle remplace l’âge : l’âge affiché se met à jour tout seul chaque année.</li>
+<li><b>Fusionner deux profils (administrateur) :</b> si un joueur a joué sous deux profils, Joueurs → <kbd>Fusionner deux profils</kbd>. Choisissez les deux profils : celui lié à un compte devient le principal (sinon vous le choisissez). Quand les deux profils ont une information différente (nom, ville, photo, naissance…), vous choisissez celle à garder. Toutes les rencontres sont rattachées au profil unique, et l’autre disparaît. Impossible si les deux profils sont liés à deux comptes différents ou ont joué l’un contre l’autre.</li>
 <li><b>Affichage :</b> thème, tailles, animations, photo sur le tableau de score, garder l’écran allumé.</li>
 <li><b>Jeu :</b> rouges par défaut, chrono, applaudissements, son du Shoot-Out.</li>
 <li><b>Voix et commandes :</b> commentateur vocal et commandes au micro.</li>
@@ -1583,8 +1598,21 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     <div class="ph"><button class="x" id="plBack" type="button" aria-label="Retour">‹</button><h2 id="plT">Joueurs</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <div id="plList" style="display:flex;flex-direction:column;gap:10px">
       <button class="btn primary" id="plNew" type="button">+ Nouveau joueur</button>
+      <button class="btn" id="plMergeBtn" type="button" hidden>⇄ Fusionner deux profils</button>
       <ul class="prl" id="plRows"></ul>
       <p class="note">Renommer un joueur met aussi à jour son historique. Les statistiques d’un joueur retiré restent consultables.</p>
+    </div>
+    <div id="plMerge" class="fl" hidden>
+      <p class="note">Un joueur a joué sous deux profils ? Choisissez-les : ses rencontres sont rattachées à un seul profil, et vous décidez quelle information garder quand les deux profils en ont une.</p>
+      <div class="pform">
+        <label>Profil 1<select id="mgA"></select></label>
+        <label>Profil 2<select id="mgB"></select></label>
+      </div>
+      <div id="mgBody" class="fl"></div>
+      <div class="sheetfoot">
+        <button class="btn primary" id="mgGo" type="button" disabled>Fusionner</button>
+        <button class="btn" id="mgCancel" type="button">Annuler</button>
+      </div>
     </div>
     <form id="plForm" class="fl" autocomplete="off" hidden>
       <div class="phrow">
@@ -1602,7 +1630,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         <label>Prénom<input id="pfFirst" type="text" maxlength="30"></label>
         <label>Nom<input id="pfLast" type="text" maxlength="30"></label>
         <label class="full">Nom affiché pendant la rencontre<input id="pfDisp" type="text" maxlength="24" placeholder="Par défaut : prénom + nom"></label>
-        <label>Âge<input id="pfAge" type="number" inputmode="numeric" min="5" max="110"></label>
+        <label>Date de naissance<input id="pfBirth" type="date" min="1900-01-01"><small id="pfAgeNote" style="font-size:12px"></small></label>
         <label>Nationalité<select id="pfNat"></select></label>
         <label>Ville<input id="pfCity" type="text" maxlength="40"></label>
         <label>Main favorite<select id="pfHand"><option value="">—</option><option value="D">Droitier</option><option value="G">Gaucher</option><option value="A">Ambidextre</option></select></label>
@@ -3809,7 +3837,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     else if(name==='pstats'){pv.name=null;pv.h2h=null;pv.flt=null;renderPStats();openSheet('#sh-pstats');cxSync(true);}
     else if(name==='params'){renderParams();syFill();syStatus(syOk()?'':'Non configurée.');openSheet('#sh-params');}
     else if(name==='live'){renderLive();openSheet('#sh-live');pollLive();}
-    else if(name==='players'){pe.idx=null;renderPlayersSheet();openSheet('#sh-players');}
+    else if(name==='players'){pe.idx=null;pe.mg=null;renderPlayersSheet();openSheet('#sh-players');}
     else if(name==='set'){renderSettings();openSheet('#sh-set');}
     else if(name==='acct'){acRender();openSheet('#sh-acct');if(acMe())acRefresh().then(acRender).catch(function(e){acSay(auErr(e.message),true);});}
     else if(name==='adm'){if(!acAdmin()){goTo('acct');return;}admRender();openSheet('#sh-adm');admLoad();}
@@ -3883,7 +3911,15 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
           var n=S.history.length;S.history=S.history.filter(function(m){return String(m.id)!==id;});
           if(S.history.length!==n)changed=true;y.pushed[id]=1;return;
         }
-        if(S.history.some(function(m){return String(m.id)===id;})){y.pushed[id]=1;return;}
+        var lm=null;S.history.forEach(function(m){if(String(m.id)===id)lm=m;});
+        if(lm){
+          if(r.d.mu&&r.d.mu>(lm.mu||0)&&r.d.seats&&r.d.frames){
+            S.history[S.history.indexOf(lm)]=r.d;changed=true;
+            (r.d.seats||[]).forEach(function(nm){if(nm&&S.players.indexOf(nm)<0)S.players.push(nm);});
+            lm=r.d;
+          }
+          y.pushed[id]=Math.max(+y.pushed[id]||0,lm.mu||1);return;
+        }
         if(y.dels.indexOf(id)>=0)return;
         var m=r.d;if(!m.seats||!m.frames)return;
         S.history.push(m);y.pushed[id]=1;changed=true;
@@ -3910,7 +3946,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       /* envoi : rencontres terminées, suppressions, profils */
       var jobs=[];
       if(!acCanDel()){y.dels=[];}
-      S.history.forEach(function(m){var id=String(m.id);if(m.seats.some(function(n){return S.prof[n]&&S.prof[n].sy===false;}))return;if(!y.pushed[id]){jobs.push(function(){return fsSet('matches',id,m,Date.now(),false).then(function(){y.pushed[id]=1;},function(e){if(/permission|insufficient/i.test(String(e&&e.message))){y.pushed[id]=1;return;}throw e;});});}});
+      S.history.forEach(function(m){var id=String(m.id);if(m.seats.some(function(n){return S.prof[n]&&S.prof[n].sy===false;}))return;var pm=+y.pushed[id]||0,mu=m.mu||1;if(!pm||(mu>1&&mu>pm)){jobs.push(function(){return fsSet('matches',id,m,Date.now(),false).then(function(){y.pushed[id]=mu;},function(e){if(/permission|insufficient/i.test(String(e&&e.message))){y.pushed[id]=mu;return;}throw e;});});}});
       y.dels.slice().forEach(function(id){jobs.push(function(){return fsSet('matches',id,{id:id},Date.now(),true).then(function(){y.dels=y.dels.filter(function(q){return q!==id;});});});});
       y.popt.slice().forEach(function(nm){jobs.push(function(){return fsSet('players',nm,{name:nm,k:'opt',by:y.dev},Date.now(),true).then(function(){y.popt=y.popt.filter(function(q){return q!==nm;});delete y.pp[nm];});});});
       Object.keys(S.prof).forEach(function(nm){var pr=S.prof[nm];if(pr.sy===false)return;if(!pr.u)pr.u=Date.now();if((y.pp[nm]||0)<pr.u){jobs.push(function(){return fsSet('players',nm,{name:nm,p:pr},pr.u,false).then(function(){y.pp[nm]=pr.u;});});}});
@@ -4601,16 +4637,25 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     fg.hidden=!fl;fg.textContent=fl||'';
   }
   var pe={idx:null,photo:''};   /* idx : null = liste, -1 = nouveau joueur, sinon index dans S.players */
+  function ageFromBirth(b){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(b||'');if(!m)return 0;
+    var y=+m[1],mo=+m[2],d=+m[3],t=new Date(),a=t.getFullYear()-y;
+    if(t.getMonth()+1<mo||(t.getMonth()+1===mo&&t.getDate()<d))a--;
+    return (a>=3&&a<=110)?a:0;
+  }
+  function profAge(p){p=p||{};return ageFromBirth(p.birth)||p.age||0;}
   function profLine(n){
     var p=profOf(n)||{},a=[];
-    if(p.city)a.push(p.city);if(p.age)a.push(p.age+' ans');if(p.nat)a.push(countryName(p.nat));
+    if(p.city)a.push(p.city);if(profAge(p))a.push(profAge(p)+' ans');if(p.nat)a.push(countryName(p.nat));
     return a.join(' · ');
   }
   function renderPlayersSheet(){
-    var editing=pe.idx!==null;
-    $('#plList').hidden=editing;$('#plForm').hidden=!editing;
-    $('#plT').textContent=editing?(pe.idx<0?'Nouveau joueur':'Profil du joueur'):'Joueurs';
+    var editing=pe.idx!==null,mg=!!pe.mg;
+    $('#plList').hidden=editing||mg;$('#plForm').hidden=!editing||mg;$('#plMerge').hidden=!mg;
+    $('#plT').textContent=mg?'Fusionner deux profils':(editing?(pe.idx<0?'Nouveau joueur':'Profil du joueur'):'Joueurs');
+    if(mg){renderMerge();return;}
     if(!editing){
+      $('#plMergeBtn').hidden=!(acCanDel()&&S.players.length>=2);
       var ul=$('#plRows');ul.textContent='';
       S.players.forEach(function(n,k){
         var p=profOf(n)||{},li=h('li');li.dataset.k=k;
@@ -4633,7 +4678,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(!pe.init){
       pe.init=true;pe.photo=p.photo||'';
       $('#pfFirst').value=p.first||'';$('#pfLast').value=p.last||'';
-      $('#pfDisp').value=n;$('#pfAge').value=p.age||'';
+      $('#pfDisp').value=n;$('#pfBirth').value=p.birth||'';
       $('#pfSync').checked=p.sy!==false;
       $('#pfCity').value=p.city||'';$('#pfHand').value=p.hand||'';$('#pfFav').value=p.fav||'';
       var sel=$('#pfNat');sel.textContent='';
@@ -4641,6 +4686,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       COUNTRIES.forEach(function(c){var o=h('option','',flagOf(c[0])+' '+c[1]);o.value=c[0];sel.appendChild(o);});
       sel.value=p.nat||'';
     }
+    (function(){var pb=pe.idx>=0&&profOf(n)||{},v=$('#pfBirth').value,a=ageFromBirth(v);
+      $('#pfAgeNote').textContent=v?(a?('Âge actuel : '+a+' ans (mis à jour automatiquement)'):'Date non valide'):(pb.age?('Âge saisi auparavant : '+pb.age+' ans. Indiquez la date de naissance pour qu’il se mette à jour tout seul.'):'');})();
     $('#pfSyncNote').textContent=syOk()?'Retrouvez ce profil, ses rencontres et ses statistiques sur les autres tablettes du club':'La synchronisation n’est pas activée (Paramètres → Synchronisation entre tablettes).';
     var ph=$('#pfPhoto');ph.style.backgroundImage=pe.photo?'url("'+pe.photo+'")':'';
     $('#pfNoPhoto').hidden=!pe.photo;
@@ -4676,8 +4723,10 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var k=pe.idx,old=k>=0?S.players[k]:null;
     var dup=S.players.some(function(q,j){return j!==k&&q.toLowerCase()===name.toLowerCase();});
     if(dup){toast('Ce nom existe déjà.');return;}
-    var age=parseInt($('#pfAge').value,10);
-    var rec={u:Date.now(),first:first,last:last,age:(age>=5&&age<=110)?age:0,nat:$('#pfNat').value,city:cleanName($('#pfCity').value),hand:$('#pfHand').value,fav:cleanName($('#pfFav').value),photo:pe.photo||'',sy:$('#pfSync').checked};
+    var bv=$('#pfBirth').value,birth=ageFromBirth(bv)?bv:'';
+    if(bv&&!birth){toast('Date de naissance non valide.');return;}
+    var oldAge=(k>=0&&S.prof[S.players[k]]&&S.prof[S.players[k]].age)||0;
+    var rec={u:Date.now(),first:first,last:last,birth:birth,age:birth?0:oldAge,nat:$('#pfNat').value,city:cleanName($('#pfCity').value),hand:$('#pfHand').value,fav:cleanName($('#pfFav').value),photo:pe.photo||'',sy:$('#pfSync').checked};
     if(k>=0&&!canProf(old)){toast('Profil réservé à son créateur et à l’administrateur.');return;}
     var op=(old&&S.prof[old])||null;
     if(op&&op.cb){rec.cb=op.cb;rec.cn=op.cn;rec.cd=op.cd;}
@@ -4711,9 +4760,143 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     S.players.splice(k,1);delete S.prof[n];if(S.sync.pdels.indexOf(n)<0)S.sync.pdels.push(n);
     pe.idx=null;save();renderPlayersSheet();syncSoon();
   }
+
+  /* ---------- fusion de deux profils (administrateur) ---------- */
+  var MF=[['name','Nom affiché'],['first','Prénom'],['last','Nom'],['birth','Naissance / âge'],['nat','Nationalité'],['city','Ville'],['hand','Main favorite'],['fav','Joueur préféré'],['photo','Photo']];
+  var HANDS={D:'Droitier',G:'Gaucher',A:'Ambidextre'};
+  function mgVal(n,f){
+    var p=profOf(n)||{};
+    if(f==='name')return n;
+    if(f==='birth')return p.birth?('b:'+p.birth):(p.age?('a:'+p.age):'');
+    return p[f]||'';
+  }
+  function mgText(f,v){
+    if(f==='nat')return (flagOf(v)||'')+' '+countryName(v);
+    if(f==='hand')return HANDS[v]||v;
+    if(f==='birth'){
+      if(v.charAt(0)==='b'){var d=v.slice(2),a=ageFromBirth(d),p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]+(a?' ('+a+' ans)':'');}
+      return v.slice(2)+' ans (âge saisi)';
+    }
+    return v;
+  }
+  function mgMember(n){try{return memberOf(n);}catch(e){return null;}}
+  function mgMain(){
+    var g=pe.mg,A=g.a,B=g.b;
+    if(!A||!B||A===B)return {err:'Choisissez deux profils différents.'};
+    var ma=mgMember(A),mb=mgMember(B);
+    if(ma&&mb&&ma.uid!==mb.uid)return {err:'Ces deux profils sont liés à deux comptes différents : fusion impossible.'};
+    if(ma||mb)return {main:ma?A:B,other:ma?B:A,linked:ma||mb};
+    return {main:g.main===B?B:A,other:g.main===B?A:B,linked:null,free:true};
+  }
+  function mgMatches(a,b){
+    var all=S.history.concat(S.paused),n=0,both=0;
+    all.forEach(function(m){var ha=m.seats.indexOf(a)>=0,hb=m.seats.indexOf(b)>=0;if(ha||hb)n++;if(ha&&hb)both++;});
+    return {n:n,both:both};
+  }
+  function renderMerge(){
+    var g=pe.mg;
+    ['mgA','mgB'].forEach(function(id,i){
+      var sel=$('#'+id),key=i?'b':'a';sel.textContent='';
+      var o0=h('option','','—');o0.value='';sel.appendChild(o0);
+      S.players.forEach(function(n){var o=h('option','',n);o.value=n;if(g[key]===n)o.selected=true;sel.appendChild(o);});
+    });
+    var b=$('#mgBody');b.textContent='';
+    var go=$('#mgGo');go.disabled=true;
+    var mm=mgMain();
+    if(mm.err){b.appendChild(h('p','note',mm.err));return;}
+    var cnt=mgMatches(g.a,g.b);
+    if(cnt.both){b.appendChild(h('p','note','Ces deux profils ont joué l’un contre l’autre ('+cnt.both+' rencontre'+(cnt.both>1?'s':'')+') : une fusion les ferait jouer contre eux-mêmes. Fusion impossible.'));return;}
+    if((S.seats.indexOf(g.a)>=0||S.seats.indexOf(g.b)>=0)&&matchActive()){b.appendChild(h('p','note','Un de ces joueurs est dans la rencontre en cours : terminez-la ou mettez-la en pause d’abord.'));return;}
+    var main=mm.main,other=mm.other;
+    var box=h('div','mgbox');
+    if(mm.linked){box.appendChild(h('p','','Profil principal : '));box.lastChild.appendChild(h('b','',main));box.lastChild.appendChild(document.createTextNode(' (lié au compte '+(mm.linked.email||mm.linked.name)+').')); }
+    else{
+      box.appendChild(h('p','','Aucun des deux profils n’est lié à un compte. Profil principal :'));
+      var rw=h('div','mgrad');
+      [g.a,g.b].forEach(function(n){var l=h('label','mgopt'),r=h('input');r.type='radio';r.name='mgmain';r.value=n;r.checked=(n===main);l.appendChild(r);l.appendChild(h('span','',n));rw.appendChild(l);});
+      rw.addEventListener('change',function(e){if(e.target.name==='mgmain'){g.main=e.target.value;g.pick={};renderMerge();}});
+      box.appendChild(rw);
+    }
+    b.appendChild(box);
+    g.pick=g.pick||{};
+    var nPick=0,res={};
+    MF.forEach(function(f){
+      var key=f[0],vm=mgVal(main,key),vo=mgVal(other,key);
+      var row=h('div','mgrow');row.appendChild(h('div','mgl',f[1]));
+      function disp(v){
+        if(!v){return h('span','mgv','—');}
+        if(key==='photo'){var im=h('span','mgph');im.style.backgroundImage='url("'+v+'")';return im;}
+        return h('span','mgv',mgText(key,v));
+      }
+      if(vm&&vo&&vm!==vo){
+        nPick++;
+        var cur=g.pick[key]||'m';
+        var wrap=h('div','mgch');
+        [['m',vm,main],['o',vo,other]].forEach(function(q){
+          var l=h('label','mgopt'),r=h('input');r.type='radio';r.name='mg_'+key;r.value=q[0];r.checked=(cur===q[0]);
+          l.appendChild(r);l.appendChild(disp(q[1]));
+          if(key!=='name')l.appendChild(h('small','','profil '+q[2]));
+          wrap.appendChild(l);
+        });
+        wrap.addEventListener('change',function(e){if(e.target.name==='mg_'+key){g.pick[key]=e.target.value;var pn=$('#plMerge').closest('.panel'),st=pn?pn.scrollTop:0;renderMerge();if(pn)pn.scrollTop=st;}});
+        row.appendChild(wrap);res[key]=cur==='o'?vo:vm;
+      }else{
+        var v=vm||vo;row.appendChild(disp(v));
+        if(vm&&vo)row.appendChild(h('small','mgeq','identique'));
+        res[key]=v;
+      }
+      b.appendChild(row);
+    });
+    g.res=res;g.main2=main;g.other2=other;g.linked=mm.linked;
+    b.appendChild(h('p','note',(nPick?nPick+' information'+(nPick>1?'s':'')+' à départager. ':'Aucun conflit entre les deux profils. ')+cnt.n+' rencontre'+(cnt.n>1?'s':'')+' seront rattachées au profil « '+res.name+' ». Cette opération est définitive.'));
+    go.disabled=false;
+  }
+  function doMerge(){
+    var g=pe.mg,res=g.res;if(!g||!res)return;
+    var main=g.main2,other=g.other2,N=cleanName(res.name)||main;
+    if(!acCanDel())return;
+    var cnt=mgMatches(main,other);if(cnt.both)return;
+    if(N!==main&&N!==other&&S.players.indexOf(N)>=0)return;
+    var pm=profOf(main)||{},po=profOf(other)||{},now=Date.now();
+    var rec={u:now,first:res.first||'',last:res.last||'',birth:'',age:0,nat:res.nat||'',city:res.city||'',hand:res.hand||'',fav:res.fav||'',photo:res.photo||'',
+      sy:(pm.sy!==false||po.sy!==false)};
+    if(res.birth){if(res.birth.charAt(0)==='b')rec.birth=res.birth.slice(2);else rec.age=+res.birth.slice(2)||0;}
+    var c=(pm.cb||pm.cd)?pm:po;
+    if(c.cb){rec.cb=c.cb;rec.cn=c.cn;rec.cd=c.cd;}else if(c.cd){rec.cn=c.cn;rec.cd=c.cd;}
+    /* rencontres */
+    var map=function(x){return (x===main||x===other)?N:x;};
+    S.history.concat(S.paused).forEach(function(m){
+      if(m.seats.indexOf(main)>=0||m.seats.indexOf(other)>=0){m.seats=m.seats.map(map);m.mu=now;}
+    });
+    S.seats=S.seats.map(map);
+    var ki=S.players.indexOf(main);
+    S.players=S.players.filter(function(q){return q!==main&&q!==other;});
+    S.players.splice(Math.min(ki<0?S.players.length:ki,S.players.length),0,N);
+    [main,other].forEach(function(q){
+      if(q!==N){delete S.prof[q];if(S.sync.pdels.indexOf(q)<0)S.sync.pdels.push(q);}
+    });
+    S.sync.pdels=S.sync.pdels.filter(function(q){return q!==N;});
+    S.prof[N]=rec;
+    if(rec.sy===false){if(S.sync.popt.indexOf(N)<0)S.sync.popt.push(N);}else S.sync.popt=S.sync.popt.filter(function(q){return q!==N;});
+    if(pv.name===main||pv.name===other)pv.name=N;
+    var lk=g.linked;
+    pe.mg=null;pe.idx=null;save();render();renderPlayersSheet();syncSoon();
+    if(lk&&lk.player!==N){
+      mvPatch(lk.uid,{player:N}).then(function(){return acMembers();}).catch(function(e){toast('Fusion faite, mais le lien du compte n’a pas pu être mis à jour : '+auErr(e.message));});
+    }
+    toast('Profils fusionnés : '+cnt.n+' rencontre'+(cnt.n>1?'s':'')+' rattachée'+(cnt.n>1?'s':'')+' à « '+N+' ».');
+  }
+  $('#plMergeBtn').addEventListener('click',function(){
+    pe.mg={a:'',b:'',main:'',pick:{}};renderPlayersSheet();
+    if(acOn()&&syOk())acMembers().then(function(){if(pe.mg)renderMerge();}).catch(function(){});
+  });
+  $('#mgA').addEventListener('change',function(e){pe.mg.a=e.target.value;pe.mg.pick={};pe.mg.main='';renderMerge();});
+  $('#mgB').addEventListener('change',function(e){pe.mg.b=e.target.value;pe.mg.pick={};pe.mg.main='';renderMerge();});
+  $('#mgCancel').addEventListener('click',function(){pe.mg=null;renderPlayersSheet();});
+  $('#mgGo').addEventListener('click',function(){twoTap($('#mgGo'),'Confirmer la fusion',doMerge);});
   $('#plNew').addEventListener('click',function(){openProfile(-1);});
   $('#plRows').addEventListener('click',function(e){var li=e.target.closest('li[data-k]');if(li)openProfile(+li.dataset.k);});
-  $('#plBack').addEventListener('click',function(){if(pe.idx!==null){pe.idx=null;renderPlayersSheet();}else goTo('menu');});
+  $('#plBack').addEventListener('click',function(){if(pe.mg){pe.mg=null;renderPlayersSheet();}else if(pe.idx!==null){pe.idx=null;renderPlayersSheet();}else goTo('menu');});
   $('#pfCancel').addEventListener('click',function(){pe.idx=null;renderPlayersSheet();});
   $('#plForm').addEventListener('submit',function(e){e.preventDefault();saveProfile();});
   $('#pfDel').addEventListener('click',function(){twoTap($('#pfDel'),'Confirmer la suppression',deleteProfile);});
@@ -4723,6 +4906,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   ['pfFileG','pfFileC'].forEach(function(id){
     $('#'+id).addEventListener('change',function(e){readPhoto(e.target.files&&e.target.files[0],function(d){pe.photo=d;renderPlayersSheet();});});
   });
+  $('#pfBirth').addEventListener('input',function(){renderPlayersSheet();});
   $('#pfDisp').addEventListener('focus',function(){
     if(!$('#pfDisp').value){var f=cleanName($('#pfFirst').value),l=cleanName($('#pfLast').value);$('#pfDisp').value=cleanName((f+' '+l).trim());}
   });
