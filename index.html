@@ -915,6 +915,42 @@ body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi
 body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
 body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
 body.beta .menu .mi:active{transform:scale(.975)}
+/* guide intégré */
+#sh-guide .gsrch{position:sticky;top:-2px;z-index:2;padding:4px 0 10px;background:var(--bz-1)}
+#sh-guide .gsrch input{width:100%;height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--bz-line);background:var(--bz-2);color:var(--ink);font:inherit;font-size:16px}
+#sh-guide .gsrch input:focus{outline:2px solid color-mix(in srgb,var(--chalk) 60%,transparent);outline-offset:1px}
+#sh-guide [hidden]{display:none!important}
+#sh-guide .gnone{color:var(--ink-dim);text-align:center;margin:14px 0}
+#sh-guide .gd details.acc>summary{min-height:60px}
+#sh-guide .gd details.acc>summary h3{font-size:20px}
+#sh-guide .gi{width:26px;height:26px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sh-guide .gic2{flex:none;display:inline-flex}
+#sh-guide .gd h4{margin:16px 0 6px;font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+#sh-guide .gd h4:first-child{margin-top:4px}
+#sh-guide .gd p,#sh-guide .gd li{font-size:15px;line-height:1.5;color:var(--ink)}
+#sh-guide .gd p{margin:6px 0}
+#sh-guide .gd ul,#sh-guide .gd ol{margin:6px 0;padding-left:22px}
+#sh-guide .gd li{margin:4px 0}
+#sh-guide .gd details.acc[open]{padding-bottom:12px}
+#sh-guide .gd kbd{display:inline-block;padding:1px 8px;border-radius:7px;border:1px solid var(--bz-line);background:var(--bz-2);font:600 13px var(--f-body);color:var(--amber);white-space:nowrap}
+#sh-guide .gd .tip,#sh-guide .gd .warn{padding:9px 13px;border-radius:10px;font-size:14px}
+#sh-guide .gd .tip{background:color-mix(in srgb,var(--chalk) 12%,transparent);border-left:3px solid var(--chalk)}
+#sh-guide .gd .warn{background:color-mix(in srgb,var(--amber) 14%,transparent);border-left:3px solid var(--amber)}
+#sh-guide .gr{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--bz-line) 55%,transparent)}
+#sh-guide .gr:last-of-type{border-bottom:0}
+#sh-guide .gr>div{flex:1;min-width:0}
+#sh-guide .gr b{display:block;font-size:15px}
+#sh-guide .gr p{margin:2px 0 0;font-size:14px;color:var(--ink-dim)}
+#sh-guide .gic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--amber) 15%,transparent);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent)}
+#sh-guide .gic svg{width:22px;height:22px;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sh-guide .gbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+#sh-guide .gbl>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--bz-line);background:var(--bz-2)}
+#sh-guide .gbl b{font-size:14px}
+#sh-guide table.gt{width:100%;border-collapse:collapse;margin:4px 0}
+#sh-guide table.gt td{padding:9px 6px;border-bottom:1px solid color-mix(in srgb,var(--bz-line) 55%,transparent);font-size:14px;line-height:1.4;vertical-align:top}
+#sh-guide table.gt td:first-child{width:38%}
+@media (max-width:560px){#sh-guide table.gt td:first-child{width:42%}#sh-guide details.acc>summary .acs{display:none}}
+
 @media (max-width:820px){
   body.beta #sh-menu .menu{grid-template-columns:1fr 1fr}
   body.beta .menu .mi,body.beta.mm .menu .mi[data-go=new],body.beta.mm .menu .mi[data-go=resume]{grid-column:span 1}
@@ -1351,11 +1387,179 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
         <span><b>Paramètres</b><small>Thèmes, voix, jeu, sauvegarde</small></span>
       </button>
+      <button class="mi mi-wide" data-go="guide" type="button">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>
+        <span><b>Guide d’utilisation</b><small>Le mode d’emploi de l’application, section par section</small></span>
+      </button>
       <button class="mi mi-wide gm" data-go="leave" type="button">
         <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/><path d="M20 12H8"/></svg>
         <span><b>Retour au menu principal</b><small>Mettre la partie en pause, la terminer ou l’abandonner</small></span>
       </button>
     </div>
+  </div>
+</div>
+
+<!-- Guide -->
+<div class="sheet" id="sh-guide" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="gdT" style="max-width:720px">
+    <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="gdT">Guide d’utilisation</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+<div class="gsrch"><input type="search" id="gdQ" placeholder="Rechercher dans le guide (faute, break, code du club…)" aria-label="Rechercher dans le guide" autocomplete="off"></div>
+<p class="gnone" id="gdNone" hidden>Aucune section ne correspond à cette recherche.</p>
+<div class="fl gd" id="gdList">
+
+<details class="fl acc" data-gd="start"><summary><svg class="gi" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><h3>Prise en main</h3><span class="acs">Installer, code du club, compte</span></summary>
+<h4>Installer l’application</h4>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b>SnookerWeb (site installable)</b><p>Ouvrir l’adresse du site dans Chrome (Android) ou Safari (iPhone / iPad), puis l’ajouter à l’écran d’accueil : menu ⋮ → <kbd>Installer l’application</kbd> sur Android, bouton Partager → <kbd>Sur l’écran d’accueil</kbd> sur iPhone. L’application s’ouvre ensuite en plein écran et fonctionne sans connexion. Les mises à jour arrivent toutes seules.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><b>Application Android (.apk)</b><p>Ouvrir le fichier .apk fourni par l’administrateur, autoriser l’installation depuis cette source (une seule fois), puis <kbd>Installer</kbd>. Pour mettre à jour, installer le nouvel .apk par-dessus l’ancien : les données sont conservées.</p></div></div>
+<p class="tip">Idéal : une tablette en paysage près de la table. L’interface se lit de loin et s’adapte aussi aux téléphones.</p>
+<h4>À savoir</h4>
+<ul><li>Les parties sont enregistrées sur l’appareil au fur et à mesure : on peut quitter, éteindre, puis reprendre avec <b>Continuer une partie</b>.</li>
+<li>La connexion internet ne sert qu’au compte du club, au partage des résultats et au suivi en direct. Le compteur fonctionne hors ligne.</li></ul>
+<h4>Rejoindre le club</h4>
+<ol><li>Dans le menu principal, toucher la <b>puce du compte</b> (en haut à droite, « Hors club »).</li>
+<li>Saisir le code du club, en respectant les majuscules et minuscules, puis <kbd>Appliquer le code</kbd>.</li>
+<li>L’écran passe à la connexion.</li></ol>
+<p class="warn">Le code du club est réservé aux membres : ne le publiez pas en ligne. « Code du club invalide » : vérifier les majuscules et l’absence d’espace ; si le message persiste, l’application est peut-être une ancienne version.</p>
+<h4>Créer son compte (première fois)</h4>
+<ol><li>Onglet <kbd>Créer un compte</kbd>.</li>
+<li>Renseigner le nom de joueur (celui des cartes et des statistiques), l’email et un mot de passe (6 caractères minimum).</li>
+<li><kbd>Envoyer ma demande</kbd> : elle part chez l’administrateur. Le statut « En attente de validation » se met à jour tout seul ; une fois la demande acceptée, il passe à « Compte validé ».</li></ol>
+<p>Les fois suivantes : email + mot de passe, puis <kbd>Se connecter</kbd>. « Mot de passe oublié » envoie un email de réinitialisation. Statuts possibles : compte suspendu ou demande refusée : contacter l’administrateur.</p>
+</details>
+
+<details class="fl acc" data-gd="menu"><summary><svg class="gi" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><h3>Le menu principal</h3><span class="acs">Une tuile par fonction</span></summary>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><div><b>Continuer une partie</b><p>Reprend une rencontre en pause ou interrompue. Une pastille indique le nombre de parties à reprendre.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div><b>Nouvelle partie</b><p>Joueurs, type de jeu, format, nombre de rouges et premier joueur.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Statistiques</b><p>Historique, classement, fiches joueurs, courbes d’évolution et records du club.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg></span><div><b>Suivi en direct</b><p>Les matchs en cours du club. Le point rouge clignote seulement s’il y a au moins un match en direct ; une petite puce numérotée s’ajoute à partir de 2 matchs simultanés.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg></span><div><b>Joueurs</b><p>Profils, photos et nationalités.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><div><b>Paramètres</b><p>Thèmes, voix, sons, options de jeu, sauvegarde.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Affichage grand écran</b><p>(Menu de la partie.) Le score seul, en très gros, pour une télé près de la table.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span><div><b>Réglages</b><p>(Menu de la partie.) Corrections à la table : points et joueurs.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><div><b>La puce du compte</b><p>En haut du menu : code du club, connexion, gestion des membres (administrateur). Elle affiche votre photo de profil si vous en avez ajouté une.</p></div></div>
+</details>
+
+<details class="fl acc" data-gd="new"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3>Lancer une rencontre</h3><span class="acs">Écran « Nouvelle partie »</span></summary>
+<ol><li><b>Les deux joueurs</b>, choisis dans la liste du club.</li>
+<li><b>Type de jeu :</b> Classique ou Snooker Shoot-Out.</li>
+<li><b>Format :</b> libre, ou au meilleur de 1, 3, 5, 7 ou 9 frames.</li>
+<li><b>Rouges au départ :</b> 15, 10 ou 6 (ou réglage libre).</li>
+<li><b>Qui commence :</b> un des joueurs, ou tirage au sort.</li></ol>
+<p>Puis <kbd>Lancer la rencontre</kbd>. Les points possibles s’affichent selon le nombre de rouges (147 avec 15 rouges).</p>
+<h4>Le symbole de chaque type de partie</h4>
+<p>Dans les statistiques, une bille rouge indique le type de rencontre :</p>
+<div class="gbl"><div><span data-bi="15"></span><b>15 billes</b></div><div><span data-bi="10"></span><b>10 billes</b></div><div><span data-bi="6"></span><b>6 billes</b></div><div><span data-bi="so"></span><b>Shoot-Out</b></div></div>
+<p class="tip">Lancer une nouvelle rencontre met la rencontre en cours en pause automatiquement : elle reste dans <b>Continuer une partie</b>.</p>
+</details>
+
+<details class="fl acc" data-gd="frame"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/></svg><h3>Pendant la frame</h3><span class="acs">Saisir les billes, annuler</span></summary>
+<p>On touche les billes empochées en bas de l’écran. L’application compte les points, applique l’alternance rouge / couleur et ne propose que les billes jouables.</p>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg></span><div><b>Les cartes des joueurs</b><p>Le joueur à la table est en surbrillance : score, break en cours, billes empochées, frames, fautes. Toucher la carte de l’adversaire lui donne la main (fin du break).</p></div></div>
+<h4>Les boutons</h4>
+<ul><li><b>Rouge</b> : 1 point. <b>Couleurs</b> : jaune 2, verte 3, marron 4, bleue 5, rose 6, noire 7.</li>
+<li><b>Faute</b> : ouvre la saisie d’une faute.</li>
+<li><b>Annuler</b> : revient en arrière, autant de fois que nécessaire.</li>
+<li><b>Rouges / points restants</b> : − et + corrigent le nombre de rouges.</li>
+<li><b>Free ball</b> : bille libre après une faute. <b>Touching ball</b> : bille collée.</li>
+<li><b>Poche</b> : angle ou médiane (utilisée par l’animation 3D et les statistiques).</li>
+<li><b>Stats</b> : statistiques de la partie en cours. <b>Menu</b> : retour au menu, la partie est conservée.</li>
+<li><b>Fin de la frame</b> : clôt la frame.</li></ul>
+<p class="tip">Les voix, les signaux sonores et les animations se règlent dans Paramètres.</p>
+</details>
+
+<details class="fl acc" data-gd="faute"><summary><svg class="gi" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><h3>Les fautes</h3><span class="acs">Joueur fautif, type, points</span></summary>
+<ol><li>Toucher <kbd>Faute</kbd> et choisir le joueur fautif.</li>
+<li>Choisir le type : bille blanche empochée, miss, ni bille empochée ni touchée…</li>
+<li>Choisir la valeur : 4 à 7 points, selon la bille concernée.</li></ol>
+<p>Les points vont à l’adversaire. Le compteur « rouges tombées sur la faute » ajuste le nombre de rouges. En cas d’erreur, <kbd>Annuler</kbd> revient en arrière.</p>
+</details>
+
+<details class="fl acc" data-gd="fin"><summary><svg class="gi" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h3>Fin de frame et récapitulatif</h3><span class="acs">Valider, partager l’image</span></summary>
+<ol><li>Toucher <b>Fin de la frame</b>.</li>
+<li>Choisir le gagnant puis <kbd>Valider la frame</kbd>. <b>Re-rack</b> rejoue la frame ; <b>Annuler</b> ne la compte pas.</li></ol>
+<p>L’application affiche un récapitulatif : score, meilleur break de chaque joueur, billes empochées, breaks de 10+ et courbe de l’avance.</p>
+<ul><li><b>Partager l’image</b> : génère la feuille de match à envoyer (appui long pour l’enregistrer).</li>
+<li><b>Statistiques détaillées</b> : ouvre les stats de la rencontre. <b>Frame suivante</b> : relance une frame.</li></ul>
+<p>La rencontre est enregistrée dans l’historique et alimente les statistiques. Depuis la fiche d’un joueur, on peut aussi exporter la feuille de match d’une rencontre en image ou en PDF.</p>
+</details>
+
+<details class="fl acc" data-gd="so"><summary><span data-bi="so" class="gic2"></span><h3>Snooker Shoot-Out</h3><span class="acs">Format chronométré</span></summary>
+<p>Une frame de <b>10 minutes</b>, avec un temps limité par coup : 15 s, puis 10 s dans les 5 dernières minutes (réglable à la création). Le gagnant est celui qui a le plus de points à la fin du temps.</p>
+<ul><li><b>Colonne centrale :</b> temps du match, compte à rebours du coup et gros bouton Pause / Start / Reprendre. Toucher « Temps du match » ou « Coup » permet de les corriger : le chrono se met en pause pendant le réglage.</li>
+<li><b>Fin de coup :</b> pendant les 5 dernières secondes, un bip par seconde et la carte du joueur clignote en rouge ; un dernier bip plus aigu à zéro (faute si le temps est dépassé). Le son se choisit dans Paramètres → Jeu.</li>
+<li><b>Fin du temps :</b> la voix décompte les 10 dernières secondes en anglais, puis la sirène retentit.</li>
+<li><b>Égalité :</b> départage à la bille bleue en mort subite, chaque joueur tire à tour de rôle jusqu’à ce que l’un l’empoche et pas l’autre.</li></ul>
+</details>
+
+<details class="fl acc" data-gd="stats"><summary><svg class="gi" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Statistiques</h3><span class="acs">Joueurs, Classement, Club, filtres</span></summary>
+<p>Menu principal → <b>Statistiques</b>. Les chiffres du haut résument toutes les rencontres enregistrées. Trois onglets :</p>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg></span><div><b>Joueurs</b><p>La liste des joueurs. Toucher une ligne ouvre sa fiche.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/></svg></span><div><b>Classement</b><p>Par victoires, % de victoires, meilleur break, régularité ou points par frame. Médailles pour le podium. Le bouton <kbd>Face-à-face</kbd> compare deux joueurs.</p></div></div>
+<div class="gr"><span class="gic"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11zM9 20v-6h6v6"/></svg></span><div><b>Club</b><p>Les chiffres de tout le club : temps de jeu, points, billes empochées, fautes, records, activité et derniers résultats.</p></div></div>
+<h4>Les filtres</h4>
+<ul><li><b>Période :</b> tout, 7 jours, 30 jours, 3 mois, cette année.</li>
+<li><b>Type de partie :</b> tous, 15 / 10 / 6 billes, Shoot-Out.</li>
+<li><b>Adversaire :</b> les rencontres contre un joueur donné.</li></ul>
+<p>Les filtres s’appliquent à toute la page. <kbd>Réinitialiser les filtres</kbd> remet tout à zéro.</p>
+<h4>La fiche d’un joueur</h4>
+<ul><li><b>Résultats :</b> rencontres, victoires, défaites, frames, % de victoires.</li>
+<li><b>Jeu et breaks :</b> points, billes empochées, fautes, meilleurs breaks et paliers (10+, 20+, 30+…).</li>
+<li><b>Évolution :</b> taux de victoire, moyenne par frame et meilleur break, rencontre après rencontre.</li>
+<li><b>Rencontres :</b> liste des matchs avec le symbole du type de partie ; toucher un match pour son détail.</li></ul>
+<p class="tip">Les statistiques du club se remplissent avec les rencontres jouées sur les appareils connectés au club (compte validé). Une partie jouée hors ligne les rejoint dès que l’appareil se reconnecte.</p>
+</details>
+
+<details class="fl acc" data-gd="records"><summary><svg class="gi" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/></svg><h3>Les records du club</h3><span class="acs">Détails, ex æquo, exclusion</span></summary>
+<p>Dans l’onglet <b>Club</b>, la liste des records : meilleur break, meilleure série de victoires, plus gros score en une frame, plus large victoire, roi des breaks 10+, joueur le plus assidu, meilleur taux de victoires, meilleure moyenne, jeu le plus propre, frame la plus longue et la plus courte.</p>
+<ul><li><b>Toucher un record</b> ouvre son détail : joueurs, date, format avec son symbole, score, durée, breaks 10+ et fautes.</li>
+<li><b>Ex æquo :</b> si plusieurs joueurs détiennent le même record, ils sont tous listés.</li>
+<li>Les frames Shoot-Out durent toujours 10 minutes : elles sont écartées de « Frame la plus courte » sous le filtre « Tout », et ce record disparaît sous le filtre « Shoot-Out ».</li></ul>
+<h4>Exclure un record incohérent (administrateur)</h4>
+<p>Un chrono arrêté par erreur donne une frame de 4 minutes ? L’administrateur ouvre le détail du record et touche le bouton « Exclure ce record des statistiques du club ». Le record suivant prend sa place.</p>
+<ul><li>Seul ce record est écarté : le reste de la rencontre (points, breaks, fautes…) reste dans toutes les autres statistiques.</li>
+<li>La liste « Statistiques exclues des records » permet de <kbd>Rétablir</kbd> une exclusion.</li>
+<li>Les membres voient les détails mais n’ont pas les boutons d’exclusion.</li></ul>
+</details>
+
+<details class="fl acc" data-gd="live"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><h3>Suivi en direct et spectateur</h3><span class="acs">Voir un match à distance</span></summary>
+<ul><li><b>Suivi en direct</b> (menu) : liste des matchs en cours du club, avec le symbole du type de partie. Toucher un match ouvre son suivi : score, break en cours, statistiques et courbe d’avance en temps réel, sans rien pouvoir modifier.</li>
+<li><b>Mode spectateur sans compte :</b> sur l’écran d’accueil, <kbd>Suivre un match en direct</kbd> puis le code du club.</li>
+<li><b>Lien spectateur :</b> le bouton <kbd>Copier le lien spectateur</kbd> du suivi en direct crée un lien à partager ; il ouvre le suivi directement.</li></ul>
+</details>
+
+<details class="fl acc" data-gd="acct"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><h3>Compte du club et administration</h3><span class="acs">Membres et validations</span></summary>
+<p>La puce du compte ouvre l’écran du compte : statut (« Compte validé », « En attente »…), connexion et déconnexion.</p>
+<h4>Pour l’administrateur</h4>
+<ul><li>Les demandes en attente s’affichent dans <b>Membres du club</b>, avec les boutons pour accepter, refuser ou suspendre un membre.</li>
+<li>L’exclusion de records est réservée à l’administrateur (voir « Les records du club »).</li>
+<li>Les règles de sécurité Firebase se publient une seule fois, avec le fichier <i>firestore.rules</i> fourni.</li></ul>
+</details>
+
+<details class="fl acc" data-gd="params"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><h3>Joueurs et paramètres</h3><span class="acs">Profils, thèmes, voix, sons</span></summary>
+<ul><li><b>Joueurs :</b> créer ou modifier un profil, ajouter une photo et une nationalité. La photo s’affiche dans la puce du compte et, si l’option est active, sur le tableau de score.</li>
+<li><b>Affichage :</b> thème, tailles, animations, photo sur le tableau de score, garder l’écran allumé.</li>
+<li><b>Jeu :</b> rouges par défaut, chrono, applaudissements, son du Shoot-Out.</li>
+<li><b>Voix et commandes :</b> commentateur vocal et commandes au micro.</li>
+<li><b>En ligne :</b> synchronisation, comptes, streaming.</li>
+<li><b>Données :</b> sauvegarde et historique : export du texte de sauvegarde, puis « Importer ce texte » pour restaurer.</li></ul>
+</details>
+
+<details class="fl acc" data-gd="faq"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/></svg><h3>Questions fréquentes</h3><span class="acs">Problèmes courants</span></summary>
+<table class="gt"><tbody>
+<tr><td><b>« Code du club invalide »</b></td><td>Saisir le code exactement (majuscules comprises) ; réinstaller la dernière version si le message persiste.</td></tr>
+<tr><td><b>Compte « en attente »</b></td><td>L’administrateur doit accepter la demande. La page se met à jour seule.</td></tr>
+<tr><td><b>Les statistiques ne montrent rien</b></td><td>Vérifier les filtres (période, type, adversaire) et toucher « Réinitialiser les filtres ».</td></tr>
+<tr><td><b>Pas de son / de voix</b></td><td>Activer « Voix » et « Signaux sonores » dans Paramètres, vérifier le volume ; sur Android, installer la synthèse vocale dans les réglages du téléphone.</td></tr>
+<tr><td><b>Commandes vocales hors ligne</b></td><td>Activer la reconnaissance hors ligne et installer le pack de langue dans les réglages Android.</td></tr>
+<tr><td><b>Fermeture accidentelle</b></td><td>Menu → Continuer une partie : rien n’est perdu.</td></tr>
+<tr><td><b>Mettre à jour la version web</b></td><td>Fermer et rouvrir l’application : la nouvelle version se charge automatiquement.</td></tr>
+<tr><td><b>Mettre à jour l’.apk</b></td><td>Installer le nouveau fichier .apk par-dessus l’ancien.</td></tr>
+<tr><td><b>Un record paraît faux</b></td><td>L’administrateur peut l’exclure depuis son détail (Statistiques → Club).</td></tr>
+</tbody></table>
+</details>
+
+</div>
+
   </div>
 </div>
 
@@ -3572,6 +3776,23 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     setTimeout(function(){if(tok!==navTok)return;open.forEach(function(sh){sh.classList.remove('leaving');});fn();},170);
   }
   function closeUI(){if(mctx==='main'){var mn=$('#sh-menu');if(mn&&!mn.hidden)return;goTo('menu');return;}leaveThen(closeSheets,'back');}
+  /* guide intégré : symboles de billes + recherche */
+  function guideNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function guideOpen(){
+    Array.prototype.forEach.call(document.querySelectorAll('#sh-guide [data-bi]'),function(sp){
+      if(!sp.firstChild)sp.appendChild(ballIcon(sp.getAttribute('data-bi'),sp.classList.contains('gic2')?30:34));
+    });
+  }
+  function guideFilter(){
+    var q=guideNorm($('#gdQ').value).trim(),n=0;
+    Array.prototype.forEach.call(document.querySelectorAll('#gdList>details'),function(d){
+      var ok=!q||guideNorm(d.textContent).indexOf(q)>=0;
+      d.hidden=!ok;if(ok)n++;
+      if(q&&ok)d.open=true;else if(!q)d.open=false;
+    });
+    $('#gdNone').hidden=n>0;
+  }
+  var gq=$('#gdQ');if(gq)gq.addEventListener('input',guideFilter);
   function goTo(name){
     if(name==='tv'){goToNow(name);return;}
     leaveThen(function(){goToNow(name);},name==='menu'?'back':'fwd');
@@ -3592,6 +3813,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     else if(name==='set'){renderSettings();openSheet('#sh-set');}
     else if(name==='acct'){acRender();openSheet('#sh-acct');if(acMe())acRefresh().then(acRender).catch(function(e){acSay(auErr(e.message),true);});}
     else if(name==='adm'){if(!acAdmin()){goTo('acct');return;}admRender();openSheet('#sh-adm');admLoad();}
+    else if(name==='guide'){guideOpen();openSheet('#sh-guide');}
     else if(name==='tv')openTV();
     else if(name==='leave'){
       if(!matchActive()){setCtx('main');goTo('menu');}
