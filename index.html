@@ -915,6 +915,22 @@ body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi
 body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
 body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
 body.beta .menu .mi:active{transform:scale(.975)}
+.tsfx{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(2,8,5,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s;cursor:default}
+.tsfx.on{opacity:1}
+.tsbox{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:96vw}
+.tstt{font-family:var(--f-display);font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);min-height:32px}
+.tsst{position:relative}
+.tssh{position:absolute;left:50%;bottom:-14px;width:62%;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.65),rgba(0,0,0,0) 70%)}
+.tspl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tsp{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:.04em;padding:8px 18px;border-radius:999px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--ink);transition:all .35s;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsp.p0{border-color:color-mix(in srgb,var(--chalk) 60%,transparent)}
+.tsp.p1{border-color:color-mix(in srgb,var(--amber) 60%,transparent)}
+.tsp.win{transform:scale(1.14);color:#111;background:var(--amber);border-color:var(--amber);box-shadow:0 0 28px color-mix(in srgb,var(--amber) 55%,transparent)}
+.tsp.p0.win{background:var(--chalk);border-color:var(--chalk);box-shadow:0 0 28px color-mix(in srgb,var(--chalk) 55%,transparent);color:var(--on-chalk)}
+.tsp.lose{opacity:.4}
+.tsres{font-family:var(--f-display);font-weight:700;font-size:34px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);min-height:42px;text-align:center;padding:0 12px}
+@media (prefers-reduced-motion:reduce){.tsfx{transition:none}}
+
 #plMerge .mgrow{border:1px solid var(--bz-line);border-radius:12px;padding:8px 12px;background:var(--bz-1);display:flex;flex-direction:column;gap:4px}
 #plMerge .mgl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
 #plMerge .mgv{font-size:16px}
@@ -1457,7 +1473,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 <li><b>Type de jeu :</b> Classique ou Snooker Shoot-Out.</li>
 <li><b>Format :</b> libre, ou au meilleur de 1, 3, 5, 7 ou 9 frames.</li>
 <li><b>Rouges au départ :</b> 15, 10 ou 6 (ou réglage libre).</li>
-<li><b>Qui commence :</b> un des joueurs, ou tirage au sort.</li></ol>
+<li><b>Qui commence :</b> un des joueurs, ou tirage au sort : une bille rouge en 3D tourne sur elle-même et s’arrête sur le nom du joueur qui commence (touchez l’écran pour fermer l’animation).</li></ol>
 <p>Puis <kbd>Lancer la rencontre</kbd>. Les points possibles s’affichent selon le nombre de rouges (147 avec 15 rouges).</p>
 <h4>Le symbole de chaque type de partie</h4>
 <p>Dans les statistiques, une bille rouge indique le type de rencontre :</p>
@@ -5118,6 +5134,12 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var reduce=false;
     try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
     if(reduce)k=0;
+    if(!reduce&&spinToss(S.seats,r,'joue en premier',function(){
+      if(id!==rbId)return;
+      rbBusy=false;rbFirst=r;
+      $('#rbRes').textContent='Tirage au sort : '+S.seats[r]+' joue en premier.';
+      renderRB();
+    })){rbBusy=true;rbFirst=null;$('#rbRes').textContent='Tirage au sort…';renderRB();return;}
     rbBusy=true;rbFirst=null;
     $('#rbRes').textContent='Tirage au sort…';renderRB();
     function step(){
@@ -6127,6 +6149,96 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     $('#tossBtn').disabled=setup.busy;
     $('#startGo').disabled=setup.starter===null||setup.busy||(setup.mode==='match'&&setup.a===setup.b);
   }
+
+  /* ===== tirage au sort 3D : la bille rouge tourne sur elle-même et s'arrête sur le nom d'un des deux joueurs ===== */
+  function tossShader(){
+    var f=FX_FS;
+    [['uniform sampler2D uTx;','uniform sampler2D uTx;uniform sampler2D uTx2;'],
+     ['mk=texture2D(uTx,uv).a;','mk=(dp>0.?texture2D(uTx,uv).a:texture2D(uTx2,uv).a);'],
+     ['lq.x/.9+.5,lq.y/.45+.5','lq.x/1.4+.5,lq.y/.7+.5']].forEach(function(p){if(f.indexOf(p[0])<0)throw new Error('shader');f=f.replace(p[0],p[1]);});
+    return f;
+  }
+  function tossNameTex(gl,unit,txt){
+    var tc=document.createElement('canvas');tc.width=512;tc.height=256;var g=tc.getContext('2d');
+    var fs=170,fam='"Arial Black","Arial",sans-serif';
+    g.font='900 '+fs+'px '+fam;var w=g.measureText(txt).width;
+    if(w>470){fs=Math.floor(fs*470/w);g.font='900 '+fs+'px '+fam;}
+    g.fillStyle='#000';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,132);
+    var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  }
+  function tossGLNew(cv,names){
+    try{
+      var gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})||cv.getContext('experimental-webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
+      if(!gl)return null;
+      function sh(t,src){var q=gl.createShader(t);gl.shaderSource(q,src);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(q));return q;}
+      var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,FX_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,tossShader()));gl.linkProgram(pr);
+      if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+      gl.useProgram(pr);
+      var G={gl:gl,loc:{}};
+      ['uR','uC','uSz','uPr','uCol','uDark','uA','uMir','uTx','uTx2'].forEach(function(n){G.loc[n]=gl.getUniformLocation(pr,n);});
+      G.loc.aPos=gl.getAttribLocation(pr,'aPos');
+      tossNameTex(gl,0,names[0]);tossNameTex(gl,1,names[1]);
+      gl.uniform1i(G.loc.uTx,0);gl.uniform1i(G.loc.uTx2,1);
+      var a=[],i,j,LAT=30,LON=56;
+      function sp(i,j){var th=i/LAT*Math.PI,ph=j/LON*Math.PI*2;return [Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)];}
+      for(i=0;i<LAT;i++)for(j=0;j<LON;j++){[sp(i,j),sp(i+1,j),sp(i,j+1),sp(i,j+1),sp(i+1,j),sp(i+1,j+1)].forEach(function(q){a.push.apply(a,q);});}
+      G.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);G.n=a.length/3;
+      return G;
+    }catch(e){return null;}
+  }
+  function spinToss(names,r,verb,done){
+    var ov=h('div','tsfx'),box=h('div','tsbox'),cv=document.createElement('canvas');
+    var S0=Math.round(Math.min(window.innerWidth*.78,window.innerHeight*.42,330)),dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=cv.height=Math.round(S0*dpr);cv.style.cssText='width:'+S0+'px;height:'+S0+'px;display:block';
+    var G=tossGLNew(cv,names);if(!G)return false;
+    var gl=G.gl,loc=G.loc;
+    var title=h('div','tstt','Tirage au sort'),pills=h('div','tspl'),res=h('div','tsres','');
+    var pl=[0,1].map(function(i){var p=h('span','tsp p'+i,names[i]);pills.appendChild(p);return p;});
+    var shadow=h('div','tssh');
+    var stage=h('div','tsst');stage.style.cssText='width:'+S0+'px;height:'+S0+'px';stage.appendChild(cv);stage.appendChild(shadow);
+    box.appendChild(title);box.appendChild(stage);box.appendChild(pills);box.appendChild(res);ov.appendChild(box);document.body.appendChild(ov);
+    requestAnimationFrame(function(){ov.classList.add('on');});
+    /* orientation d'arrivée : le nom visé fait face à l'écran */
+    var pa=[.32,.2,.93],L=Math.sqrt(pa[0]*pa[0]+pa[1]*pa[1]+pa[2]*pa[2]);pa=pa.map(function(x){return x/L;});
+    var tt=[pa[2],0,-pa[0]],Lt=Math.sqrt(tt[0]*tt[0]+tt[2]*tt[2]);tt=tt.map(function(x){return x/Lt;});
+    var bb=[pa[1]*tt[2]-pa[2]*tt[1],pa[2]*tt[0]-pa[0]*tt[2],pa[0]*tt[1]-pa[1]*tt[0]];
+    var R0=[tt[0],bb[0],pa[0],tt[1],bb[1],pa[1],tt[2],bb[2],pa[2]];
+    function ry(a){var c=Math.cos(a),s=Math.sin(a);return [c,0,-s,0,1,0,s,0,c];}
+    function rx(a){var c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,c,s,0,-s,c];}
+    var TURNS=5,TOT=Math.PI*2*TURNS+(r===1?Math.PI:0),DUR=4200,t0=null,fin=false,raf=0,gone=false;
+    function frame(ts){
+      if(gone)return;
+      if(t0===null)t0=ts;
+      var p=Math.min(1,(ts-t0)/DUR),e=1-Math.pow(1-p,4),th=TOT*e,wob=.42*Math.pow(1-p,2)*Math.sin(p*17);
+      var sc=1+(p>=1?0:.06*Math.sin(p*Math.PI)),pr=S0*dpr*.4*sc;
+      var R=m3mul(rx(wob),m3mul(ry(th),R0));
+      gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+      gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);gl.enableVertexAttribArray(loc.aPos);gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,12,0);
+      gl.uniformMatrix3fv(loc.uR,false,new Float32Array(R));gl.uniform2f(loc.uC,cv.width/2,cv.height/2);gl.uniform2f(loc.uSz,cv.width,cv.height);gl.uniform1f(loc.uPr,pr);gl.uniform1f(loc.uMir,1);
+      gl.uniform3f(loc.uCol,.77,.13,.1);gl.uniform1f(loc.uDark,1);gl.uniform1f(loc.uA,1);
+      gl.drawArrays(gl.TRIANGLES,0,G.n);
+      shadow.style.transform='translateX(-50%) scale('+(1-.06*Math.sin(p*Math.PI))+')';
+      if(p>=1&&!fin){
+        fin=true;
+        title.textContent='';pl[r].classList.add('win');pl[1-r].classList.add('lose');
+        res.textContent=names[r]+' '+verb;ov.classList.add('done');
+        try{done();}catch(e){}
+        setTimeout(close,1700);
+      }
+      if(!fin||!gone)raf=requestAnimationFrame(frame);
+    }
+    function close(){
+      if(gone)return;gone=true;cancelAnimationFrame(raf);
+      ov.classList.remove('on');
+      setTimeout(function(){try{var x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){}if(ov.parentNode)ov.parentNode.removeChild(ov);},260);
+    }
+    ov.addEventListener('click',function(){if(fin)close();});
+    raf=requestAnimationFrame(frame);
+    return true;
+  }
   function randBit(){
     try{var a=new Uint8Array(1);crypto.getRandomValues(a);return a[0]&1;}catch(e){return Math.random()<.5?0:1;}
   }
@@ -6136,6 +6248,12 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var reduce=false;
     try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
     var k=reduce?0:12+r;
+    if(!reduce&&spinToss(startNames(),r,'commence',function(){
+      if(id!==tossId)return;
+      setup.busy=false;setup.starter=r;
+      $('#tossNote').textContent='Tirage au sort : '+startNames()[r]+' commence.';
+      renderStart();
+    })){setup.busy=true;setup.starter=null;$('#tossNote').textContent='Tirage au sort…';renderStart();return;}
     setup.busy=true;setup.starter=null;
     $('#tossNote').textContent='Tirage au sort…';
     renderStart();
