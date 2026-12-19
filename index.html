@@ -4216,6 +4216,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(!$('#sh-soc').hidden||!$('#sh-pstats').hidden)socPull();
   },20000);
   setTimeout(function(){msgBadge();msgPoll();},2500);
+  setTimeout(function(){if(applyAliases()){render();if(!$('#sh-pstats').hidden)renderPStats();}},900);
   function goTo(name){
     if(name==='tv'){goToNow(name);return;}
     leaveThen(function(){goToNow(name);},name==='menu'?'back':'fwd');
@@ -4229,7 +4230,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     }
     else if(name==='new')openStart('match');
     else if(name==='resume'){renderResume();openSheet('#sh-resume');}
-    else if(name==='pstats'){pv.name=null;pv.h2h=null;pv.flt=null;renderPStats();openSheet('#sh-pstats');cxSync(true);}
+    else if(name==='pstats'){pv.name=null;pv.h2h=null;pv.flt=null;renderPStats();openSheet('#sh-pstats');cxSync(true);alSync();}
     else if(name==='params'){renderParams();syFill();syStatus(syOk()?'':'Non configurée.');openSheet('#sh-params');}
     else if(name==='live'){renderLive();openSheet('#sh-live');pollLive();}
     else if(name==='players'){pe.idx=null;pe.mg=null;renderPlayersSheet();openSheet('#sh-players');}
@@ -4338,6 +4339,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         if(S.players.indexOf(nm)<0){S.players.push(nm);changed=true;}
         if(r.d.p&&(!loc||(r.d.p.u||0)>(loc.u||0))){S.prof[nm]=r.d.p;y.pp[nm]=r.d.p.u||r.u;changed=true;}
       });
+      if(applyAliases())changed=true;
       if(pruneDefaultPlayers())changed=true;
       /* envoi : rencontres terminées, suppressions, profils */
       var jobs=[];
@@ -4349,7 +4351,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       y.pdels.slice().forEach(function(nm){jobs.push(function(){return fsSet('players',nm,{name:nm,by:y.dev},Date.now(),true).then(function(){y.pdels=y.pdels.filter(function(q){return q!==nm;});});});});
       return jobs.reduce(function(pr,j){return pr.then(j);},Promise.resolve());
     }).then(function(){
-      y.lm=t0;y.lp=t0;syBusy=false;save();
+      y.lm=t0;y.lp=t0;syBusy=false;save();alSync();
       syStatus('Synchronisé à '+hhmm()+'.');
       if(changed){
         render();
@@ -4822,7 +4824,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       ACC.members=(j.documents||[]).map(mvIn).sort(function(x,y){return (x.status==='pending'?0:1)-(y.status==='pending'?0:1)||String(x.name).localeCompare(String(y.name));});
       ACC.pend=ACC.members.filter(function(m){return m.status==='pending';}).length;
       var add=false;
-      ACC.members.forEach(function(m){if(m.status==='active'&&m.player&&S.players.indexOf(m.player)<0){S.players.push(m.player);add=true;}});
+      ACC.members.forEach(function(m){var pn=m.player?alTarget(m.player):'';if(m.status==='active'&&pn&&S.players.indexOf(pn)<0){S.players.push(pn);add=true;}});
       if(pruneDefaultPlayers())add=true;
       if(add){save();render();if(!$('#sh-players').hidden)renderPlayersSheet();}
       renderMenuSub();
@@ -5194,7 +5196,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     ['mgA','mgB'].forEach(function(id,i){
       var sel=$('#'+id),key=i?'b':'a';sel.textContent='';
       var o0=h('option','','—');o0.value='';sel.appendChild(o0);
-      S.players.forEach(function(n){var o=h('option','',n);o.value=n;if(g[key]===n)o.selected=true;sel.appendChild(o);});
+      knownNames().forEach(function(n){var o=h('option','',n);o.value=n;if(g[key]===n)o.selected=true;sel.appendChild(o);});
     });
     var b=$('#mgBody');b.textContent='';
     var go=$('#mgGo');go.disabled=true;
@@ -5247,6 +5249,57 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     b.appendChild(h('p','note',(nPick?nPick+' information'+(nPick>1?'s':'')+' à départager. ':'Aucun conflit entre les deux profils. ')+cnt.n+' rencontre'+(cnt.n>1?'s':'')+' seront rattachées au profil « '+res.name+' ». Cette opération est définitive.'));
     go.disabled=false;
   }
+
+  /* ---------- fusions de profils : correspondance ancien nom -> nom principal, partagée via clubs/<club>/settings/merges ---------- */
+  function alMap(){if(!S.al||typeof S.al!=='object'||Array.isArray(S.al))S.al={};return S.al;}
+  function alTarget(n){var a=alMap(),k=0;while(a[n]&&k++<20)n=a[n];return n;}
+  function applyAliases(){
+    var a=alMap(),olds=Object.keys(a);if(!olds.length)return false;
+    var ch=false,stamp=Date.now(),push=syOk()&&acCanDel();
+    function fix(m){
+      if(!m||!m.seats)return;
+      var ns=m.seats.map(alTarget);
+      if(ns[0]!==m.seats[0]||ns[1]!==m.seats[1]){
+        if(ns[0]===ns[1])return;
+        m.seats=ns;if(push)m.mu=stamp;ch=true;
+      }
+    }
+    S.history.forEach(fix);S.paused.forEach(fix);
+    if(S.seats&&!matchActive()){var ns=S.seats.map(alTarget);if(ns[0]!==ns[1]&&(ns[0]!==S.seats[0]||ns[1]!==S.seats[1])){S.seats=ns;ch=true;}}
+    olds.forEach(function(o){
+      var t=alTarget(o),i=S.players.indexOf(o);
+      if(i>=0&&!(S.seats&&S.seats.indexOf(o)>=0&&matchActive())){
+        S.players.splice(i,1);if(S.players.indexOf(t)<0)S.players.push(t);ch=true;
+      }
+      if(S.prof&&S.prof[o]){
+        if(!S.prof[t])S.prof[t]=S.prof[o];
+        delete S.prof[o];ch=true;
+      }
+    });
+    if(ch)save();
+    return ch;
+  }
+  function alSync(){
+    if(!syOk())return Promise.resolve();
+    function redo(){applyAliases();render();if(!$('#sh-pstats').hidden)renderPStats();if(!$('#sh-players').hidden)renderPlayersSheet();}
+    function push(){
+      return fsSet('settings','merges',alMap(),S.alU||Date.now(),false).then(function(){S.alDirty=false;save();},function(){if(S.alWarn!==S.alU){S.alWarn=S.alU;toast('Fusion enregistrée sur cet appareil seulement : mettez à jour les règles Firebase (fichier firestore.rules).');}});
+    }
+    return fsFetch('/settings/merges').then(function(j){
+      var f=(j&&j.fields)||{},u=+((f.u&&f.u.integerValue)||0),d={};
+      try{d=JSON.parse((f.d&&f.d.stringValue)||'{}');}catch(e){}
+      if(S.alDirty&&acCanDel()){
+        var a=alMap();Object.keys(d||{}).forEach(function(k){if(typeof d[k]==='string'&&!a[k]&&k!==d[k])a[k]=d[k];});
+        return push();
+      }
+      if(u>(S.alU||0)&&d&&typeof d==='object'){
+        var a2=alMap();Object.keys(d).forEach(function(k){if(typeof d[k]==='string'&&k!==d[k])a2[k]=d[k];});
+        S.alU=u;save();redo();
+      }else if(applyAliases())redo();
+    },function(e){
+      if(S.alDirty&&acCanDel()&&/not.?found|404/i.test(String(e&&e.message)))return push();
+    });
+  }
   function doMerge(){
     var g=pe.mg,res=g.res;if(!g||!res)return;
     var main=g.main2,other=g.other2,N=cleanName(res.name)||main;
@@ -5259,6 +5312,9 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(res.birth){if(res.birth.charAt(0)==='b')rec.birth=res.birth.slice(2);else rec.age=+res.birth.slice(2)||0;}
     var c=(pm.cb||pm.cd)?pm:po;
     if(c.cb){rec.cb=c.cb;rec.cn=c.cn;rec.cd=c.cd;}else if(c.cd){rec.cn=c.cn;rec.cd=c.cd;}
+    [main,other].forEach(function(q){if(q!==N){alMap()[q]=N;}});
+    Object.keys(alMap()).forEach(function(k){if(alMap()[k]===main||alMap()[k]===other)alMap()[k]=N;});
+    delete alMap()[N];S.alU=now;S.alDirty=true;
     /* rencontres */
     var map=function(x){return (x===main||x===other)?N:x;};
     S.history.concat(S.paused).forEach(function(m){
@@ -5276,7 +5332,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(rec.sy===false){if(S.sync.popt.indexOf(N)<0)S.sync.popt.push(N);}else S.sync.popt=S.sync.popt.filter(function(q){return q!==N;});
     if(pv.name===main||pv.name===other)pv.name=N;
     var lk=g.linked;
-    pe.mg=null;pe.idx=null;save();render();renderPlayersSheet();syncSoon();
+    pe.mg=null;pe.idx=null;save();render();renderPlayersSheet();syncSoon();alSync();
     if(lk&&lk.player!==N){
       mvPatch(lk.uid,{player:N}).then(function(){return acMembers();}).catch(function(e){toast('Fusion faite, mais le lien du compte n’a pas pu être mis à jour : '+auErr(e.message));});
     }
