@@ -287,6 +287,8 @@ html{--ts:1}
 .panel>*{flex:none}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ph h2{flex:1;margin:0;font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
+.trnav{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:0}.trnav .x{width:30px;height:30px;font-size:22px;flex:none}#trT{min-width:0;font-size:16px;line-height:1.15;letter-spacing:0}#sh-tr .ph{gap:6px}.trnav .x:disabled{opacity:.3}.trnc{font-size:14px;font-weight:700;min-width:30px;text-align:center;white-space:nowrap;font-size:12px}
+.trnav[hidden]{display:none}
 .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--bz-line);background:var(--bz-2);font-size:26px;line-height:1;padding:0;display:grid;place-items:center;flex:none}
 .fl{display:flex;flex-direction:column;gap:6px}
 .fl h3,.panel h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
@@ -920,7 +922,6 @@ body.beta .menu .mi:active{transform:scale(.975)}
 @media (orientation:landscape) and (min-width:700px){
   body.beta #sh-tr .trpanel{max-width:1040px}
   #sh-tr .trbody{max-height:calc(100vh - 96px)}
-  .trnav{display:flex;align-items:center;gap:8px;margin:0 0 10px}.trnav .trnb{flex:1;padding:10px 6px}.trnav .trnb:disabled{opacity:.35}.trnc{font-size:13px;opacity:.7;white-space:nowrap}
   .trdw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
   .trdw .trtw{position:sticky;top:0}
   .trt.ls{width:100%;max-height:calc(100vh - 130px)}
@@ -2027,7 +2028,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 </div>
 <div class="sheet" id="sh-tr" hidden>
   <div class="panel trpanel" role="dialog" aria-modal="true" aria-labelledby="trT">
-    <div class="ph"><button class="x" id="trBack" type="button" aria-label="Retour">‹</button><h2 id="trT">Entraînement</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <div class="ph"><button class="x" id="trBack" type="button" aria-label="Retour">‹</button><h2 id="trT">Entraînement</h2><span class="trnav" id="trNav" hidden><button class="x" id="trPrev" type="button" aria-label="Exercice précédent">‹</button><span class="trnc" id="trNum"></span><button class="x" id="trNext" type="button" aria-label="Exercice suivant">›</button></span><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <div id="trBody" class="trbody"></div>
   </div>
 </div>
@@ -4441,7 +4442,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   function trRender(){
     var body=$('#trBody');if(!body)return;
     var sc=body.scrollTop;body.textContent='';
-    $('#trBack').hidden=false;
+    $('#trBack').hidden=false;$('#trNav').hidden=true;
     if(tr.view==='drill'){trRenderDrill(body);return;}
     $('#trT').textContent='Entraînement';
     var tot=TRD.length,ok=0,pf=0,sess=0;
@@ -4483,12 +4484,9 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     $('#trT').textContent=q.n;
     var spec=q.mk();
     var ord=trOrd(),ix=ord.map(function(z){return z.id;}).indexOf(q.id);
-    var nv=h('div','trnav');
-    [[-1,'‹ Précédent'],[1,'Suivant ›']].forEach(function(a,k){
-      var t=ord[ix+a[0]],b=h('button','btn trnb',a[1]);b.type='button';b.disabled=!t;if(t){b.dataset.drill=t.id;b.dataset.nav='1';b.title=t.n;}
-      nv.appendChild(b);if(k===0)nv.appendChild(h('span','trnc',(ix+1)+' / '+ord.length));
-    });
-    body.appendChild(nv);
+    var pv=ord[ix-1],nt=ord[ix+1],bp=$('#trPrev'),bn=$('#trNext');
+    bp.disabled=!pv;bn.disabled=!nt;bp.dataset.drill=pv?pv.id:'';bn.dataset.drill=nt?nt.id:'';
+    $('#trNum').textContent=(ix+1)+'/'+ord.length;$('#trNav').hidden=false;
     var dw=h('div','trdw'),side=h('div','trside'),wrap=h('div','trtw');wrap.appendChild(trSvg(spec));dw.appendChild(wrap);dw.appendChild(side);body.appendChild(dw);var body0=body;body=side;
     body.appendChild(h('p','trd',q.d));
     var ob=h('p','tro');ob.appendChild(h('b','','Objectif : '));ob.appendChild(document.createTextNode(q.o));body.appendChild(ob);
@@ -4530,6 +4528,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   }
   try{window.matchMedia('(orientation:landscape) and (min-width:700px)').addEventListener('change',function(){if(!$('#sh-tr').hidden&&tr.view==='drill')trRender();});}catch(e){}
   $('#trBack').addEventListener('click',function(){if(tr.view==='drill')trBackList();else goTo('menu');});
+  ['#trPrev','#trNext'].forEach(function(i){$(i).addEventListener('click',function(){var d=this.dataset.drill;if(d){tr.id=d;trRender();$('#trBody').scrollTop=0;}});});
   $('#trBody').addEventListener('click',function(e){
     var t=e.target,d=t.closest('[data-drill]');
     if(d){if(tr.view==='list')tr.ls=$('#trBody').scrollTop;tr.view='drill';tr.id=d.dataset.drill;trRender();$('#trBody').scrollTop=0;return;}
