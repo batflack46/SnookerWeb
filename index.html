@@ -1707,7 +1707,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 </details>
 
 <details class="fl acc" data-gd="train"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2"/></svg><h3>Entraînement</h3><span class="acs">Exercices sur table virtuelle</span></summary>
-<ul><li>Menu principal → <kbd>Entraînement</kbd> : exercices <b>fondamentaux</b> et <b>line-ups</b> (d’après Cuestars Academy), classés en 3 niveaux.</li><li>Chaque exercice montre la table vue du dessus avec les billes, la zone d’arrivée (cercle doré) et les trajectoires conseillées.</li><li>Vous jugez vous-même : <kbd>À refaire</kbd>, <kbd>Réussi</kbd> ou <kbd>Parfait</kbd> (étoile dorée). Un score est facultatif.</li><li><b>Administrateur :</b> sur chaque exercice (programme ou partagé par un membre), <kbd>Modifier cet exercice</kbd> permet de déplacer, supprimer ou ajouter des billes, pointillés et la zone. <kbd>Masquer</kbd> le retire de la liste des membres, <kbd>Rétablir l’original</kbd> annule vos changements. Ils sont partagés avec le club.</li><li>Les séances sont enregistrées sur l’appareil, par compte. <kbd>Continuer</kbd> propose le prochain exercice à valider.</li><li>Le programme <b>White to Black</b> (WPBSA) est classé par niveaux de couleur, du rouge au noir : 30 exercices à valider dans l’ordre que vous voulez.</li><li><kbd>Créer mon exercice</kbd> : table vierge avec outils <b>Billes</b>, <b>Pointillé</b>, <b>Zone</b>, <b>Déplacer</b>, <b>Gomme</b> et <b>Annuler</b>, titre, texte et difficulté. Cochez <b>Partager en ligne</b> pour le proposer aux membres validés du club : il apparaît dans « Exercices partagés ».</li><li>Vos exercices sont gardés sur l’appareil. Vous pouvez les modifier ou les supprimer ; l’administrateur peut retirer un exercice partagé.</li></ul>
+<ul><li>Menu principal → <kbd>Entraînement</kbd> : exercices <b>fondamentaux</b> et <b>line-ups</b> (d’après Cuestars Academy), classés en 3 niveaux.</li><li>Chaque exercice montre la table vue du dessus avec les billes, la zone d’arrivée (cercle doré) et les trajectoires conseillées.</li><li>Vous jugez vous-même : <kbd>À refaire</kbd>, <kbd>Réussi</kbd> ou <kbd>Parfait</kbd> (étoile dorée). Un score est facultatif.</li><li><b>Traits colorés :</b> dans l’éditeur, l’outil <kbd>Pointillé</kbd> prend la couleur de la bille de départ (modifiable dans la palette). Le premier trait blanc, de la blanche à la bille visée, donne le coup de départ de l’animation 3D ; les traits suivants (rouge pour la rouge, noir pour la noire, blanc pour la blanche…) montrent où vont les billes après l’impact, et la 3D les suit.</li><li><b>Administrateur :</b> sur chaque exercice (programme ou partagé par un membre), <kbd>Modifier cet exercice</kbd> permet de déplacer, supprimer ou ajouter des billes, pointillés et la zone. <kbd>Masquer</kbd> le retire de la liste des membres, <kbd>Rétablir l’original</kbd> annule vos changements. Ils sont partagés avec le club.</li><li>Les séances sont enregistrées sur l’appareil, par compte. <kbd>Continuer</kbd> propose le prochain exercice à valider.</li><li>Le programme <b>White to Black</b> (WPBSA) est classé par niveaux de couleur, du rouge au noir : 30 exercices à valider dans l’ordre que vous voulez.</li><li><kbd>Créer mon exercice</kbd> : table vierge avec outils <b>Billes</b>, <b>Pointillé</b>, <b>Zone</b>, <b>Déplacer</b>, <b>Gomme</b> et <b>Annuler</b>, titre, texte et difficulté. Cochez <b>Partager en ligne</b> pour le proposer aux membres validés du club : il apparaît dans « Exercices partagés ».</li><li>Vos exercices sont gardés sur l’appareil. Vous pouvez les modifier ou les supprimer ; l’administrateur peut retirer un exercice partagé.</li></ul>
 </details>
 <details class="fl acc" data-gd="social"><summary><svg class="gi" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><h3>Messages, commentaires et j’aime</h3><span class="acs">Échanger avec les membres du club</span></summary>
 <h4>Messagerie privée</h4>
@@ -4620,7 +4620,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     Object.keys(SP).forEach(function(k){dec.disc(SP[k][0],1.3,SP[k][1],10,[1,1,1,.6],12);});
     if(spec.zone){var z=spec.zone;dec.disc(z.x,1.6,z.y,z.r,[1,.78,.24,.22],48);
       var n=36,pe=null;for(var i=0;i<=n;i++){var a=i/n*6.2832,px=z.x+Math.cos(a)*z.r,pz=z.y+Math.sin(a)*z.r;if(pe&&i%2)dec.rib(pe[0],pe[1],px,pz,10,2,[1,.78,.24,.95]);pe=[px,pz];}}
-    (spec.ln||[]).forEach(function(l){dec.dash(l[0],l[1],l[2],l[3],12,2.2,[1,1,1,.85],55,42);});
+    (spec.ln||[]).forEach(function(l){var hc=l[4]&&BC[l[4]]?hex(BC[l[4]]):[1,1,1];dec.dash(l[0],l[1],l[2],l[3],12,2.2,[hc[0],hc[1],hc[2],.9],55,42);});
     if(spec.pend){dec.disc(spec.pend[0],2.4,spec.pend[1],26,[1,.78,.24,.5],20);}
     (function(){var ao=[0,0,0,.28],w=42;[[0,0,TL,0],[0,TW,TL,TW]].forEach(function(q){dec.rib(q[0]+75,q[1]+(q[1]?-w/2:w/2)+(q[1]?-2:2),q[2]-75,q[3]+(q[1]?-w/2:w/2)+(q[1]?-2:2),w,1.1,ao);});
       [[0,0,0,TW],[TL,0,TL,TW]].forEach(function(q){dec.rib(q[0]+(q[0]?-w/2:w/2)+(q[0]?-2:2),q[1]+75,q[2]+(q[0]?-w/2:w/2)+(q[0]?-2:2),q[3]-75,w,1.1,ao);});})();
@@ -4688,7 +4688,16 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     function lerp(a,b,t){return a+(b-a)*t;}function ease(p){return 1-(1-p)*(1-p);}
     /* ---------- simulation physique : frottement, chocs élastiques, bandes, poches ---------- */
     var FA=330,FH=1/120;
-    function simShot(ang,v0,zone){
+    function steerPath(b,pa){
+      var P=pa.pts,k=pa.k,L=P.length;if(k>=L)return 0;
+      var dx=P[k][0]-b.x,dy=P[k][1]-b.y,d=Math.hypot(dx,dy),rem=d,j;
+      for(j=k;j<L-1;j++)rem+=Math.hypot(P[j+1][0]-P[j][0],P[j+1][1]-P[j][1]);
+      if(k<L-1&&d<55){pa.k++;return steerPath(b,pa);}
+      if(d<=12){b.vx*=.8;b.vy*=.8;return 0;}
+      var vs=Math.min(2300,Math.sqrt(2*FA*rem));if(k<L-1)vs=Math.max(vs,320);
+      var kk=Math.min(1,FH*8);b.vx+=(dx/d*vs-b.vx)*kk;b.vy+=(dy/d*vs-b.vy)*kk;return 1;}
+    function simShot(ang,v0,zone,paths){
+      var PS={};if(paths)Object.keys(paths).forEach(function(q){PS[q]={pts:paths[q].pts,k:1,on:0};});
       var n=P0.length,B=P0.map(function(b){return {x:b.x,y:b.y,vx:0,vy:0,g:-1,x0:0,y0:0,pk:null};}),iw=-1,i,j,k,fr=[],hit=-1,st=0,steer=null,rest=0,pots=[];
       P0.forEach(function(b,q){if(b.c==='W'&&iw<0)iw=q;});
       B[iw].vx=Math.cos(ang)*v0;B[iw].vy=Math.sin(ang)*v0;
@@ -4696,7 +4705,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         var mv=0;
         for(i=0;i<n;i++){var b=B[i];if(b.g>=0)continue;var sp=Math.hypot(b.vx,b.vy);
           if(sp>0){var ns=Math.max(0,sp-((i===iw&&hit<0)?0:FA)*FH);b.vx*=ns/sp;b.vy*=ns/sp;if(ns<6){b.vx=b.vy=0;}else mv++;}
-          if(i===iw&&steer&&zone){var dx=zone.x-b.x,dy=zone.y-b.y,d=Math.hypot(dx,dy);
+          if(PS[i]&&hit>=0&&(i===iw||PS[i].on||Math.hypot(b.vx,b.vy)>20)){PS[i].on=1;if(steerPath(b,PS[i]))mv++;}
+          else if(i===iw&&steer&&zone&&!PS[iw]){var dx=zone.x-b.x,dy=zone.y-b.y,d=Math.hypot(dx,dy);
             if(d>14){var vs=Math.min(1500,Math.sqrt(2*FA*d)),tx=dx/d*vs,ty=dy/d*vs,kk=Math.min(1,FH*(steer>0?3:7));steer-=0;b.vx+=(tx-b.vx)*kk;b.vy+=(ty-b.vy)*kk;mv++;}
             else{b.vx*=.8;b.vy*=.8;}}
           b.x+=b.vx*FH;b.y+=b.vy*FH;
@@ -4712,7 +4722,35 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         fr.push(B.map(function(b){return b.g>=0?[b.x,b.y,1]:[b.x,b.y,0];}));
         if(!mv&&st>10&&!(steer&&zone&&Math.hypot(zone.x-B[iw].x,zone.y-B[iw].y)>14)){if(++rest>25)break;}else rest=0;}
       return {fr:fr,hit:hit,pots:pots,B:B,iw:iw};}
+    function mkSimC(){
+      var L=spec.ln,zone=spec.zone,iw=-1,n=P0.length,first=null,i,obj=-1;
+      P0.forEach(function(b,q){if(b.c==='W'&&iw<0)iw=q;});if(iw<0)return null;
+      var W0=P0[iw];
+      for(i=0;i<L.length;i++){if(L[i][4]==='W'&&Math.hypot(L[i][0]-W0.x,L[i][1]-W0.y)<95){first=L[i];break;}}
+      if(!first)return null;
+      var ex=first[2],ey=first[3],bd=95;
+      P0.forEach(function(b,q){if(q===iw)return;var d=Math.hypot(b.x-ex,b.y-ey);if(d<bd){bd=d;obj=q;}});
+      var raw=[];L.forEach(function(l){if(l===first||!l[4])return;
+        var pa=null;raw.forEach(function(p){var e2=p.pts[p.pts.length-1];if(!pa&&p.c===l[4]&&Math.hypot(e2[0]-l[0],e2[1]-l[1])<70)pa=p;});
+        if(pa)pa.pts.push([l[2],l[3]]);else raw.push({c:l[4],pts:[[l[0],l[1]],[l[2],l[3]]]});});
+      var paths={},used={};
+      raw.forEach(function(p){var bi=-1,dd=170;
+        if(p.c==='W')bi=iw;else P0.forEach(function(b,q){if(q===iw||used[q]||b.c!==p.c)return;var d=Math.hypot(b.x-p.pts[0][0],b.y-p.pts[0][1]);if(d<dd){dd=d;bi=q;}});
+        if(bi>=0&&!paths[bi]){used[bi]=1;paths[bi]=p;}});
+      var tx=ex,ty=ey;
+      if(obj>=0){tx=P0[obj].x;ty=P0[obj].y;var ux,uy,pp=paths[obj];
+        if(pp){ux=pp.pts[1][0]-tx;uy=pp.pts[1][1]-ty;}else{ux=tx-W0.x;uy=ty-W0.y;}
+        var ul=Math.hypot(ux,uy)||1;tx-=ux/ul*2*R;ty-=uy/ul*2*R;}
+      var ang=Math.atan2(ty-W0.y,tx-W0.x),pkE=false;
+      if(obj>=0&&paths[obj]){var lp=paths[obj].pts[paths[obj].pts.length-1];PC.forEach(function(c){if(Math.hypot(c.p[0]-lp[0],c.p[1]-lp[1])<190)pkE=true;});}
+      function ok(r){return pkE?r.pots.indexOf(obj)>=0:r.hit>=0;}
+      var v,best=null;
+      for(v=500;v<=5200;v+=150){var r0=simShot(ang,v,zone,paths);if(ok(r0)){best=v;break;}}
+      if(best===null)return null;
+      var vf=Math.min(5600,best*1.15),rr=simShot(ang,vf,zone,paths);if(!ok(rr)){vf=best;rr=simShot(ang,vf,zone,paths);}
+      return {sim:rr,cue:[Math.cos(ang),Math.sin(ang)],total:1.05+rr.fr.length*FH+.5,v:vf};}
     function mkSim(){
+      if(spec.ln&&spec.ln.some(function(l){return l[4];})){var sc=mkSimC();if(sc)return sc;}
       var L=spec.ln,zone=spec.zone,i,iw=-1,obj=-1,pkE=null;
       P0.forEach(function(b,q){if(b.c==='W'&&iw<0)iw=q;});
       if(!L||L.length>2||iw<0)return null;
@@ -4856,7 +4894,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     el('path',{d:'M '+px(737,TC-292)+' '+py(737,TC-292)+' A 292 292 0 0 0 '+px(737,TC+292)+' '+py(737,TC+292),fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':5},s);
     Object.keys(SP).forEach(function(k){el('circle',{cx:px(SP[k][0],SP[k][1]),cy:py(SP[k][0],SP[k][1]),r:9,fill:'rgba(255,255,255,.5)'},s);});
     if(spec.zone){el('circle',{cx:px(spec.zone.x,spec.zone.y),cy:py(spec.zone.x,spec.zone.y),r:spec.zone.r,fill:'rgba(255,200,61,.18)',stroke:'#ffc83d','stroke-width':9,'stroke-dasharray':'28 18'},s);}
-    (spec.ln||[]).forEach(function(l){el('line',{x1:px(l[0],l[1]),y1:py(l[0],l[1]),x2:px(l[2],l[3]),y2:py(l[2],l[3]),stroke:'rgba(255,255,255,.75)','stroke-width':7,'stroke-dasharray':'26 20','stroke-linecap':'round'},s);});
+    (spec.ln||[]).forEach(function(l){
+      var x1=px(l[0],l[1]),y1=py(l[0],l[1]),x2=px(l[2],l[3]),y2=py(l[2],l[3]);
+      if(l[4]&&BC[l[4]]){el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:l[4]==='W'?'rgba(0,0,0,.35)':'rgba(255,255,255,.6)','stroke-width':13,'stroke-dasharray':'26 20','stroke-linecap':'round'},s);
+        el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:BC[l[4]],'stroke-width':8,'stroke-dasharray':'26 20','stroke-linecap':'round'},s);}
+      else el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'rgba(255,255,255,.75)','stroke-width':7,'stroke-dasharray':'26 20','stroke-linecap':'round'},s);});
     if(spec.pend){el('circle',{cx:px(spec.pend[0],spec.pend[1]),cy:py(spec.pend[0],spec.pend[1]),r:26,fill:'rgba(255,200,61,.35)',stroke:'#ffc83d','stroke-width':6},s);}
     spec.b.forEach(function(b){
       var r=33,g=el('g',{},s),cx=px(b.x,b.y),cy=py(b.x,b.y);
@@ -5038,7 +5080,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       .catch(function(er){toast('Partage impossible : '+(er&&er.message||'erreur'));});
   }
   var EDCOL=[['r','Rouge'],['W','Blanche'],['Y','Jaune'],['G','Verte'],['N','Marron'],['U','Bleue'],['P','Rose'],['K','Noire']];
-  var EDHINT={b:'Touchez la table pour poser la bille choisie. Les couleurs se posent sur leur point.',l:'Touchez le départ puis l’arrivée. Le trait s’accroche aux billes et aux poches.',z:'Touchez pour placer la zone dorée (arrivée de la blanche), puis réglez sa taille.',m:'Glissez une bille ou la zone pour la déplacer.',e:'Touchez une bille, un trait ou la zone pour l’effacer.'};
+  var EDHINT={b:'Touchez la table pour poser la bille choisie. Les couleurs se posent sur leur point.',l:'Touchez le départ (une bille, ou la fin d’un trait) puis l’arrivée. Le trait prend la couleur de la bille ; vous pouvez la changer ci-dessus. Le 1er trait blanc, de la blanche à la bille visée, donne le coup de départ de l’animation 3D ; les traits suivants montrent où partent les billes après l’impact.',z:'Touchez pour placer la zone dorée (arrivée de la blanche), puis réglez sa taille.',m:'Glissez une bille ou la zone pour la déplacer.',e:'Touchez une bille, un trait ou la zone pour l’effacer.'};
   function trEditStart(c,mode){
     tr.ed={mode:mode||'',id:c?c.id:null,n:c?c.n:'',d:c?c.d:'',lvl:c?c.lvl||1:1,sh:c?!!c.sh:false,
       b:c?JSON.parse(JSON.stringify(c.b||[])):[],ln:c?JSON.parse(JSON.stringify(c.ln||[])):[],zone:c&&c.zone?JSON.parse(JSON.stringify(c.zone)):null,
@@ -5059,7 +5101,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   function edUi(){
     var e=tr.ed;if(!e)return;
     Array.prototype.forEach.call(document.querySelectorAll('#trBody [data-tool]'),function(b){b.classList.toggle('on',b.dataset.tool===e.tool);});
-    var pl=$('#edPal');pl.hidden=e.tool!=='b';
+    var pl=$('#edPal');pl.hidden=e.tool!=='b'&&e.tool!=='l';
     var nr=e.b.filter(function(a){return a[0]==='r';}).length;
     Array.prototype.forEach.call(pl.querySelectorAll('button'),function(b){
       var c=b.dataset.col;b.classList.toggle('on',c===e.col);
@@ -5106,9 +5148,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       if(bi>=0)q=[e.b[bi][1],e.b[bi][2]];
       else{var bd=Math.max(170,16*m.mpp);ED_POCK.forEach(function(k){var d=Math.hypot(k[0]-m.x,k[1]-m.y);if(d<bd){bd=d;q=[k[0],k[1]];}});}
       if(!q)q=[Math.round(Math.max(0,Math.min(TL,m.x))),Math.round(Math.max(0,Math.min(TW,m.y)))];
-      if(!e.pend){e.pend=q;}
+      if(!e.pend){e.pend=q;
+        if(bi>=0)e.col=e.b[bi][0];else{var nl=null,nd2=90;e.ln.forEach(function(l){var d=Math.hypot(l[2]-q[0],l[3]-q[1]);if(l[4]&&d<nd2){nd2=d;nl=l[4];}});if(nl)e.col=nl;}
+        edUi();}
       else if(Math.hypot(e.pend[0]-q[0],e.pend[1]-q[1])<40){e.pend=null;}
-      else{if(e.ln.length>=12){toast('Maximum 12 traits.');e.pend=null;edDraw();edUi();return;}edSnap();e.ln.push([e.pend[0],e.pend[1],q[0],q[1]]);e.pend=null;}
+      else{if(e.ln.length>=24){toast('Maximum 24 traits.');e.pend=null;edDraw();edUi();return;}edSnap();e.ln.push([e.pend[0],e.pend[1],q[0],q[1],e.col]);e.pend=null;}
     }else if(e.tool==='z'){
       var z=edClamp(m.x,m.y);edSnap();e.zone={x:z[0],y:z[1],r:(e.zone&&e.zone.r)||170};
     }else if(e.tool==='e'){
