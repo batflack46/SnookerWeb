@@ -949,6 +949,11 @@ body.beta .menu .mi:active{transform:scale(.975)}
 .trsum b{display:flex;align-items:center;justify-content:center;gap:4px;font-size:20px;color:var(--amber)}.trsum span{font-size:12px;color:var(--ink-dim)}
 .trstar{fill:#ffc83d;stroke:#b8860b;stroke-width:1.2;stroke-linejoin:round;flex:none;filter:drop-shadow(0 0 4px rgba(255,200,61,.55))}
 .trh{margin:20px 0 6px}
+.trtg{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px}
+.trch{font-style:normal;font-size:20px;line-height:1;display:inline-block;transition:transform .2s;width:14px;text-align:center}.trtg.open>.trch{transform:rotate(90deg)}
+.trcat{padding:13px 14px;margin:10px 0 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:16px}
+.trcat b{flex:1}.trcat .trpr{font-size:13px;opacity:.8}.trlv b{flex:1}
+.trct[hidden]{display:none}.trct{margin-bottom:6px}
 .trlv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}
 .trpr{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-dim)}
 .trbar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);margin-bottom:8px;overflow:hidden}.trbar i{display:block;height:100%;background:linear-gradient(90deg,#3ab36b,#ffc83d)}
@@ -4513,6 +4518,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     TRCATS.forEach(function(c){trLvs(c).forEach(function(l){TRD.forEach(function(q){if(!o&&q.cat===c&&q.lvl===l&&trSt(q.id).ok===0)o=q;});});});
     return o;
   }
+  var trDefK={};
   function trRender(){
     var body=$('#trBody');if(!body)return;
     var sc=body.scrollTop;body.textContent='';
@@ -4530,45 +4536,47 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     else body.appendChild(h('p','note','Bravo : tous les exercices sont validés. Visez maintenant les étoiles dorées !'));
     var nb2=h('button','btn socbtn','＋ Créer mon exercice');nb2.type='button';nb2.id='trNew';body.appendChild(nb2);
     body.appendChild(h('p','note','Vous jugez vous-même : refaites un exercice tant que vous n’êtes pas satisfait, et marquez-le « Parfait » (étoile dorée) s’il est réalisé sans faute.'));
-    TRCATS.forEach(function(c){
-      body.appendChild(h('h3','trh',TRL[c]));
-      trLvs(c).forEach(function(l){
-        var dr=TRD.filter(function(q){return q.cat===c&&q.lvl===l;});if(!dr.length)return;
-        var v=0,p=0;dr.forEach(function(q){var s=trSt(q.id);if(s.ok)v++;if(s.pf)p++;});
-        var hd=h('div','trlv');hd.appendChild(h('b','',trLvN(c,l)));
-        var pr=h('span','trpr',v+' / '+dr.length+' validés');if(p===dr.length)pr.prepend(trStar(14));hd.appendChild(pr);
-        body.appendChild(hd);
-        var bar=h('div','trbar'),fi=h('i');fi.style.width=Math.round(v/dr.length*100)+'%';bar.appendChild(fi);body.appendChild(bar);
-        var l1=h('div','fl');
-        dr.forEach(function(q){
-          var s=trSt(q.id),b=h('button','trrow'+(nx&&nx.id===q.id?' nx':''));b.type='button';b.dataset.drill=q.id;
-          var tm=h('span','tm');tm.appendChild(h('b','',q.n));tm.appendChild(h('small','',s.n?(s.n+' essai'+(s.n>1?'s':'')+(s.best!=null?' · record '+s.best:'')):q.o));b.appendChild(tm);
-          var st=h('span','trst');
-          if(s.pf){st.appendChild(trStar(22));if(s.pf>1)st.appendChild(h('small','','×'+s.pf));}
-          else if(s.ok)st.appendChild(h('span','trok','✓'));
-          else if(s.n)st.appendChild(h('span','trre','↻'));
-          b.appendChild(st);l1.appendChild(b);
-        });
-        body.appendChild(l1);
-      });
-    });
-    function rowC(c,sub){
-      var q=trCx(c),s=trSt(q.id),b=h('button','trrow');b.type='button';b.dataset.drill=q.id;
-      var tm=h('span','tm');tm.appendChild(h('b','',q.n));tm.appendChild(h('small','',(s.n?(s.n+' essai'+(s.n>1?'s':'')+(s.best!=null?' · record '+s.best:'')+' · '):'')+sub));b.appendChild(tm);
+    var dfk={};if(nx){dfk['c:'+nx.cat]=1;dfk['l:'+nx.cat+':'+nx.lvl]=1;}trDefK=dfk;
+    function opn(k){return (S.tro&&typeof S.tro==='object')?!!S.tro[k]:!!dfk[k];}
+    function sec(par,key,cls,fill){
+      var op=opn(key),hd=h('button',cls+' trtg'+(op?' open':''));hd.type='button';hd.dataset.tg=key;hd.setAttribute('aria-expanded',op?'true':'false');
+      hd.appendChild(h('i','trch','›'));fill(hd);par.appendChild(hd);return hd;
+    }
+    function ctn(par,key){var ct=h('div','trct');ct.dataset.ct=key;ct.hidden=!opn(key);par.appendChild(ct);return ct;}
+    function stat(list){var v=0,p=0;list.forEach(function(q){var s=trSt(q.id);if(s.ok)v++;if(s.pf)p++;});return {v:v,p:p,n:list.length};}
+    function prog(st,all){var pr=h('span','trpr',st.v+' / '+st.n+' validés');if(all&&st.n&&st.p===st.n)pr.prepend(trStar(14));return pr;}
+    function rowOf(q,sub,isNx){
+      var s=trSt(q.id),b=h('button','trrow'+(isNx?' nx':''));b.type='button';b.dataset.drill=q.id;
+      var tm=h('span','tm');tm.appendChild(h('b','',q.n));
+      tm.appendChild(h('small','',s.n?(s.n+' essai'+(s.n>1?'s':'')+(s.best!=null?' · record '+s.best:'')+(sub?' · '+sub:'')):(sub||q.o)));b.appendChild(tm);
       var st=h('span','trst');
       if(s.pf){st.appendChild(trStar(22));if(s.pf>1)st.appendChild(h('small','','×'+s.pf));}
       else if(s.ok)st.appendChild(h('span','trok','✓'));
       else if(s.n)st.appendChild(h('span','trre','↻'));
       b.appendChild(st);return b;
     }
-    body.appendChild(h('h3','trh','Mes exercices'));
-    var mn=trMine();
-    if(!mn.length)body.appendChild(h('p','note','Aucun exercice créé pour l’instant. Touchez « Créer mon exercice » pour dessiner le vôtre.'));
-    else{var lm=h('div','fl');mn.forEach(function(c){lm.appendChild(rowC(c,'Niveau '+(c.lvl||1)+(c.sh?' · partagé en ligne':'')));});body.appendChild(lm);}
-    body.appendChild(h('h3','trh','Exercices partagés'));
-    var shr=trShared();
-    if(!shr.length)body.appendChild(h('p','note',socOk()?'Aucun exercice partagé par les membres pour l’instant.':'Connectez-vous au club (compte validé) pour voir les exercices partagés.'));
-    else{var ls2=h('div','fl');shr.forEach(function(c){ls2.appendChild(rowC(c,'Niveau '+(c.lvl||1)+(c.bn?' · par '+c.bn:'')));});body.appendChild(ls2);}
+    TRCATS.forEach(function(c){
+      var all=TRD.filter(function(q){return q.cat===c;}),cs=stat(all);
+      sec(body,'c:'+c,'trcat',function(hd){hd.appendChild(h('b','',TRL[c]));hd.appendChild(prog(cs,true));});
+      var cb=ctn(body,'c:'+c);
+      trLvs(c).forEach(function(l){
+        var dr=all.filter(function(q){return q.lvl===l;});if(!dr.length)return;
+        var ls=stat(dr),key='l:'+c+':'+l;
+        sec(cb,key,'trlv',function(hd){hd.appendChild(h('b','',trLvN(c,l)));hd.appendChild(prog(ls,true));});
+        var bar=h('div','trbar'),fi=h('i');fi.style.width=Math.round(ls.v/dr.length*100)+'%';bar.appendChild(fi);cb.appendChild(bar);
+        var l1=ctn(cb,key);l1.classList.add('fl');
+        dr.forEach(function(q){l1.appendChild(rowOf(q,'',nx&&nx.id===q.id));});
+      });
+    });
+    var mn=trMine().map(trCx),shr=trShared().map(trCx);
+    sec(body,'c:cu','trcat',function(hd){hd.appendChild(h('b','','Mes exercices'));hd.appendChild(h('span','trpr',String(mn.length)));});
+    var cm=ctn(body,'c:cu');
+    if(!mn.length)cm.appendChild(h('p','note','Aucun exercice créé pour l’instant. Touchez « Créer mon exercice » pour dessiner le vôtre.'));
+    else{var lm=h('div','fl');mn.forEach(function(q){lm.appendChild(rowOf(q,'Niveau '+q.lvl+(q.cu.sh?' · partagé en ligne':'')));});cm.appendChild(lm);}
+    sec(body,'c:sh','trcat',function(hd){hd.appendChild(h('b','','Exercices partagés'));hd.appendChild(h('span','trpr',String(shr.length)));});
+    var cs2=ctn(body,'c:sh');
+    if(!shr.length)cs2.appendChild(h('p','note',socOk()?'Aucun exercice partagé par les membres pour l’instant.':'Connectez-vous au club (compte validé) pour voir les exercices partagés.'));
+    else{var ls2=h('div','fl');shr.forEach(function(q){ls2.appendChild(rowOf(q,'Niveau '+q.lvl+(q.cu.bn?' · par '+q.cu.bn:'')));});cs2.appendChild(ls2);}
     body.appendChild(h('p','note trcr','Line-ups : exercices d’après Cuestars Academy (cuestarsacademy.co.uk/line-up-routines). White to Black : programme de coaching WPBSA (World Snooker).'));
     body.scrollTop=sc;
   }
@@ -4840,6 +4848,14 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var t=e.target,d=t.closest('[data-drill]');
     if(d){if(tr.view==='list')tr.ls=$('#trBody').scrollTop;tr.view='drill';tr.id=d.dataset.drill;trRender();$('#trBody').scrollTop=0;return;}
     var r=t.closest('[data-res]');if(r){trRec(+r.dataset.res);return;}
+    var tg=t.closest('[data-tg]');
+    if(tg){
+      var k=tg.dataset.tg,ct=$('#trBody [data-ct="'+k+'"]');
+      if(!S.tro||typeof S.tro!=='object')S.tro=Object.assign({},trDefK);
+      S.tro[k]=S.tro[k]?0:1;save();
+      tg.classList.toggle('open',!!S.tro[k]);tg.setAttribute('aria-expanded',S.tro[k]?'true':'false');if(ct)ct.hidden=!S.tro[k];
+      return;
+    }
     if(t.closest('#trNew')){tr.ls=$('#trBody').scrollTop;tr.id='';trEditStart(null);return;}
     if(t.closest('#trEdit')){var c0=trMine().filter(function(z){return z.id===tr.id;})[0];if(c0)trEditStart(c0);return;}
     var dc=t.closest('#trDelC');if(dc){twoTap(dc,'Confirmer la suppression',function(){
