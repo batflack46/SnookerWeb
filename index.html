@@ -4514,10 +4514,10 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],c);
       this.quad([x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[1,0,0],c);};
     Bld.prototype.disc=function(cx,y,cz,r,c,seg,dn){seg=seg||28;var n=[0,dn?-1:1,0];for(var i=0;i<seg;i++){var a=i/seg*6.2832,b=(i+1)/seg*6.2832;this.v([cx,y,cz],n,c);this.v([cx+Math.cos(a)*r,y,cz+Math.sin(a)*r],n,c);this.v([cx+Math.cos(b)*r,y,cz+Math.sin(b)*r],n,c);}};
-    Bld.prototype.cone=function(cx,cz,r0,r1,y0,y1,c,seg,inw){seg=seg||20;var k=inw?-1:1,sl=(r0-r1)/Math.max(1,Math.abs(y1-y0));for(var i=0;i<seg;i++){var a=i/seg*6.2832,b=(i+1)/seg*6.2832,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+    Bld.prototype.cone=function(cx,cz,r0,r1,y0,y1,c0,seg,inw,alt){seg=seg||20;var k=inw?-1:1,dy=y1-y0,sl=(r0-r1)/(Math.abs(dy)<1?1:dy);for(var i=0;i<seg;i++){var c=(alt&&i%2)?alt:c0;var a=i/seg*6.2832,b=(i+1)/seg*6.2832,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
       var p0=[cx+ca*r0,y0,cz+sa*r0],p1=[cx+cb*r0,y0,cz+sb*r0],p2=[cx+cb*r1,y1,cz+sb*r1],p3=[cx+ca*r1,y1,cz+sa*r1],na=[ca*k,sl*k,sa*k],nb=[cb*k,sl*k,sb*k];
       this.v(p0,na,c);this.v(p1,nb,c);this.v(p2,nb,c);this.v(p0,na,c);this.v(p2,nb,c);this.v(p3,na,c);}};
-    Bld.prototype.lathe=function(cx,cz,pr,c,seg){for(var i=0;i<pr.length-1;i++)this.cone(cx,cz,pr[i][1],pr[i+1][1],pr[i][0],pr[i+1][0],c,seg||18);};
+    Bld.prototype.lathe=function(cx,cz,pr,c,seg,alt){for(var i=0;i<pr.length-1;i++)this.cone(cx,cz,pr[i][1],pr[i+1][1],pr[i][0],pr[i+1][0],c,seg||18,false,pr[i][2]?alt:null);};
     Bld.prototype.tubeX=function(x0,x1,y,z,r,c,seg){seg=seg||10;for(var i=0;i<seg;i++){var a=i/seg*6.2832,b=(i+1)/seg*6.2832,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
       this.quad([x0,y+ca*r,z+sa*r],[x1,y+ca*r,z+sa*r],[x1,y+cb*r,z+sb*r],[x0,y+cb*r,z+sb*r],[0,(ca+cb)/2,(sa+sb)/2],c);}};
     Bld.prototype.rib=function(x1,z1,x2,z2,w,y,c){var dx=x2-x1,dz=z2-z1,l=Math.sqrt(dx*dx+dz*dz)||1,px=-dz/l*w/2,pz=dx/l*w/2;this.quad([x1+px,y,z1+pz],[x2+px,y,z2+pz],[x2-px,y,z2-pz],[x1-px,y,z1-pz],[0,1,0],c);};
@@ -4553,13 +4553,19 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     /* caisson et frise */
     tb.box(-130,-400,-130,TL+130,-150,TW+130,woodD);
     tb.box(-142,-190,-142,TL+142,-150,TW+142,wood);tb.box(-142,-400,-142,TL+142,-375,TW+142,wood);
-    [[-131,1],[TW+131,-1]].forEach(function(e){for(var k=0;k<4;k++){var x0=60+k*(TL-120)/4+40,x1=60+(k+1)*(TL-120)/4-40,z=e[0];
+    [[-131,1],[TW+131,-1]].forEach(function(e){for(var k=0;k<3;k++){var x0=60+k*(TL-120)/3+70,x1=60+(k+1)*(TL-120)/3-70,z=e[0];
       tb.box(x0,-345,z-e[1]*8,x1,-335,z,woodT);tb.box(x0,-230,z-e[1]*8,x1,-220,z,woodT);tb.box(x0,-345,z-e[1]*8,x0+10,-220,z,woodT);tb.box(x1-10,-345,z-e[1]*8,x1,-220,z,woodT);}});
     /* barre en laiton (porte-queues) */
     [-170,TW+170].forEach(function(z){tb.tubeX(-60,TL+60,-300,z,14,brass,10);[0,HW,TL].forEach(function(x){tb.box(x-12,-320,z-(z<0?-1:1)*40,x+12,-280,z,brass);});});
-    /* 8 pieds tournés */
-    var prof=[[FY,58],[FY+25,72],[FY+55,72],[FY+70,56],[FY+150,62],[FY+260,92],[FY+330,98],[FY+380,84],[FY+420,66],[FY+440,74],[FY+455,62],[-560,70],[-470,82],[-440,92],[-420,108],[-400,112]];
-    [130,1260,TL-1260,TL-130].forEach(function(x){[-80,TW+80].forEach(function(z){tb.lathe(x,z,prof,woodD,20);});});
+    /* 6 pieds tournés et cannelés (bloc carré, bulbe, fût conique cannelé, pied) */
+    var legW=[.36,.13,.055,WD],legF=[.22,.075,.03,WD];
+    var prof=[[-340,80],[-362,96],[-400,104],[-440,92],[-470,78],[-470,78,1],[-720,66,1],[-720,66],[-742,84],[-775,94],[-815,88],[-840,70],[-850,62]];
+    [250,HW,TL-250].forEach(function(x){[-70,TW+70].forEach(function(z){
+      tb.box(x-96,-345,z-96,x+96,-250,z+96,woodD);tb.box(x-110,-262,z-110,x+110,-240,z+110,wood);
+      tb.lathe(x,z,prof,legW,24,legF);tb.disc(x,-850+.5,z,62,woodD,18);});});
+    /* biseau des rails */
+    (function(){var n=[0,.7,-.7];tb.quad([-170,56,-170],[TL+170,56,-170],[TL+188,36,-188],[-188,36,-188],[0,.7,-.7],woodT);tb.quad([-170,56,TW+170],[TL+170,56,TW+170],[TL+188,36,TW+188],[-188,36,TW+188],[0,.7,.7],woodT);
+      tb.quad([-170,56,-170],[-170,56,TW+170],[-188,36,TW+188],[-188,36,-188],[-.7,.7,0],woodT);tb.quad([TL+170,56,-170],[TL+170,56,TW+170],[TL+188,36,TW+188],[TL+188,36,-188],[.7,.7,0],woodT);})();
     /* poches : trou dans le rail, cuir, filet */
     function onRail(x,z){return x<-47||x>TL+47||z<-47||z>TW+47;}
     var leather=[.42,.25,.13],leatherD=[.28,.16,.08],net=[.9,.88,.8];
