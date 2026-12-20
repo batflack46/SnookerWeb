@@ -915,6 +915,32 @@ body.beta.mm #sh-menu .menu .mi[data-go=players],body.beta.mm #sh-menu .menu .mi
 body.beta #sh-menu .menu .mi-wide{grid-column:1/-1;min-height:76px}
 body.beta #sh-menu .menu .mi-wide[data-go=resume]{grid-column:span 3}
 body.beta .menu .mi:active{transform:scale(.975)}
+.trbody{overflow:auto;max-height:calc(100vh - 150px);padding:2px}
+.trsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.trsum div{background:var(--bz-2);border:1px solid var(--bz-line);border-radius:14px;padding:10px 6px;text-align:center}
+.trsum b{display:flex;align-items:center;justify-content:center;gap:4px;font-size:20px;color:var(--amber)}.trsum span{font-size:12px;color:var(--ink-dim)}
+.trstar{fill:#ffc83d;stroke:#b8860b;stroke-width:1.2;stroke-linejoin:round;flex:none;filter:drop-shadow(0 0 4px rgba(255,200,61,.55))}
+.trh{margin:20px 0 6px}
+.trlv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}
+.trpr{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-dim)}
+.trbar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);margin-bottom:8px;overflow:hidden}.trbar i{display:block;height:100%;background:linear-gradient(90deg,#3ab36b,#ffc83d)}
+.trrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:58px;padding:8px 12px;border-radius:14px;border:1px solid var(--bz-line);background:var(--bz-2);color:inherit;font:inherit;cursor:pointer}
+.trrow:active{transform:scale(.985)}.trrow.nx{border-color:var(--amber)}
+.trrow .tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.trrow .tm b{font-size:15.5px}.trrow .tm small{color:var(--ink-dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trst{display:flex;align-items:center;gap:3px;font-weight:800}.trst small{font-size:12px;color:#ffc83d}.trok{color:#4fd47f;font-size:20px}.trre{color:var(--ink-dim);font-size:20px}
+.trcr{margin-top:14px}
+.trtw{display:flex;justify-content:center;margin:6px 0}
+.trt{display:block;width:100%;max-width:300px;max-height:50vh;height:auto}
+.trd{margin:8px 0 4px;line-height:1.45}.tro{margin:4px 0 8px;line-height:1.4}
+.trin{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:14px}
+.trin input{width:96px;min-height:44px;border-radius:12px;border:1px solid var(--bz-line);background:var(--bz-2);color:var(--ink);font:inherit;font-size:16px;text-align:center}
+.tract{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;position:sticky;bottom:0;padding:8px 0;background:var(--bz-1,#0b1f17);z-index:2}
+.tract .btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;font-size:15px}
+.trb1{background:color-mix(in srgb,#3ab36b 30%,var(--bz-2));border-color:#3ab36b}
+.trb2{background:color-mix(in srgb,#ffc83d 26%,var(--bz-2));border-color:#ffc83d}
+.trhr{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--bz-line)}.trhr small{margin-left:auto;color:var(--ink-dim)}
+.trhi{width:24px;text-align:center;font-weight:800}
+
 .mchips{display:flex;align-items:center;gap:8px;min-width:0}
 .mmsg{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--hair);color:var(--ink);flex:none}
 .mmsg svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1445,6 +1471,10 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         <span><b>Affichage grand écran</b><small>Le score seul, en très gros, pour une télé près de la table</small></span>
       </button>
+      <button class="mi " data-go="train" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>
+        <span><b>Entraînement</b><small>Exercices sur table virtuelle, avec suivi de vos progrès</small></span>
+      </button>
       <button class="mi " data-go="pstats" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <span><b>Statistiques</b><small>Historique et chiffres détaillés de chaque joueur</small></span>
@@ -1609,6 +1639,9 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 <li>Les règles de sécurité Firebase se publient une seule fois, avec le fichier <i>firestore.rules</i> fourni.</li></ul>
 </details>
 
+<details class="fl acc" data-gd="train"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2"/></svg><h3>Entraînement</h3><span class="acs">Exercices sur table virtuelle</span></summary>
+<ul><li>Menu principal → <kbd>Entraînement</kbd> : exercices <b>fondamentaux</b> et <b>line-ups</b> (d’après Cuestars Academy), classés en 3 niveaux.</li><li>Chaque exercice montre la table vue du dessus avec les billes, la zone d’arrivée (cercle doré) et les trajectoires conseillées.</li><li>Vous jugez vous-même : <kbd>À refaire</kbd>, <kbd>Réussi</kbd> ou <kbd>Parfait</kbd> (étoile dorée). Un score est facultatif.</li><li>Les séances sont enregistrées sur l’appareil, par compte. <kbd>Continuer</kbd> propose le prochain exercice à valider.</li></ul>
+</details>
 <details class="fl acc" data-gd="social"><summary><svg class="gi" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><h3>Messages, commentaires et j’aime</h3><span class="acs">Échanger avec les membres du club</span></summary>
 <h4>Messagerie privée</h4>
 <ul><li>Réservée aux membres dont le compte est <b>validé</b> : une icône enveloppe apparaît à côté de votre nom dans le menu principal.</li><li>Une <b>pastille rouge numérotée</b> indique le nombre de messages non lus. Elle disparaît quand vous ouvrez la conversation.</li><li><kbd>Nouveau message</kbd> : choisissez un membre validé, écrivez, puis <kbd>Envoyer</kbd>. Seuls vous et votre correspondant lisez la conversation.</li><li>Les messages arrivent en quelques secondes à quelques dizaines de secondes (vérification régulière).</li></ul>
@@ -1950,6 +1983,12 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     <div class="ph"><button class="x" id="msgBack" type="button" aria-label="Retour">‹</button><h2 id="msgT">Messages</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <div id="msgBody" class="fl"></div>
     <div id="msgComp" class="socin" hidden><textarea id="msgTx" rows="1" maxlength="1000" placeholder="Écrire un message privé…" aria-label="Message"></textarea><button class="btn primary" id="msgSend" type="button" disabled>Envoyer</button></div>
+  </div>
+</div>
+<div class="sheet" id="sh-tr" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="trT" style="max-width:560px">
+    <div class="ph"><button class="x" id="trBack" type="button" aria-label="Retour">‹</button><h2 id="trT">Entraînement</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <div id="trBody" class="trbody"></div>
   </div>
 </div>
 <div class="sheet" id="sh-set" hidden>
@@ -4217,6 +4256,232 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   },20000);
   setTimeout(function(){msgBadge();msgPoll();},2500);
   setTimeout(function(){if(applyAliases()){render();if(!$('#sh-pstats').hidden)renderPStats();}},900);
+
+  /* ---------- Entraînement : exercices sur table virtuelle ---------- */
+  var TL=3569,TW=1778,TC=889,TP=95;
+  var SP={Y:[737,1181],G:[737,597],N:[737,889],U:[1784.5,889],P:[2676.75,889],K:[3245,889]};
+  var BC={r:'#d3221d',Y:'#f2d21b',G:'#23a14a',N:'#8a5522',U:'#2f78e0',P:'#ff8fb5',K:'#161616',W:'#f6f3e8'};
+  var BN={r:'rouge',Y:'jaune',G:'verte',N:'marron',U:'bleue',P:'rose',K:'noire',W:'blanche'};
+  function bP(c){return {c:c,x:SP[c][0],y:SP[c][1]};}
+  function bCols(s){return (s||'YGNUPK').split('').map(bP);}
+  function bR(x,y){return {c:'r',x:x,y:y};}
+  function bCue(x,y){return {c:'W',x:x,y:y};}
+  function bLine(n,x0,y0,x1,y1){var o=[];for(var i=0;i<n;i++){var t=n>1?i/(n-1):0;o.push(bR(x0+(x1-x0)*t,y0+(y1-y0)*t));}return o;}
+  function bRack(ax){var o=[],dx=45.5,dy=52.5;ax=ax||2729;for(var k=0;k<5;k++)for(var j=0;j<=k;j++)o.push(bR(ax+k*dx,TC+(j-k/2)*dy));return o;}
+  function bPoly(pts,n){
+    var L=[0],i;for(i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    var tot=L[L.length-1],o=[];
+    for(var k=0;k<n;k++){var d=n>1?tot*k/(n-1):0,s=1;while(s<L.length-1&&L[s]<d)s++;var a=pts[s-1],b=pts[s],t=(d-L[s-1])/((L[s]-L[s-1])||1);o.push(bR(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t));}
+    return o;
+  }
+  function bScat(n,seed,x0,x1,y0,y1){
+    var o=[],s=seed,tries=0;
+    function rnd(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;}
+    while(o.length<n&&tries++<4000){
+      var x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0),ok=true;
+      o.forEach(function(q){if(Math.hypot(q.x-x,q.y-y)<130)ok=false;});
+      Object.keys(SP).forEach(function(k){if(Math.hypot(SP[k][0]-x,SP[k][1]-y)<110)ok=false;});
+      if(ok)o.push(bR(x,y));
+    }
+    return o;
+  }
+  function bAvoid(list){
+    list.forEach(function(b){
+      if(b.c!=='r')return;
+      Object.keys(SP).forEach(function(k){var dx=b.x-SP[k][0],dy=b.y-SP[k][1];if(Math.hypot(dx,dy)<58){b.y+=(dy>=0?1:-1)*(62-Math.abs(dy)+Math.abs(dx)*0);if(b.y<60)b.y=60;if(b.y>TW-60)b.y=TW-60;}});
+    });
+    return list;
+  }
+  function bGrid(r,c,x0,y0,dx,dy){var o=[];for(var i=0;i<r;i++)for(var j=0;j<c;j++)o.push(bR(x0+i*dx,y0+j*dy));return o;}
+  function tT(bx,n,stemN){var o=[],i;for(i=0;i<n;i++)o.push(bR(bx,TC+(i-(n-1)/2)*170));for(i=1;i<=stemN;i++)o.push(bR(bx-170*i,TC));return o;}
+  var CUE0=bCue(560,TC),NOTE_LU='Disposition approchée d’après la description de Cuestars Academy.';
+  /* cat: fo = fondamentaux, lu = line-ups (Cuestars Academy) ; lvl 1..3 */
+  var TRD=[
+   {id:'f01',cat:'fo',lvl:1,n:'Rouge droite au coin',d:'Une rouge presque droite devant la poche de coin, à courte distance. Empochez-la proprement, en gardant la blanche sous contrôle.',o:'Viser une série de 10 sans manquer.',u:'Réussis sur 10',mk:function(){return {b:[bR(3300,270),bCue(2700,870)],ln:[[2700,870,3300,270],[3300,270,3569,0]]};}},
+   {id:'f02',cat:'fo',lvl:1,n:'Rouge droite, longue distance',d:'Même exercice mais de loin : la précision du point de contact compte plus que la force.',o:'10 essais, la rouge doit tomber au centre de la poche.',u:'Réussis sur 10',mk:function(){return {b:[bR(3200,1500),bCue(1355,110)],ln:[[1355,110,3200,1500],[3200,1500,3569,1778]]};}},
+   {id:'f03',cat:'fo',lvl:1,n:'Poche du milieu',d:'Rouge proche de la bande, angle vers la poche du milieu : visez la poche sans la heurter par les mâchoires.',o:'10 essais depuis les deux côtés de la table.',u:'Réussis sur 10',mk:function(){return {b:[bR(1400,300),bCue(900,700)],ln:[[900,700,1400,300],[1400,300,1784,0]]};}},
+   {id:'f04',cat:'fo',lvl:1,n:'Bande et retour',d:'Jouez la blanche sur la bande pour revenir toucher la rouge. Travaille l’angle de réflexion.',o:'Toucher la rouge 8 fois sur 10.',u:'Réussis sur 10',mk:function(){return {b:[bR(2000,500),bCue(1000,1300)],ln:[[1000,1300,1500,1778],[1500,1778,2000,500]]};}},
+   {id:'f05',cat:'fo',lvl:1,n:'La noire depuis son point',d:'La noire sur son point, la blanche à trois endroits successifs. Empochez dans les deux coins du fond.',o:'Réussir depuis les 3 positions, dans les 2 poches.',u:'Réussis sur 6',mk:function(){return {b:[bP('K'),bCue(2200,889),bCue(2100,500),bCue(2100,1280)],ln:[[3245,889,3569,0],[3245,889,3569,1778]]};}},
+   {id:'f06',cat:'fo',lvl:2,n:'Coulé : suivre après le coup',d:'Empochez la rouge avec de l’effet coulé pour que la blanche continue vers la zone dorée.',o:'La blanche s’arrête dans la zone.',u:'Dans la zone sur 10',mk:function(){return {b:[bR(3250,320),bCue(2700,880)],ln:[[2700,880,3250,320],[3250,320,3569,0]],zone:{x:3380,y:520,r:170}};}},
+   {id:'f07',cat:'fo',lvl:2,n:'Rétro : revenir en arrière',d:'Même rouge, mais avec de l’effet rétro pour que la blanche revienne vers la zone.',o:'La blanche revient dans la zone.',u:'Dans la zone sur 10',mk:function(){return {b:[bR(3250,320),bCue(2700,880)],ln:[[2700,880,3250,320],[3250,320,3569,0]],zone:{x:2850,y:760,r:170}};}},
+   {id:'f08',cat:'fo',lvl:2,n:'Rouge puis noire',d:'Empochez la rouge, puis placez la blanche pour jouer la noire. L’enchaînement de base d’un break.',o:'Rouge + noire : 5 enchaînements réussis.',u:'Enchaînements réussis',mk:function(){return {b:[bR(2900,1150),bP('K'),bCue(2480,756)],ln:[[2480,756,2900,1150],[2900,1150,3569,1778]],zone:{x:3100,y:900,r:200}};}},
+   {id:'f09',cat:'fo',lvl:2,n:'Sortir de la couleur',d:'Empochez la rose puis ramenez la blanche sur une rouge du petit groupe, sans gêner la suite.',o:'Rose empochée, blanche bien placée sur une rouge.',u:'Réussis sur 10',mk:function(){return {b:[bP('P'),bR(3000,1200),bR(3100,1250),bR(3050,1100),bCue(2300,889)],ln:[[2300,889,2677,889]]};}},
+   {id:'f10',cat:'fo',lvl:2,n:'Placer la blanche dans la zone',d:'Empochez la rouge puis amenez la blanche dans la zone indiquée, la position idéale pour la bille suivante.',o:'8 fois sur 10 dans la zone.',u:'Dans la zone sur 10',mk:function(){return {b:[bR(2400,1300),bCue(900,889)],ln:[[900,889,2400,1300]],zone:{x:2000,y:700,r:160}};}},
+   {id:'f11',cat:'fo',lvl:2,n:'Sécurité : snooker derrière la couleur',d:'Ne tentez pas d’empocher : laissez la blanche derrière la bleue ou la rose pour que l’adversaire n’ait aucune ligne directe.',o:'Blanche derrière une couleur, adversaire snookeré.',u:'Réussis sur 10',mk:function(){return {b:[bP('U'),bP('P'),bR(2200,1500),bCue(1100,1500)],zone:{x:2400,y:1000,r:150}};}},
+   {id:'f12',cat:'fo',lvl:2,n:'Enchaîner les couleurs',d:'Les six couleurs sur leurs points, blanche dans le D. Empochez dans l’ordre, du jaune à la noire : c’est la fin de frame.',o:'Les 6 couleurs d’affilée.',u:'Couleurs empochées',mk:function(){var c=bCols();return {b:c.concat([bCue(520,800)]),ln:[[737,1181,737,597],[737,597,737,889],[737,889,1784,889],[1784,889,2677,889],[2677,889,3245,889]]};}},
+   {id:'f13',cat:'fo',lvl:3,n:'Amas autour de la noire',d:'Six rouges serrées autour de la noire : ouvrez l’amas sans le disperser et construisez un break.',o:'Break de 30 points ou plus.',u:'Points du break',mk:function(){var K=SP.K,o=[bP('K'),bCue(2800,500)];[[-95,0],[95,0],[0,-95],[0,95],[-95,95],[-95,-95]].forEach(function(q){o.push(bR(K[0]+q[0],K[1]+q[1]));});return {b:o};}},
+   {id:'f14',cat:'fo',lvl:3,n:'Rouge-noire en série',d:'Triangle de rouges et noire sur son point. Alternez rouge et noire aussi longtemps que possible.',o:'Break de 50 points ou plus.',u:'Points du break',mk:function(){return {b:bRack().concat(bCols('K'),[bCue(560,TC)])};}},
+   /* Line-ups d'après Cuestars Academy */
+   {id:'l01',cat:'lu',lvl:1,n:'Short Line Up',d:'Les couleurs sur leurs points, dix rouges régulièrement alignées. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',mk:function(){return {b:bAvoid(bLine(10,1000,TC,3150,TC)).concat(bCols(),[CUE0])};}},
+   {id:'l02',cat:'lu',lvl:1,n:'Standard Line Up',d:'Les couleurs sur leurs points, quinze rouges régulièrement alignées. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table (maximum 147).',u:'Points',max:147,mk:function(){return {b:bAvoid(bLine(15,1000,TC,3150,TC)).concat(bCols(),[CUE0])};}},
+   {id:'l03',cat:'lu',lvl:1,n:'Reds Line Up',d:'Quinze rouges régulièrement alignées entre les points de la noire et du marron. Dégagez les rouges, blanche placée pour le premier coup seulement.',o:'Dégager les rouges.',u:'Points',mk:function(){var o=[];for(var k=1;k<=15;k++)o.push(bR(737+k*156.75,TC));return {b:bAvoid(o).concat([CUE0])};}},
+   {id:'l04',cat:'lu',lvl:1,n:'Tame Table Challenge',d:'Quinze rouges bien éparpillées, toutes faciles à empocher, sans bloquer les hautes couleurs. Dégagez la table.',o:'Dégager la table.',u:'Points',max:147,mk:function(){return {b:bScat(15,7,1100,2900,200,1580).concat(bCols(),[CUE0])};}},
+   {id:'l05',cat:'lu',lvl:1,n:'Reds One Eleven',d:'Trois lignes de cinq rouges dans la moitié haute de la table. Dégagez les rouges, blanche placée pour le premier coup seulement.',o:'Dégager les rouges.',u:'Points',mk:function(){return {b:bAvoid(bLine(5,1900,TC-250,2580,TC-250).concat(bLine(5,1900,TC,2580,TC),bLine(5,1900,TC+250,2580,TC+250))).concat([CUE0])};}},
+   {id:'l06',cat:'lu',lvl:1,n:'Baulk Line Up',d:'Six rouges sous le marron et neuf entre le marron et la bleue. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bLine(6,430,TC-625,430,TC+625).concat(bLine(9,1260,TC-680,1260,TC+680));return {b:bAvoid(o).concat(bCols(),[bCue(620,TC-380)])};}},
+   {id:'l07',cat:'lu',lvl:1,n:'Reverse Line Up',d:'Une rouge près de la bleue. Dégagez-la, puis alignez et dégagez deux rouges, trois rouges, et ainsi de suite jusqu’à quinze.',o:'Terminer les 15 séries.',u:'Séries terminées',mk:function(){return {b:[bR(1850,TC+60)].concat(bCols(),[CUE0])};}},
+   {id:'l08',cat:'lu',lvl:1,n:'T-Line Up',d:'Quinze rouges en forme de T. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){return {b:bAvoid(tT(3000,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l09',cat:'lu',lvl:2,n:'Xmas Tree',d:'Six rouges en triangle juste sous la rose, neuf autres en sapin en dessous. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=[];for(var k=0;k<5;k++)for(var j=0;j<=k;j++)o.push(bR(2570-k*110,TC+(j-k/2)*95));return {b:o.concat(bCols(),[CUE0])};}},
+   {id:'l10',cat:'lu',lvl:2,n:'Mercedes',d:'Quinze rouges en Y autour de la rose. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=[],k;for(k=1;k<=4;k++){o.push(bR(2730+95*k,TC-95*k));o.push(bR(2730+95*k,TC+95*k));}for(k=1;k<=7;k++)o.push(bR(2730-100*k,TC));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l11',cat:'lu',lvl:2,n:'The V',d:'Quinze rouges en V entre la rose et la noire. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=[bR(2730,TC)],k;for(k=1;k<=7;k++){o.push(bR(2730+60*k,TC-90*k));o.push(bR(2730+60*k,TC+90*k));}return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l12',cat:'lu',lvl:2,n:'Tramline',d:'Quinze rouges réparties en deux lignes parallèles. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){return {b:bAvoid(bLine(8,1300,TC-250,3050,TC-250).concat(bLine(7,1400,TC+250,2950,TC+250))).concat(bCols(),[CUE0])};}},
+   {id:'l13',cat:'lu',lvl:2,n:'The Cross',d:'Quinze rouges disposées en croix. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bLine(9,1800,TC,3000,TC),k;[-3,-2,-1,1,2,3].forEach(function(j){o.push(bR(2400,TC+j*170));});return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l14',cat:'lu',lvl:2,n:'Five-Threes',d:'Cinq lignes de trois rouges. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=[];for(var j=0;j<5;j++)for(var i=-1;i<=1;i++)o.push(bR(1900+j*260,TC+i*220));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l15',cat:'lu',lvl:2,n:'The Box',d:'Quinze rouges formant un cadre. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bPoly([[2000,TC-420],[2000,TC+420],[2900,TC+420],[2900,TC-420],[2000,TC-420]],15);o.pop();o.push(bR(2450,TC));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l16',cat:'lu',lvl:2,n:'The Arrow',d:'Quinze rouges en forme de flèche autour de la rose et de la noire. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bLine(8,1900,TC,3050,TC),k;for(k=1;k<=4;k++){o.push(bR(3050-70*k,TC-85*k));o.push(bR(3050-70*k,TC+85*k));}o.pop();return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l17',cat:'lu',lvl:2,n:'Snake',d:'Quinze rouges en serpent. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=[];for(var i=0;i<15;i++)o.push(bR(1600+i*100,TC+470*Math.sin(i*0.6)));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l18',cat:'lu',lvl:2,n:'Double Cross',d:'Quinze rouges sur deux diagonales qui se croisent. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bLine(8,1900,TC-480,2900,TC+480).concat(bLine(7,1900,TC+480,2900,TC-480));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l19',cat:'lu',lvl:2,n:'The Milkman',d:'Quinze rouges disposées en groupes. Jouez d’abord une rouge de milieu de table avec la blanche placée, puis dégagez la table.',o:'Dégager la table.',u:'Points',max:147,mk:function(){return {b:bScat(15,23,1500,3000,250,1530).concat(bCols(),[bCue(1300,TC-300)])};}},
+   {id:'l20',cat:'lu',lvl:2,n:'Pink-Black Release',d:'Jaune, verte, marron et bleue sur leurs points. Neuf rouges en travers du point de la rose, la rose, la noire et six rouges autour. Dégagez la table.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bLine(9,2677,TC-680,2677,TC+680).concat(bLine(6,3000,TC-250,3000,TC+250));var c=bCols('YGNUK');c.push({c:'P',x:2830,y:TC});return {b:bAvoid(o).concat(c,[CUE0])};}},
+   {id:'l21',cat:'lu',lvl:3,n:'All-Blacks',d:'Quinze rouges autour de la noire : dégagez la table en prenant la noire avec chaque rouge.',o:'Dégager la table avec la noire à chaque rouge.',u:'Points',max:147,mk:function(){var K=SP.K,o=bGrid(3,5,2800,TC-340,130,170);return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l22',cat:'lu',lvl:3,n:'Pinks 132',d:'Quinze rouges en T. Dégagez la table en prenant la rose avec chaque rouge.',o:'Maximum possible : 132.',u:'Points',max:132,mk:function(){return {b:bAvoid(tT(2900,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l23',cat:'lu',lvl:3,n:'T-Max',d:'Quinze rouges en T. Dégagez la table en prenant la noire avec chaque rouge.',o:'Maximum : 147.',u:'Points',max:147,mk:function(){return {b:bAvoid(tT(3050,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l24',cat:'lu',lvl:3,n:'Step Ladder',d:'Quinze rouges en escalier. Dégagez la table sans carambolage ni plant, blanche placée pour le premier coup seulement.',o:'Dégager la table sans carambolage.',u:'Points',max:147,mk:function(){var o=[];for(var i=0;i<15;i++)o.push(bR(1700+Math.floor(i/2)*170,TC-520+i*75));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l25',cat:'lu',lvl:3,n:'Out of Action T',d:'Quinze rouges disposées en T. Dégagez la table en prenant chaque rouge avec la bleue ou une couleur de la zone de départ.',o:'Rouges avec la bleue ou une couleur de départ.',u:'Points',mk:function(){return {b:bAvoid(tT(2500,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l26',cat:'lu',lvl:3,n:'The Hendry',d:'Quinze rouges disposées comme sur le schéma. Dégagez la table en prenant chaque rouge avec la bleue ou une couleur de la zone de départ.',o:'Rouges avec la bleue ou une couleur de départ.',u:'Points',mk:function(){return {b:bScat(15,41,1900,3100,200,1580).concat(bCols(),[CUE0])};}},
+   {id:'l27',cat:'lu',lvl:3,n:'Gentleman’s T',d:'Quinze rouges disposées en T. Dégagez la table en jouant bleue-rouge, rose-rouge, noire-rouge.',o:'Respecter l’ordre bleue, rose, noire.',u:'Points',mk:function(){return {b:bAvoid(tT(2980,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l28',cat:'lu',lvl:3,n:'The Heartbreaker',d:'Quinze rouges disposées comme sur le schéma. Dégagez la table sans aucun carambolage.',o:'Dégager la table sans carambolage.',u:'Points',max:147,mk:function(){var o=bGrid(5,3,2150,TC-250,150,250);return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l29',cat:'lu',lvl:3,n:'No Cushions T',d:'Quinze rouges en T. Dégagez la table sans que la blanche touche une bande.',o:'Aucune bande touchée par la blanche.',u:'Points',mk:function(){return {b:bAvoid(tT(2850,9,6)).concat(bCols(),[CUE0])};}},
+   {id:'l30',cat:'lu',lvl:3,n:'Hawk’s Invention',d:'Quinze rouges disposées comme sur le schéma. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){return {b:bScat(15,77,1700,3150,220,1560).concat(bCols(),[CUE0])};}},
+   {id:'l31',cat:'lu',lvl:3,n:'Tough Table',d:'Quinze rouges disposées de façon difficile. Dégagez la table, blanche placée pour le premier coup seulement.',o:'Dégager la table.',u:'Points',max:147,mk:function(){var o=bScat(9,101,2000,3150,200,1580).concat(bLine(6,3180,TC-350,3180,TC+350));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l32',cat:'lu',lvl:3,n:'Crafty Ken',d:'Quinze rouges disposées comme sur le schéma. Dégagez la table en prenant les rouges avec les couleurs de la zone de départ seulement.',o:'Rouges avec les couleurs de départ seulement.',u:'Points',mk:function(){return {b:bScat(15,5,1300,3100,220,1560).concat(bCols(),[CUE0])};}},
+   {id:'l33',cat:'lu',lvl:3,n:'Wizard’s Stepladder',d:'Quinze rouges en escalier. Dégagez la table sans aucun carambolage, blanche placée pour le premier coup seulement.',o:'Maximum : 147.',u:'Points',max:147,mk:function(){var o=[];for(var i=0;i<15;i++)o.push(bR(1750+i*95,TC-560+i*80));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l34',cat:'lu',lvl:3,n:'Ali’s Top to Bottom Stepladder',d:'Quinze rouges en escalier. Dégagez la table en prenant la rouge du haut puis celle du bas à chaque fois, sans carambolage.',o:'Maximum : 147.',u:'Points',max:147,mk:function(){var o=[];for(var i=0;i<15;i++)o.push(bR(1750+i*95,TC+(i%2?1:-1)*(560-Math.floor(i/2)*70)));return {b:bAvoid(o).concat(bCols(),[CUE0])};}},
+   {id:'l35',cat:'lu',lvl:3,n:'Red-Black 120 Crazy!',d:'La noire sur son point, quinze rouges en travers du point de la rose. Avec la blanche placée pour le premier coup seulement, empochez chaque rouge dans une poche du fond avec une noire.',o:'Maximum possible : 120.',u:'Points',max:120,mk:function(){return {b:bAvoid(bLine(15,2677,TC-740,2677,TC+740)).concat(bCols('K'),[CUE0])};}}
+  ];
+  var TRL={fo:'Fondamentaux',lu:'Line-ups (Cuestars Academy)'},TRLV={1:'Niveau 1 — Débutant',2:'Niveau 2 — Intermédiaire',3:'Niveau 3 — Avancé'};
+  var tr={view:'list',id:''};
+  function trWho(){var a=acMe();return a&&a.uid||'local';}
+  function trData(){if(!S.tr||typeof S.tr!=='object')S.tr={};var w=trWho();return S.tr[w]||(S.tr[w]={});}
+  function trHist(id){var d=trData();return Array.isArray(d[id])?d[id]:[];}
+  function trSt(id){
+    var H=trHist(id),o={n:H.length,ok:0,pf:0,last:H.length?H[H.length-1]:null,best:null};
+    H.forEach(function(q){if(q.r>=1)o.ok++;if(q.r===2)o.pf++;if(q.v!=null&&(o.best==null||q.v>o.best))o.best=q.v;});
+    return o;
+  }
+  function trDrill(id){return TRD.filter(function(q){return q.id===id;})[0];}
+  function trStar(sz){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','trstar');s.style.width=s.style.height=(sz||20)+'px';
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.500l-5.8 3.100 1.100-6.500L2.600 9.500l6.500-.9z'.replace('17.500','17.5').replace('3.100','3.1').replace('1.100','1.1').replace('6.500','6.5'));
+    s.appendChild(p);return s;
+  }
+  function trSvg(spec){
+    var NS='http://www.w3.org/2000/svg',W=TW+2*TP,Hh=TL+2*TP;
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+    function sx(y){return TP+y;}function sy(x){return TP+(TL-x);}
+    var s=el('svg',{viewBox:'0 0 '+W+' '+Hh,class:'trt',role:'img','aria-label':'Table de snooker avec les billes de l’exercice'});
+    el('rect',{x:0,y:0,width:W,height:Hh,rx:150,fill:'#6b3f1c'},s);
+    el('rect',{x:TP-30,y:TP-30,width:TW+60,height:TL+60,rx:40,fill:'#0f5a32'},s);
+    el('rect',{x:TP,y:TP,width:TW,height:TL,fill:'#1b7d49'},s);
+    [[0,0],[0,TW],[TL,0],[TL,TW],[TL/2,0],[TL/2,TW]].forEach(function(p){el('circle',{cx:sx(p[1]),cy:sy(p[0]),r:p[0]===TL/2?62:70,fill:'#050505'},s);});
+    el('line',{x1:sx(0),y1:sy(737),x2:sx(TW),y2:sy(737),stroke:'rgba(255,255,255,.55)','stroke-width':5},s);
+    el('path',{d:'M '+sx(TC-292)+' '+sy(737)+' A 292 292 0 0 0 '+sx(TC+292)+' '+sy(737),fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':5},s);
+    Object.keys(SP).forEach(function(k){el('circle',{cx:sx(SP[k][1]),cy:sy(SP[k][0]),r:9,fill:'rgba(255,255,255,.5)'},s);});
+    if(spec.zone){el('circle',{cx:sx(spec.zone.y),cy:sy(spec.zone.x),r:spec.zone.r,fill:'rgba(255,200,61,.18)',stroke:'#ffc83d','stroke-width':9,'stroke-dasharray':'28 18'},s);}
+    (spec.ln||[]).forEach(function(l){el('line',{x1:sx(l[1]),y1:sy(l[0]),x2:sx(l[3]),y2:sy(l[2]),stroke:'rgba(255,255,255,.75)','stroke-width':7,'stroke-dasharray':'26 20','stroke-linecap':'round'},s);});
+    spec.b.forEach(function(b){
+      var r=33,g=el('g',{},s);
+      el('circle',{cx:sx(b.y)+5,cy:sy(b.x)+7,r:r,fill:'rgba(0,0,0,.35)'},g);
+      el('circle',{cx:sx(b.y),cy:sy(b.x),r:r,fill:BC[b.c],stroke:b.c==='W'?'#222':'rgba(0,0,0,.45)','stroke-width':b.c==='W'?5:3},g);
+      el('circle',{cx:sx(b.y)-10,cy:sy(b.x)-11,r:9,fill:'rgba(255,255,255,.55)'},g);
+    });
+    return s;
+  }
+  function trOpen(){tr.view='list';tr.id='';trRender();}
+  function trCont(){
+    var o=null;
+    ['fo','lu'].forEach(function(c){[1,2,3].forEach(function(l){TRD.forEach(function(q){if(!o&&q.cat===c&&q.lvl===l&&trSt(q.id).ok===0)o=q;});});});
+    return o;
+  }
+  function trRender(){
+    var body=$('#trBody');if(!body)return;
+    var sc=body.scrollTop;body.textContent='';
+    $('#trBack').hidden=false;
+    if(tr.view==='drill'){trRenderDrill(body);return;}
+    $('#trT').textContent='Entraînement';
+    var tot=TRD.length,ok=0,pf=0,sess=0;
+    TRD.forEach(function(q){var s=trSt(q.id);if(s.ok)ok++;if(s.pf)pf++;sess+=s.n;});
+    var sum=h('div','trsum');
+    [['Validés',ok+' / '+tot],['Parfaits',String(pf)],['Séances',String(sess)]].forEach(function(q,i){var d=h('div');d.appendChild(h('b','',q[1]));d.appendChild(h('span','',q[0]));if(i===1)d.firstChild.prepend(trStar(18));sum.appendChild(d);});
+    body.appendChild(sum);
+    var nx=trCont();
+    if(nx){var nb=h('button','btn primary socbtn','Continuer : '+nx.n);nb.type='button';nb.dataset.drill=nx.id;body.appendChild(nb);}
+    else body.appendChild(h('p','note','Bravo : tous les exercices sont validés. Visez maintenant les étoiles dorées !'));
+    body.appendChild(h('p','note','Vous jugez vous-même : refaites un exercice tant que vous n’êtes pas satisfait, et marquez-le « Parfait » (étoile dorée) s’il est réalisé sans faute.'));
+    ['fo','lu'].forEach(function(c){
+      body.appendChild(h('h3','trh',TRL[c]));
+      [1,2,3].forEach(function(l){
+        var dr=TRD.filter(function(q){return q.cat===c&&q.lvl===l;});if(!dr.length)return;
+        var v=0,p=0;dr.forEach(function(q){var s=trSt(q.id);if(s.ok)v++;if(s.pf)p++;});
+        var hd=h('div','trlv');hd.appendChild(h('b','',TRLV[l]));
+        var pr=h('span','trpr',v+' / '+dr.length+' validés');if(p===dr.length)pr.prepend(trStar(14));hd.appendChild(pr);
+        body.appendChild(hd);
+        var bar=h('div','trbar'),fi=h('i');fi.style.width=Math.round(v/dr.length*100)+'%';bar.appendChild(fi);body.appendChild(bar);
+        var l1=h('div','fl');
+        dr.forEach(function(q){
+          var s=trSt(q.id),b=h('button','trrow'+(nx&&nx.id===q.id?' nx':''));b.type='button';b.dataset.drill=q.id;
+          var tm=h('span','tm');tm.appendChild(h('b','',q.n));tm.appendChild(h('small','',s.n?(s.n+' essai'+(s.n>1?'s':'')+(s.best!=null?' · record '+s.best:'')):q.o));b.appendChild(tm);
+          var st=h('span','trst');
+          if(s.pf){st.appendChild(trStar(22));if(s.pf>1)st.appendChild(h('small','','×'+s.pf));}
+          else if(s.ok)st.appendChild(h('span','trok','✓'));
+          else if(s.n)st.appendChild(h('span','trre','↻'));
+          b.appendChild(st);l1.appendChild(b);
+        });
+        body.appendChild(l1);
+      });
+    });
+    body.appendChild(h('p','note trcr','Line-ups : exercices d’après Cuestars Academy (cuestarsacademy.co.uk/line-up-routines). '+NOTE_LU));
+    body.scrollTop=sc;
+  }
+  function trRenderDrill(body){
+    var q=trDrill(tr.id);if(!q){tr.view='list';trRender();return;}
+    $('#trT').textContent=q.n;
+    var spec=q.mk();
+    var wrap=h('div','trtw');wrap.appendChild(trSvg(spec));body.appendChild(wrap);
+    body.appendChild(h('p','trd',q.d));
+    var ob=h('p','tro');ob.appendChild(h('b','','Objectif : '));ob.appendChild(document.createTextNode(q.o));body.appendChild(ob);
+    var leg=[];spec.b.forEach(function(b){if(leg.indexOf(b.c)<0)leg.push(b.c);});
+    body.appendChild(h('p','note',(q.cat==='lu'?NOTE_LU+' ':'')+'Table vue du dessus, côté zone de départ en bas. '+(spec.zone?'Cercle doré : zone d’arrivée de la blanche. ':'')+(spec.ln?'Traits pointillés : trajectoires conseillées.':'')));
+    var inp=h('label','trin');inp.appendChild(h('span','',q.u+' (facultatif)'));
+    var ip=h('input');ip.type='number';ip.inputMode='numeric';ip.id='trVal';ip.min='0';if(q.max)ip.max=String(q.max);ip.placeholder='—';inp.appendChild(ip);body.appendChild(inp);
+    var act=h('div','tract');
+    [[0,'À refaire','↻'],[1,'Réussi','✓'],[2,'Parfait','★']].forEach(function(a){
+      var b=h('button','btn trb'+a[0]);b.type='button';b.dataset.res=String(a[0]);
+      if(a[0]===2)b.appendChild(trStar(20));else b.appendChild(h('span','',a[2]));
+      b.appendChild(document.createTextNode(' '+a[1]));act.appendChild(b);
+    });
+    body.appendChild(act);
+    var st=trSt(q.id),H=trHist(q.id);
+    body.appendChild(h('h3','trh','Historique'));
+    if(!H.length)body.appendChild(h('p','note','Aucune séance pour l’instant.'));
+    else{
+      body.appendChild(h('p','note',st.n+' essai'+(st.n>1?'s':'')+' · '+st.ok+' réussi'+(st.ok>1?'s':'')+' · '+st.pf+' parfait'+(st.pf>1?'s':'')+(st.best!=null?' · record '+st.best:'')));
+      var l=h('div','trh2');
+      H.slice(-8).reverse().forEach(function(x){
+        var r=h('div','trhr');var ic=h('span','trhi');if(x.r===2)ic.appendChild(trStar(18));else ic.textContent=x.r===1?'✓':'↻';r.appendChild(ic);
+        r.appendChild(h('span','',(x.r===2?'Parfait':x.r===1?'Réussi':'À refaire')+(x.v!=null?' · '+x.v:'')));
+        r.appendChild(h('small','',new Date(x.t).toLocaleDateString('fr-CH',{day:'numeric',month:'short',year:'numeric'})));l.appendChild(r);
+      });
+      body.appendChild(l);
+      var rs=h('button','btn dng','Effacer l’historique de cet exercice');rs.type='button';rs.id='trReset';body.appendChild(rs);
+    }
+  }
+  function trRec(r){
+    var q=trDrill(tr.id);if(!q)return;
+    var ip=$('#trVal'),v=ip&&ip.value!==''?Math.max(0,Math.min(q.max||9999,Math.round(+ip.value))):null;
+    var H=trData();if(!Array.isArray(H[q.id]))H[q.id]=[];
+    H[q.id].push({t:Date.now(),r:r,v:(v!=null&&!isNaN(v))?v:null});
+    if(H[q.id].length>200)H[q.id]=H[q.id].slice(-200);
+    save();trRender();
+    $('#trBody').scrollTop=0;
+    toast(r===2?'Parfait ! Étoile dorée ajoutée.':r===1?'Exercice validé.':'À refaire : vous y arriverez !');
+  }
+  $('#trBack').addEventListener('click',function(){if(tr.view==='drill'){tr.view='list';tr.id='';trRender();}else goTo('menu');});
+  $('#trBody').addEventListener('click',function(e){
+    var t=e.target,d=t.closest('[data-drill]');
+    if(d){tr.view='drill';tr.id=d.dataset.drill;trRender();$('#trBody').scrollTop=0;return;}
+    var r=t.closest('[data-res]');if(r){trRec(+r.dataset.res);return;}
+    var rs=t.closest('#trReset');if(rs){twoTap(rs,'Confirmer l’effacement',function(){delete trData()[tr.id];save();trRender();});}
+  });
   function goTo(name){
     if(name==='tv'){goToNow(name);return;}
     leaveThen(function(){goToNow(name);},name==='menu'?'back':'fwd');
@@ -4238,6 +4503,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     else if(name==='acct'){acRender();openSheet('#sh-acct');if(acMe())acRefresh().then(acRender).catch(function(e){acSay(auErr(e.message),true);});}
     else if(name==='adm'){if(!acAdmin()){goTo('acct');return;}admRender();openSheet('#sh-adm');admLoad();}
     else if(name==='guide'){guideOpen();openSheet('#sh-guide');}
+    else if(name==='train'){trOpen();openSheet('#sh-tr');}
     else if(name==='msg'){if(!socOk()){goTo('acct');return;}msgOpen();openSheet('#sh-msg');}
     else if(name==='tv')openTV();
     else if(name==='leave'){
