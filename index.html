@@ -696,6 +696,50 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 #psBody>h3{display:flex;align-items:center;gap:10px;margin-top:6px}
 #psBody>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bz-line),transparent)}
 .sum b{font-size:30px}.sum>div{padding:9px 11px 8px}
+.vcard{gap:12px}
+.vbar{display:flex;height:22px;border-radius:12px;overflow:hidden;background:var(--bz-line);gap:2px}
+.vbar.thin{height:12px}
+.vbar i{display:block;min-width:4px;transition:flex .6s}
+.vbar .bw{background:var(--win)}.vbar .bd{background:#8a98a0}.vbar .bl{background:var(--loss)}
+.vbar .bf,.vbar .bj{background:var(--amber)}.vbar .bg{background:#5c6d66}.vbar .bf2{background:var(--loss)}
+.vbar i.clk,.vcol.clk,.vl.clk,.vbr.clk{cursor:pointer}
+.vbar i.sel{outline:2px solid #fff;outline-offset:-2px}
+.vleg{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.vl{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px 8px 12px;border-radius:12px;background:var(--bz-2);border:1px solid var(--bz-line);border-left:4px solid var(--ink-dim)}
+.vl.v1{border-left-color:var(--win)}.vl.v2{border-left-color:#8a98a0}.vl.v3{border-left-color:var(--loss)}.vl.v0{border-left-color:#6fa8ff}
+.vl b{font-family:var(--f-display);font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.vl small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.vl.clk.sel,.vcol.clk.sel,.vbr.clk.sel{outline:2px solid var(--amber)}
+.vl.clk::after{content:none}
+.vfr{display:flex;align-items:baseline;justify-content:space-between}
+.vfl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.vfr b{font-family:var(--f-display);font-size:30px;font-variant-numeric:tabular-nums}
+.vtop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.vbig{display:flex;flex-direction:column}
+.vbig span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.vbig b{font-family:var(--f-display);font-size:52px;line-height:1.05;color:var(--amber);font-variant-numeric:tabular-nums}
+.vbig small{color:var(--ink-dim);font-size:13px}
+.pring.sm{width:84px;height:84px}.pring.sm b{font-size:23px}
+.vleg2{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-dim)}
+.vleg2 span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--amber)}
+.vleg2 .f::before{background:var(--loss)}
+.vsub{margin-top:2px}
+.vhist{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:150px;padding:0 2px}
+.vcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;border-radius:10px;padding:4px 0}
+.vcol .vn{font-family:var(--f-display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.vcol .vb{display:block;width:100%;height:calc(var(--h)*1% - 34px);min-height:3px;max-height:96px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#f4c64c,#c8942a);transform-origin:bottom;animation:barUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*70ms)}
+.vcol:nth-child(n+4) .vb{background:linear-gradient(180deg,#6be09a,#2f9a5d)}
+.vcol .vx{font-size:12px;letter-spacing:.08em;color:var(--ink-dim);font-weight:700}
+@keyframes barUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.vrec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vbr{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--win) 18%,var(--bz-2)),var(--bz-2));border:1px solid var(--bz-line)}
+.vbr span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.vbr b{font-family:var(--f-display);font-size:56px;line-height:1;color:var(--win)}
+.vbr small{font-size:12px;color:var(--ink-dim)}
+.vrs{display:flex;flex-direction:column;gap:6px}
+.vr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bz-2);border:1px solid var(--bz-line)}
+.vr span{font-size:12px;color:var(--ink-dim)}.vr b{font-family:var(--f-display);font-size:20px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.vcol .vb{animation:none}}
 .pbar{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.fwrap{display:flex;flex-direction:column}.pbar .seg{font-size:16px;padding:6px 4px;letter-spacing:.02em}.pnav{display:flex;align-items:center;gap:10px}.pnav .btn{min-width:48px;min-height:48px;font-size:24px;padding:0}.pnav .btn:disabled{opacity:.3}.plb{flex:1;text-align:center;display:flex;flex-direction:column}.plb b{font-family:var(--f-display);font-size:26px;letter-spacing:.04em;color:var(--amber)}.plb small{color:var(--ink-dim);font-size:13px}.prng{display:flex;gap:10px;flex-wrap:wrap}.prng label{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-weight:600}.prng input{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--chalk);padding:0 10px;font:inherit}.pchips .seg{min-height:36px;font-size:15px;padding:2px 12px}.pall{margin:0}
 .fdet{border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1);padding:0 12px}
 .fdet>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none}
@@ -7713,9 +7757,53 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     }
     function grp(title,tiles){var g=h('div','sgrp');g.appendChild(h('h3','',title));var kv=h('div','kv');tiles.forEach(function(t){kv.appendChild(t);});g.appendChild(kv);body.appendChild(g);}
     var bm=Math.max(tot.b10,1);
-    grp('Résultats',[tile('Rencontres',s.n,'all','acc'),tile('Victoires',s.w,'w','acw'),tile('Défaites',s.l,'l','acl'),tile('Frames',s.fw+' – '+s.fl,null,'acb')]);
-    grp('Jeu',[tile('Points',tot.pts,null,'acb'),tile('Billes empochées',tot.pot,null,'acc'),tile('Fautes',tot.fouls,'fouls','acl'),tile('Points reçus sur fautes',tot.foulPts,null,'acw')]);
-    grp('Breaks',[tile('Breaks 10+',tot.b10,'b10','acb',tot.b10/bm*100),tile('Breaks 20+',tot.b20,'b20','acb',tot.b10?tot.b20/bm*100:0),tile('Breaks 30+',tot.b30,'b30','acb',tot.b10?tot.b30/bm*100:0),tile('Meilleur break',tot.best,'best','acw',tot.best/147*100),tile('Plus longue série (billes)',tot.bestN,null,'acc',tot.bestN/15*100),tile('Billes par break',tot.avgN.toFixed(1).replace('.',','),null,'acc'),tile('Points par break',tot.avgP.toFixed(1).replace('.',','),null,'acb'),tile('Conversion 10+ → 20+',tot.b10?Math.round(tot.b20/tot.b10*100)+' %':'–',null,'acb')]);
+    function flt(el,key,label){el.className+=' clk'+(pv.flt&&pv.flt.k===key?' sel':'');el.dataset.flt=key;el.dataset.fl=label;el.setAttribute('role','button');el.tabIndex=0;return el;}
+    function card(title){var g=h('div','sgrp vcard');g.appendChild(h('h3','',title));body.appendChild(g);return g;}
+    function fmtC(n){return String(n).replace('.',',');}
+    var nfr=s.fw+s.fl,nfd=tot.nfr||0;
+    /* --- Résultats : barre victoires / nuls / défaites + barre des frames --- */
+    var g1=card('Résultats');
+    var vb=h('div','vbar');
+    [['bw',s.w,'w','Victoires'],['bd',s.d,'',''],['bl',s.l,'l','Défaites']].forEach(function(q){if(q[1]>0){var sg=h('i',q[0]);sg.style.flex=String(q[1]);if(q[2])flt(sg,q[2],q[3]);vb.appendChild(sg);}});
+    g1.appendChild(vb);
+    var lg=h('div','vleg');
+    [['v1','Victoires',s.w,'w'],['v2','Nuls',s.d,''],['v3','Défaites',s.l,'l'],['v0','Rencontres',s.n,'all']].forEach(function(q){
+      if(q[1]==='Nuls'&&!s.d)return;
+      var e=h('span','vl '+q[0]);e.appendChild(h('b','',String(q[2])));e.appendChild(h('small','',q[1]));if(q[3])flt(e,q[3],q[1]);lg.appendChild(e);});
+    g1.appendChild(lg);
+    var fb=h('div','vfr');fb.appendChild(h('span','vfl','Frames'));
+    var fw=h('b','',s.fw+' – '+s.fl);fb.appendChild(fw);g1.appendChild(fb);
+    var fbar=h('div','vbar thin');var fa=h('i','bf');fa.style.flex=String(Math.max(s.fw,0.0001));var fz=h('i','bg');fz.style.flex=String(Math.max(s.fl,0.0001));fbar.appendChild(fa);fbar.appendChild(fz);g1.appendChild(fbar);
+    /* --- Jeu : origine des points, jauge poches, fautes --- */
+    var g2=card('Jeu');
+    var top=h('div','vtop');
+    var big=h('div','vbig');big.appendChild(h('span','','Points marqués'));var bb2=h('b','',String(tot.pts));bb2.dataset.cu=String(tot.pts);big.appendChild(bb2);
+    big.appendChild(h('small','',nfr?fmtC(fmt1(tot.pts/nfr))+' par frame':''));top.appendChild(big);
+    var pk=tot.pc+tot.pm;
+    if(S.pocket!==false&&pk>0){var pr=Math.round(tot.pc/pk*100),rg=h('div','pring sm');rg.style.setProperty('--p',String(pr));var rb2=h('b','',pr+'%');rb2.dataset.cu=String(pr);rb2.dataset.suf='%';rg.appendChild(rb2);rg.appendChild(h('small','','réussite'));top.appendChild(rg);}
+    g2.appendChild(top);
+    var pj=Math.max(0,tot.pts-tot.foulPts),sb2=h('div','vbar thin');
+    var sa=h('i','bj');sa.style.flex=String(Math.max(pj,0.0001));var sf=h('i','bf2');sf.style.flex=String(Math.max(tot.foulPts,0.0001));sb2.appendChild(sa);sb2.appendChild(sf);g2.appendChild(sb2);
+    var sl=h('div','vleg2');sl.appendChild(h('span','j',pj+' au jeu'));sl.appendChild(h('span','f',tot.foulPts+' reçus sur fautes'));g2.appendChild(sl);
+    var kv2=h('div','kv');
+    kv2.appendChild(tile('Billes empochées',tot.pot,null,'acc'));
+    var tf=tile('Fautes',tot.fouls,'fouls','acl');if(nfr)tf.appendChild(h('small','vsub',fmtC(fmt1(tot.fouls/nfr))+' par frame'));kv2.appendChild(tf);
+    g2.appendChild(kv2);
+    /* --- Breaks : histogramme + record --- */
+    var g3=card('Breaks');
+    var bh=h('div','vhist'),b40=tot.br.filter(function(b){return b.p>=40;}).length,b50=tot.br.filter(function(b){return b.p>=50;}).length;
+    var cols=[['10+',tot.b10,'b10'],['20+',tot.b20,'b20'],['30+',tot.b30,'b30'],['40+',b40,''],['50+',b50,'']],cmax=Math.max(1,tot.b10);
+    cols.forEach(function(c,k){var col=h('div','vcol');col.style.setProperty('--k',String(k));
+      col.appendChild(h('span','vn',String(c[1])));
+      var br0=h('i','vb');br0.style.setProperty('--h',String(Math.max(c[1]?6:2,Math.round(c[1]/cmax*100))));col.appendChild(br0);
+      col.appendChild(h('span','vx',c[0]));if(c[2])flt(col,c[2],'Breaks '+c[0]);bh.appendChild(col);});
+    g3.appendChild(bh);
+    var rec=h('div','vrec');
+    var rbx=h('div','vbr');rbx.appendChild(h('span','','Meilleur break'));var bbn=h('b','',String(tot.best));bbn.dataset.cu=String(tot.best);rbx.appendChild(bbn);
+    var rm=h('i','mbar');rm.style.setProperty('--w',String(Math.max(0,Math.min(100,Math.round(tot.best/147*100)))));rbx.appendChild(rm);rbx.appendChild(h('small','','sur 147 possibles'));flt(rbx,'best','Meilleur break');rec.appendChild(rbx);
+    var rs=h('div','vrs');
+    [['Série de billes',tot.bestN+' bille'+(tot.bestN>1?'s':'')],['Billes / break',fmtC(tot.avgN.toFixed(1))],['Points / break',fmtC(tot.avgP.toFixed(1))],['Conversion 10+ → 20+',tot.b10?Math.round(tot.b20/tot.b10*100)+' %':'–']].forEach(function(q){var e=h('div','vr');e.appendChild(h('span','',q[0]));e.appendChild(h('b','',q[1]));rs.appendChild(e);});
+    rec.appendChild(rs);g3.appendChild(rec);
     var xs=xStat(s.ms,name);
     grp('Frames',[tile('Frames gagnées',xs.fr?Math.round(xs.fw/xs.fr*100)+' %':'–',null,'acw',xs.fr?xs.fw/xs.fr*100:undefined),tile('Écart moyen / frame',xs.fr?((xs.gap>0?'+':'')+fmt1(xs.gap/xs.fr)):'–',null,'acc'),tile('Rattrapages (mené de 30+)',xs.cb,null,'acb'),tile('Fautes / frame',xs.fr?fmt1(tot.fouls/xs.fr):'–',null,'acl')]);
     renderEvo(body,name,s.ms);
