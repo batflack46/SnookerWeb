@@ -680,6 +680,22 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .fsegs{display:flex;gap:6px;flex-wrap:wrap}
 .ptabs{padding:4px;border-radius:14px;background:var(--bz-1);border:1px solid var(--bz-line)}
 .ptabs .seg{flex:1}
+.ptabs .seg{font-size:19px;min-height:48px}
+.fwrap{background:var(--bz-1);border:1px solid var(--bz-line);border-radius:18px;padding:12px 12px 4px;gap:10px}
+.fwrap .pbar{margin:0}
+.pbar::before{content:"Période";display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.pbar .ptabs{padding:3px;border-radius:12px;background:var(--bz-0,#0a1a12);border:1px solid var(--bz-line);gap:3px;flex-wrap:nowrap}
+.pbar .seg{min-height:40px;font-size:14px!important;padding:4px 2px;letter-spacing:0;white-space:nowrap;border-width:1px;border-radius:9px;flex:1}
+.pbar .seg:last-child{flex:1.5}
+.pbar .ptabs .seg.sel{background:var(--amber)!important;color:#1b1405!important;border-color:var(--amber)!important}
+.fwrap .fdet{border:0;border-top:1px solid var(--bz-line);border-radius:0;background:none;padding:0}
+.fwrap .fdet>summary{min-height:44px}
+.fwrap .fdet>summary b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.sgrp{background:var(--bz-1);border:1px solid var(--bz-line);border-radius:18px;padding:14px 12px 12px}
+.sgrp>h3,#psBody>h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0}
+#psBody>h3{display:flex;align-items:center;gap:10px;margin-top:6px}
+#psBody>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bz-line),transparent)}
+.sum b{font-size:30px}.sum>div{padding:9px 11px 8px}
 .pbar{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.fwrap{display:flex;flex-direction:column}.pbar .seg{font-size:16px;padding:6px 4px;letter-spacing:.02em}.pnav{display:flex;align-items:center;gap:10px}.pnav .btn{min-width:48px;min-height:48px;font-size:24px;padding:0}.pnav .btn:disabled{opacity:.3}.plb{flex:1;text-align:center;display:flex;flex-direction:column}.plb b{font-family:var(--f-display);font-size:26px;letter-spacing:.04em;color:var(--amber)}.plb small{color:var(--ink-dim);font-size:13px}.prng{display:flex;gap:10px;flex-wrap:wrap}.prng label{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-weight:600}.prng input{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--chalk);padding:0 10px;font:inherit}.pchips .seg{min-height:36px;font-size:15px;padding:2px 12px}.pall{margin:0}
 .fdet{border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1);padding:0 12px}
 .fdet>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none}
@@ -7587,7 +7603,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(pv.h2h){renderH2H(body);return;}
     if(pv.name===null){
       $('#psT').textContent='Statistiques';
-      var rows=knownNames().map(function(n){return {n:n,s:playerSummary(n)};});
+      var sumEl=null,rows=knownNames().map(function(n){return {n:n,s:playerSummary(n)};});
       rows.sort(function(x,y){return y.s.n-x.s.n||x.n.localeCompare(y.n);});
       if(rows.some(function(r){return r.s.n>0;})){
         var tt=statTotals(),sum=h('div','sum');
@@ -7596,13 +7612,14 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
           var bb=h('b','',''+q[1]);bb.dataset.cu=String(q[1]);d.appendChild(bb);
           d.appendChild(h('span','',q[0]));d.appendChild(h('small','',q[2]));sum.appendChild(d);
         });
-        body.appendChild(sum);
+        sumEl=sum;
       }
       var q1=sfGet();
       var tabs=h('div','fsegs ptabs');
       [['pl','Joueurs'],['rk','Classement'],['cl','Club']].forEach(function(t){var b=h('button','seg'+(q1.tab===t[0]?' sel':''),t[1]);b.type='button';b.dataset.tab=t[0];tabs.appendChild(b);});
       body.appendChild(tabs);
       body.appendChild(filterBar(null));
+      if(sumEl&&q1.tab==='pl')body.appendChild(sumEl);
       if(q1.tab==='rk'){renderRank(body);return;}
       if(q1.tab==='cl'){renderClub(body);return;}
       if(rows.length>=2){var hb0=h('button','btn primary','Face-à-face entre deux joueurs');hb0.type='button';hb0.dataset.h2h='';body.appendChild(hb0);}
