@@ -722,6 +722,26 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .evb{fill:var(--chalk);opacity:.85;transform-box:fill-box;transform-origin:bottom;animation:barUp .7s cubic-bezier(.2,.8,.2,1) both}
 .evb.rec{fill:var(--amber);opacity:1}
 @keyframes barUp{from{transform:scaleY(0)}}
+.rkcard{padding:12px;gap:10px;margin-bottom:0}
+.rklb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.rkg .seg{font-size:14px!important;min-height:40px;padding:4px 2px;border-width:1px;border-radius:9px;flex:1;white-space:nowrap}
+.rkg .seg.sel{background:var(--amber)!important;color:#1b1405!important;border-color:var(--amber)!important}
+.rkchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px 2px;scroll-snap-type:x proximity}.rkchips::-webkit-scrollbar{display:none}
+.rkc{flex:none;white-space:nowrap;scroll-snap-align:start;min-height:42px;border-radius:12px;border:1px solid var(--bz-line);background:var(--bz-2);color:var(--ink);font-weight:600;font-size:15px;padding:4px 8px}
+.rkc.sel{border-color:var(--amber);background:var(--bz-line);color:var(--amber)}
+.rktit{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.rktit b{font-family:var(--f-display);font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.rktit small{color:var(--ink-dim);font-size:13px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;background:linear-gradient(180deg,var(--bz-1),transparent);border:1px solid var(--bz-line);border-radius:18px;padding:16px 10px 0;overflow:hidden}
+.pod.two{grid-template-columns:1fr 1fr}.pcol{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:inherit;min-width:0;padding:0}
+.pcol b{font-family:var(--f-display);font-size:17px;letter-spacing:.04em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.pcol .pvl{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--amber);line-height:1}
+.pcol small{color:var(--ink-dim);font-size:11px;margin-bottom:6px}
+.pst{width:100%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:800;font-size:34px;color:#1b1405;border-radius:12px 12px 0 0}
+.p1 .pst{height:78px;background:linear-gradient(#f6cd55,#c8942a)}
+.p2 .pst{height:58px;background:linear-gradient(#dfe5ea,#9aa4ac)}
+.p3 .pst{height:42px;background:linear-gradient(#e0a26b,#a5693a)}
+.p1 .pav{border-color:#f6cd55}
 .rkseg{padding-bottom:2px}
 .rk{display:flex;flex-direction:column;gap:8px}
 .rkrow{display:grid;grid-template-columns:34px 44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border-radius:16px;border:1px solid var(--bz-line);background:linear-gradient(160deg,var(--bz-2),var(--bz-1));color:var(--ink);padding:10px 14px 10px 10px;animation:popIn .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--j,0)*45ms)}
@@ -7539,19 +7559,41 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   }
   function renderRank(body){
     var q=sfGet(),rows=rankData(),key=RK_L[q.rk]?q.rk:'win';
-    var tb=h('div','fsegs rkseg');
-    Object.keys(RK_L).forEach(function(k){var b=h('button','seg'+(key===k?' sel':''),RK_L[k]);b.type='button';b.dataset.rk=k;tb.appendChild(b);});
+    var RG=[['Général',['win','pct','fpct','dom']],['Breaks',['best','ser','bpb','conv']],['Points et fautes',['ppf','fgot','fpf','cb']]],gi=0;
+    RG.forEach(function(g,i){if(g[1].indexOf(key)>=0)gi=i;});
+    var tb=h('div','fwrap rkcard');
+    tb.appendChild(h('div','rklb','Classer par'));
+    var gs=h('div','fsegs ptabs rkg');
+    RG.forEach(function(g,i){var b=h('button','seg'+(i===gi?' sel':''),g[0]);b.type='button';b.dataset.rkg=g[1][0];gs.appendChild(b);});
+    tb.appendChild(gs);
+    var cr=h('div','rkchips');
+    RG[gi][1].forEach(function(k){var b=h('button','rkc'+(key===k?' sel':''),RK_L[k]);b.type='button';b.dataset.rk=k;cr.appendChild(b);});
+    tb.appendChild(cr);
     body.appendChild(tb);
     var val=RK_V[key],asc=key==='fpf';
     var elig=rows.filter(function(r){return val(r)!==null&&(key==='pct'?r.m>=2:true);});
     elig.sort(function(a,b){return (asc?val(a)-val(b):val(b)-val(a))||b.m-a.m||a.n.localeCompare(b.n);});
     var inel=rows.filter(function(r){return elig.indexOf(r)<0;});
     if(!rows.length){body.appendChild(h('p','note','Aucune rencontre pour ces filtres.'));return;}
+    var ex={win:'Nombre de rencontres gagnées.',pct:'Part de rencontres gagnées (au moins 2 rencontres).',best:'Meilleur break de toutes les rencontres filtrées.',ser:'Plus longue série de billes empochées en un seul break (toutes rencontres filtrées).',bpb:'Moyenne de billes empochées par break démarré, c’est-à-dire par passage à la table avec au moins une bille empochée (au moins 3 breaks).',fpct:'Part des frames terminées qui sont gagnées (au moins 5 frames). Moins sensible au format des rencontres que le % de victoires.',conv:'Parmi les breaks de 10 points ou plus, part de ceux qui atteignent 20 points ou plus (au moins 3 breaks de 10+).',dom:'Écart moyen de points par frame terminée (vos points moins ceux de l’adversaire), au moins 3 frames. Positif = vous dominez.',fgot:'Total des points reçus grâce aux fautes de l’adversaire.',fpf:'Fautes par frame terminée, au moins 3 frames : le moins de fautes est en tête.',cb:'Frames gagnées après avoir été mené d’au moins 30 points. Compté seulement pour les frames où l’évolution du score a été enregistrée.',ppf:'Moyenne de points marqués par frame terminée.'};
+    var ti=h('div','rktit');ti.appendChild(h('b','',RK_L[key]));ti.appendChild(h('small','',ex[key]||''));body.appendChild(ti);
     var mx=Math.max.apply(null,elig.map(val).concat([1])),list=h('div','rk');
     var suf=RK_SUF[key]||'',mn=Math.max(0.01,Math.min.apply(null,elig.map(val).concat([1e9])));
+    var pdn=elig.length>=2?Math.min(3,elig.length):0;
+    if(pdn){
+      var pd=h('div','pod'+(pdn===2?' two':'')),ord=pdn===3?[1,0,2]:[1,0];
+      ord.forEach(function(k){var rr=elig[k],c=h('button','pcol p'+(k+1));c.type='button';c.dataset.pl=rr.n;
+        c.appendChild(avatarEl(rr.n,k===0?74:58));
+        var nb0=h('b','',rr.n);c.appendChild(nb0);
+        c.appendChild(h('span','pvl',(key==='dom'&&val(rr)>0?'+':'')+String(val(rr)).replace('.',',')+suf));
+        c.appendChild(h('small','',plural(rr.m,'rencontre','rencontres')));
+        c.appendChild(h('div','pst',String(k+1)));pd.appendChild(c);});
+      body.appendChild(pd);
+    }
     elig.forEach(function(r,k){
+      if(k<pdn)return;
       var row=h('button','rkrow'+(k<3?' top'+(k+1):''));row.type='button';row.dataset.pl=r.n;row.style.setProperty('--j',String(k));
-      row.appendChild(h('span','rkp',k===0?'🥇':k===1?'🥈':k===2?'🥉':String(k+1)));
+      row.appendChild(h('span','rkp',String(k+1)));
       row.appendChild(avatarEl(r.n,44));
       var mid=h('span','rkm');
       var nb=h('b','',r.n);var vc=vchk(r.n);if(vc)nb.appendChild(vc);mid.appendChild(nb);
@@ -7563,8 +7605,6 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     });
     body.appendChild(list);
     if(inel.length)body.appendChild(h('p','note','Pas assez de données pour ce critère : '+inel.map(function(r){return r.n;}).join(', ')+'.'));
-    var ex={win:'Nombre de rencontres gagnées.',pct:'Part de rencontres gagnées (au moins 2 rencontres).',best:'Meilleur break de toutes les rencontres filtrées.',ser:'Plus longue série de billes empochées en un seul break (toutes rencontres filtrées).',bpb:'Moyenne de billes empochées par break démarré, c’est-à-dire par passage à la table avec au moins une bille empochée (au moins 3 breaks).',fpct:'Part des frames terminées qui sont gagnées (au moins 5 frames). Moins sensible au format des rencontres que le % de victoires.',conv:'Parmi les breaks de 10 points ou plus, part de ceux qui atteignent 20 points ou plus (au moins 3 breaks de 10+).',dom:'Écart moyen de points par frame terminée (vos points moins ceux de l’adversaire), au moins 3 frames. Positif = vous dominez.',fgot:'Total des points reçus grâce aux fautes de l’adversaire.',fpf:'Fautes par frame terminée, au moins 3 frames : le moins de fautes est en tête.',cb:'Frames gagnées après avoir été mené d’au moins 30 points. Compté seulement pour les frames où l’évolution du score a été enregistrée.',ppf:'Moyenne de points marqués par frame terminée.'};
-    body.appendChild(h('p','note',ex[key]));
   }
   /* compteurs animés : les chiffres montent jusqu'à leur valeur à l'ouverture d'une vue */
   function psCount(root){
@@ -8175,6 +8215,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if((sb=t.closest('[data-sft]'))){q9.type=sb.dataset.sft;save();pv.open={};renderPStats();return;}
     if(t.closest('[data-sfr]')){q9.per='sea';q9.yr=0;q9.type='all';q9.opp='all';save();pv.open={};renderPStats();return;}
     if((sb=t.closest('[data-tab]'))){q9.tab=sb.dataset.tab;save();renderPStats();return;}
+    if((sb=t.closest('[data-rkg]'))){q9.rk=sb.dataset.rkg;save();renderPStats();return;}
     if((sb=t.closest('[data-rk]'))){q9.rk=sb.dataset.rk;save();renderPStats();return;}
     var scb=t.closest('[data-soc]');
     if(scb){socOpen(scb.dataset.soc);return;}
