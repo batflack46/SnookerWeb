@@ -740,6 +740,7 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 .vr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bz-2);border:1px solid var(--bz-line)}
 .vr span{font-size:12px;color:var(--ink-dim)}.vr b{font-family:var(--f-display);font-size:20px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.vcol .vb{animation:none}}
+.updb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1)}.updb[hidden]{display:none}.updb>div{flex:1 1 200px;display:flex;flex-direction:column;gap:2px}.updb small{color:var(--ink-dim);font-size:14px}.updb .btn{min-height:46px;font-size:17px}
 .pbar{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.fwrap{display:flex;flex-direction:column}.pbar .seg{font-size:16px;padding:6px 4px;letter-spacing:.02em}.pnav{display:flex;align-items:center;gap:10px}.pnav .btn{min-width:48px;min-height:48px;font-size:24px;padding:0}.pnav .btn:disabled{opacity:.3}.plb{flex:1;text-align:center;display:flex;flex-direction:column}.plb b{font-family:var(--f-display);font-size:26px;letter-spacing:.04em;color:var(--amber)}.plb small{color:var(--ink-dim);font-size:13px}.prng{display:flex;gap:10px;flex-wrap:wrap}.prng label{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-weight:600}.prng input{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--chalk);padding:0 10px;font:inherit}.pchips .seg{min-height:36px;font-size:15px;padding:2px 12px}.pall{margin:0}
 .fdet{border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1);padding:0 12px}
 .fdet>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none}
@@ -1816,7 +1817,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 <tr><td><b>Commandes vocales hors ligne</b></td><td>Activer la reconnaissance hors ligne et installer le pack de langue dans les réglages Android.</td></tr>
 <tr><td><b>Fermeture accidentelle</b></td><td>Menu → Continuer une partie : rien n’est perdu.</td></tr>
 <tr><td><b>Mettre à jour la version web</b></td><td>Fermer et rouvrir l’application : la nouvelle version se charge automatiquement.</td></tr>
-<tr><td><b>Mettre à jour l’.apk</b></td><td>Installer le nouveau fichier .apk par-dessus l’ancien.</td></tr>
+<tr><td><b>Mettre à jour l’.apk</b></td><td>Automatique : la nouvelle version se télécharge au démarrage et s’installe seule. État et recherche manuelle dans Paramètres. Un nouveau fichier .apk n’est nécessaire que si la partie Android change (micro, voix, icône…).</td></tr>
 <tr><td><b>Un record paraît faux</b></td><td>L’administrateur peut l’exclure depuis son détail (Statistiques → Club).</td></tr>
 </tbody></table>
 </details>
@@ -2000,6 +2001,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 <div class="sheet" id="sh-params" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="parT" style="max-width:640px">
     <div class="ph"><button class="x" data-go="menu" type="button" aria-label="Retour au menu">‹</button><h2 id="parT">Paramètres</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
+    <div class="updb" id="updBox" hidden><div><b id="updV"></b><small id="updS">Les mises à jour s’installent toutes seules.</small></div><button class="btn" id="updGo" type="button">Rechercher une mise à jour</button></div>
     <details class="fl acc" data-acc="aff"><summary><h3>Affichage</h3><span class="acs">Thème, tailles, animations</span></summary>
       <div class="skins" id="skins"></div>
       <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
@@ -8100,6 +8102,75 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     rbFirst=+b.dataset.rb;rbId++;
     $('#rbRes').textContent=S.seats[rbFirst]+' joue en premier.';renderRB();
   });
+  /* ---------- mise à jour automatique de l'application Android ----------
+     La compilation remplace le 0 par son numéro. La nouvelle version est téléchargée dans le stockage privé,
+     vérifiée (SHA-256), chargée, puis conservée seulement si elle a bien démarré. */
+  var APPV=0;
+  var UPD_URL='https://batflack46.github.io/SnookerWeb/app/',updBusy=false,updLast=0;
+  function updGet(){var u=null;try{u=JSON.parse(localStorage.getItem('snooker-upd')||'null');}catch(e){}return u&&typeof u==='object'?u:{dl:0,path:'',n:0,tr:0,d:''};}
+  function updSet(u){try{localStorage.setItem('snooker-upd',JSON.stringify(u));}catch(e){}}
+  function updOn(){return APPV>0&&isNativeCap()&&!!capPlugin('Filesystem')&&!!capPlugin('WebView');}
+  function updUi(msg){
+    var b=$('#updBox');if(!b)return;b.hidden=!updOn();if(b.hidden)return;
+    var u=updGet(),rd=u.dl>APPV;
+    $('#updV').textContent='Version installée : '+APPV;
+    if(msg!==undefined)$('#updS').textContent=msg;
+    else if(rd&&u.n>1)$('#updS').textContent='La version '+u.dl+' n’a pas démarré correctement : l’ancienne est conservée.';
+    else if(rd)$('#updS').textContent='Version '+u.dl+' prête : elle s’installe au prochain démarrage.';
+    $('#updGo').textContent=rd?'Installer maintenant':'Rechercher une mise à jour';
+  }
+  function updApply(){
+    var u=updGet();if(!(u.dl>APPV)||!u.path)return Promise.resolve(false);
+    return capPlugin('Filesystem').stat({path:'maj/'+u.dl+'/index.html',directory:'DATA'}).then(function(){
+      u.n=(u.n||0)+1;u.tr=u.dl;updSet(u);save();
+      return capPlugin('WebView').setServerBasePath({path:u.path});
+    }).then(function(){return true;}).catch(function(){u.dl=0;u.path='';u.tr=0;updSet(u);return false;});
+  }
+  function updCheck(man){
+    if(!updOn()||updBusy)return Promise.resolve();
+    updBusy=true;updLast=Date.now();if(man)updUi('Recherche…');
+    var info,fs=capPlugin('Filesystem');
+    return fetch(UPD_URL+'version.json?t='+Date.now(),{cache:'no-store'}).then(function(q){
+      if(q.status===404)return null;if(!q.ok)throw new Error('serveur '+q.status);return q.json();
+    }).then(function(j){
+      info=j;var u=updGet();
+      if(!j||!(+j.v>APPV)){updUi('Votre application est à jour.');return;}
+      if(u.dl===+j.v){updUi();return;}
+      if(man)updUi('Téléchargement de la version '+j.v+'…');
+      return fetch(UPD_URL+'snooker.html?v='+j.v,{cache:'no-store'}).then(function(q){if(!q.ok)throw new Error('serveur '+q.status);return q.arrayBuffer();}).then(function(buf){
+        return crypto.subtle.digest('SHA-256',buf).then(function(d){
+          var hx=Array.prototype.map.call(new Uint8Array(d),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+          if(hx!==String(j.sha256))throw new Error('fichier incomplet, nouvel essai plus tard');
+          return fs.writeFile({path:'maj/'+j.v+'/index.html',data:new TextDecoder().decode(buf),directory:'DATA',encoding:'utf8',recursive:true});
+        });
+      }).then(function(){return fs.getUri({path:'maj/'+j.v,directory:'DATA'});}).then(function(g){
+        updSet({dl:+j.v,path:decodeURIComponent(String(g.uri).replace(/^file:\/\//,'')),n:0,tr:0});updUi();
+        /* encore sur l'écran d'accueil : on installe tout de suite ; sinon on ne dérange pas la partie */
+        var sp=$('#splash');
+        if(!man&&sp&&!sp.hidden&&!sp.classList.contains('gone'))return updApply();
+        if(!man)toast('Mise à jour prête : elle s’installera au prochain démarrage.');
+      });
+    }).catch(function(e){updUi('Mise à jour impossible : '+(navigator.onLine===false||/failed to fetch|network/i.test(String(e&&e.message))?'pas de connexion internet':(e&&e.message)||'erreur')+'.');}).then(function(){updBusy=false;});
+  }
+  function updInit(){
+    updUi();if(!updOn())return;
+    var u=updGet();
+    if(u.tr===APPV){
+      /* cette page est la nouvelle version : après 3 s sans plantage, on la garde pour les prochains démarrages */
+      setTimeout(function(){
+        capPlugin('WebView').persistServerBasePath().then(function(){
+          updSet({dl:0,path:'',n:0,tr:0});updUi('Votre application est à jour.');toast('Application mise à jour (version '+APPV+').',4000);
+          var fs=capPlugin('Filesystem');
+          fs.readdir({path:'maj',directory:'DATA'}).then(function(l){(l.files||[]).forEach(function(f){var n=String(f.name||f);if(n!==String(APPV))fs.rmdir({path:'maj/'+n,directory:'DATA',recursive:true}).catch(function(){});});}).catch(function(){});
+        }).catch(function(){});
+      },3000);
+    }else if(u.dl>APPV&&(u.n||0)<2){updApply().then(function(ok){if(!ok)updCheck();});return;}
+    else updCheck();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-updLast>18e5)updCheck();});
+  }
+  $('#updGo').addEventListener('click',function(){
+    if(updGet().dl>APPV)updApply().then(function(ok){if(!ok)updUi('Fichier introuvable : relancez la recherche.');});else updCheck(true);
+  });
   $('#spStart').addEventListener('click',function(){
     var sp=$('#splash');sp.classList.add('gone');
     setTimeout(function(){sp.hidden=true;sp.style.display='none';},600);
@@ -8779,6 +8850,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   render();
   if(S.match.shoot&&F().ts){stopClock(F());save();}
   setCtx('main');goTo('menu');
+  try{updInit();}catch(e){}
   setInterval(function(){updateClock();soTick();},200);
   document.addEventListener('pointerdown',function(){if(so())ac();});
 })();
