@@ -8105,18 +8105,19 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   /* ---------- mise à jour automatique de l'application Android ----------
      La compilation remplace le 0 par son numéro. La nouvelle version est téléchargée dans le stockage privé,
      vérifiée (SHA-256), chargée, puis conservée seulement si elle a bien démarré. */
-  var APPV=57;
+  var APPV=58;
   var UPD_URL='https://batflack46.github.io/SnookerWeb/app/',updBusy=false,updLast=0;
+  function updN(v){return '1.0.'+v;}
   function updGet(){var u=null;try{u=JSON.parse(localStorage.getItem('snooker-upd')||'null');}catch(e){}return u&&typeof u==='object'?u:{dl:0,path:'',n:0,tr:0,d:''};}
   function updSet(u){try{localStorage.setItem('snooker-upd',JSON.stringify(u));}catch(e){}}
   function updOn(){return APPV>0&&isNativeCap()&&!!capPlugin('Filesystem')&&!!capPlugin('WebView');}
   function updUi(msg){
     var b=$('#updBox');if(!b)return;b.hidden=!updOn();if(b.hidden)return;
     var u=updGet(),rd=u.dl>APPV;
-    $('#updV').textContent='Version installée : '+APPV;
+    $('#updV').textContent='Version installée : '+updN(APPV);
     if(msg!==undefined)$('#updS').textContent=msg;
-    else if(rd&&u.n>1)$('#updS').textContent='La version '+u.dl+' n’a pas démarré correctement : l’ancienne est conservée.';
-    else if(rd)$('#updS').textContent='Version '+u.dl+' prête : elle s’installe au prochain démarrage.';
+    else if(rd&&u.n>1)$('#updS').textContent='La version '+updN(u.dl)+' n’a pas démarré correctement : l’ancienne est conservée.';
+    else if(rd)$('#updS').textContent='Version '+updN(u.dl)+' prête : elle s’installe au prochain démarrage.';
     $('#updGo').textContent=rd?'Installer maintenant':'Rechercher une mise à jour';
   }
   function updApply(){
@@ -8136,7 +8137,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       info=j;var u=updGet();
       if(!j||!(+j.v>APPV)){updUi('Votre application est à jour.');return;}
       if(u.dl===+j.v){updUi();return;}
-      if(man)updUi('Téléchargement de la version '+j.v+'…');
+      if(man)updUi('Téléchargement de la version '+updN(j.v)+'…');
       return fetch(UPD_URL+'snooker.html?v='+j.v,{cache:'no-store'}).then(function(q){if(!q.ok)throw new Error('serveur '+q.status);return q.arrayBuffer();}).then(function(buf){
         return crypto.subtle.digest('SHA-256',buf).then(function(d){
           var hx=Array.prototype.map.call(new Uint8Array(d),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
@@ -8159,7 +8160,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       /* cette page est la nouvelle version : après 3 s sans plantage, on la garde pour les prochains démarrages */
       setTimeout(function(){
         capPlugin('WebView').persistServerBasePath().then(function(){
-          updSet({dl:0,path:'',n:0,tr:0});updUi('Votre application est à jour.');toast('Application mise à jour (version '+APPV+').',4000);
+          updSet({dl:0,path:'',n:0,tr:0});updUi('Votre application est à jour.');toast('Application mise à jour (version '+updN(APPV)+').',4000);
           var fs=capPlugin('Filesystem');
           fs.readdir({path:'maj',directory:'DATA'}).then(function(l){(l.files||[]).forEach(function(f){var n=String(f.name||f);if(n!==String(APPV))fs.rmdir({path:'maj/'+n,directory:'DATA',recursive:true}).catch(function(){});});}).catch(function(){});
         }).catch(function(){});
