@@ -2801,6 +2801,10 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   }
   function standingText(){
     var fr=S.vLang==='fr',M=fr?'Monsieur ':'Mister ',a=wins(0),b=wins(1),dec=matchDecided();
+    if(dec===null&&endedFree()){
+      if(a===b)return fr?'La rencontre se termine à égalité, '+numSay(a)+' partout':'The match ends level, '+numSay(a)+' all';
+      dec=a>b?0:1;
+    }
     function fw(n){return (fr&&n===1?'une':numSay(n))+' frame'+(n>1?'s':'');}
     if(dec!==null)return M+S.seats[dec]+(fr?' remporte la rencontre, ':' wins the match, ')+fw(wins(dec))+(fr?' à ':' to ')+numSay(wins(1-dec));
     if(a===b)return fr?'Égalité, '+numSay(a)+' partout':'Frames level, '+numSay(a)+' all';
@@ -2986,10 +2990,10 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     snap();
     if(f.active!==null)endBreak(f);
     f.active=null;f.done=true;f.winner=endWin;
+    if(fin===true)f.end=true;else delete f.end;
     stopClock(f);
     save();
     scope=S.frames.length-1;
-    if(fin===true){announceFrame(f.winner);finishMatch();return;}
     closeSheets();render();
     showRecap();
     announceFrame(f.winner);
@@ -3025,7 +3029,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var need=Math.ceil(b/2);
     return wins(0)>=need?0:(wins(1)>=need?1:null);
   }
+  /* partie libre conclue par « Valider la frame et terminer la partie » : la dernière frame porte la marque end */
+  function endedFree(){var f=F();return !!(f&&f.done&&f.end&&!S.match.bestOf);}
+  function matchOver(){return matchDecided()!==null||endedFree();}
   function advance(){
+    if(endedFree()){showRecap();return;}
     if(matchDecided()!==null){openStats();return;}
     nextFrame();
   }
@@ -3549,7 +3557,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     $('#undoBtn').disabled=!hist.length;
     var allGone=!f.done&&f.reds===0&&!f.free&&f.clear>7;
     var eb=$('#endBtn');
-    eb.textContent=f.done?(matchDecided()!==null?'Nouvelle partie':'Frame suivante'):'Fin de la frame';
+    eb.textContent=f.done?(endedFree()?'Récapitulatif':matchDecided()!==null?'Nouvelle partie':'Frame suivante'):'Fin de la frame';
     eb.classList.toggle('ready',allGone||f.done);
     updateClock();
     renderAdjust();
@@ -3874,16 +3882,16 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     return {frames:frames,a:a,dur:dur,sc:sc,win:win,why:why};
   }
   function renderRecap(){
-    var dec=matchDecided(),multi=S.frames.filter(function(f){return f.done;}).length>1||dec!==null;
+    var over=matchOver(),multi=S.frames.filter(function(f){return f.done;}).length>1||over;
     var tabs=$('#rcTabs');tabs.textContent='';
     var nF=S.frames.length;
     var t1=h('button','seg'+(rcSel==='f'?' sel':''),'Frame '+nF);t1.type='button';t1.dataset.sel='f';tabs.appendChild(t1);
     if(multi||S.match.bestOf){var t2=h('button','seg'+(rcSel==='m'?' sel':''),'Rencontre');t2.type='button';t2.dataset.sel='m';tabs.appendChild(t2);}
     tabs.hidden=tabs.children.length<2;
     var D=rcData(rcSel),box=$('#rcCard');box.textContent='';
-    $('#rcT').textContent=rcSel==='m'?(dec!==null?'Rencontre terminée':'Rencontre en cours'):'Frame '+nF+' terminée';
+    $('#rcT').textContent=rcSel==='m'?(over?'Rencontre terminée':'Rencontre en cours'):'Frame '+nF+' terminée';
     var hd=h('div','rchd');
-    hd.appendChild(h('b','',rcSel==='m'?(dec!==null?'Résultat final':'Score de la rencontre'):('Frame '+nF+(S.match.bestOf?' · au meilleur de '+S.match.bestOf:''))));
+    hd.appendChild(h('b','',rcSel==='m'?(over?'Résultat final':'Score de la rencontre'):('Frame '+nF+(S.match.bestOf?' · au meilleur de '+S.match.bestOf:''))));
     hd.appendChild(h('small','','Durée '+fmt(D.dur)+' · '+new Date().toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})));
     box.appendChild(hd);
     var row=h('div','rcsc');
@@ -3901,6 +3909,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       var wb=h('b','',S.seats[D.win]);w.appendChild(document.createTextNode(rcSel==='m'?'Victoire de ':'Frame pour '));w.appendChild(wb);
       w.appendChild(document.createTextNode(rcSel==='m'?(' · '+wins(D.win)+' – '+wins(1-D.win)+' en frames'):(' · '+D.sc[D.win]+' – '+D.sc[1-D.win]+D.why)));
       box.appendChild(w);
+    }else if(rcSel==='m'&&over){
+      var we=h('div','rcwin');we.appendChild(h('b','','Égalité'));we.appendChild(document.createTextNode(' · '+wins(0)+' – '+wins(1)+' en frames'));box.appendChild(we);
     }
     var bk=h('div','rcbk');
     [0,1].forEach(function(i){
@@ -3928,11 +3938,11 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var ch=buildCharts(D.frames,S.seats);
     if(ch){box.appendChild(h('h3','',rcSel==='m'?'Avance au fil des frames':'Avance au fil de la frame'));box.appendChild(ch);}
     var cur=F();
-    $('#rcNext').textContent=dec!==null?'Terminer la rencontre':'Frame suivante';
+    $('#rcNext').textContent=over?'Enregistrer et revenir au menu':'Frame suivante';
     $('#rcNext').hidden=!cur.done;
   }
   function showRecap(){
-    rcSel=matchDecided()!==null?'m':'f';
+    rcSel=matchOver()?'m':'f';
     renderRecap();openSheet('#sh-recap');
   }
   /* image à partager, dessinée sur un canvas */
@@ -3945,8 +3955,8 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     x.textAlign='center';x.textBaseline='alphabetic';
     var FD='"Barlow Condensed","Arial Narrow",Arial,sans-serif';
     function rr(X,Y,w,hh,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+hh,r);x.arcTo(X+w,Y+hh,X,Y+hh,r);x.arcTo(X,Y+hh,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
-    var dec=matchDecided();
-    x.fillStyle=c1;x.font='700 34px '+FD;x.fillText((rcSel==='m'?(dec!==null?'RÉSULTAT FINAL':'SCORE DE LA RENCONTRE'):('FRAME '+S.frames.length+(S.match.bestOf?' · AU MEILLEUR DE '+S.match.bestOf:''))),W/2,92);
+    var dec=matchOver();
+    x.fillStyle=c1;x.font='700 34px '+FD;x.fillText((rcSel==='m'?(dec?'RÉSULTAT FINAL':'SCORE DE LA RENCONTRE'):('FRAME '+S.frames.length+(S.match.bestOf?' · AU MEILLEUR DE '+S.match.bestOf:''))),W/2,92);
     x.fillStyle=dim;x.font='500 28px Arial,sans-serif';x.fillText('Durée '+fmt(D.dur)+' · '+new Date().toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'}),W/2,140);
     /* scores */
     rr(50,175,W-100,300,36);x.fillStyle='rgba(255,255,255,.06)';x.fill();x.strokeStyle=line;x.lineWidth=3;x.stroke();
@@ -3962,6 +3972,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     x.fillStyle=dim;x.font='700 60px '+FD;x.fillText('–',W/2,350);
     x.font='500 26px Arial,sans-serif';x.fillText(rcSel==='m'?'frames':'points',W/2,395);
     if(D.win!==null){x.fillStyle=ink;x.font='500 32px Arial,sans-serif';x.fillText((rcSel==='m'?'Victoire de ':'Frame pour ')+S.seats[D.win]+(rcSel==='m'?' · '+wins(D.win)+' – '+wins(1-D.win)+' en frames':' · '+D.sc[D.win]+' – '+D.sc[1-D.win])+D.why,W/2,520);}
+    else if(rcSel==='m'&&dec){x.fillStyle=ink;x.font='500 32px Arial,sans-serif';x.fillText('Égalité · '+wins(0)+' – '+wins(1)+' en frames',W/2,520);}
     /* lignes de comparaison */
     var rows=[['Meilleur break',D.a[0].best,D.a[1].best],['Points',D.a[0].pts,D.a[1].pts],['Billes empochées',D.a[0].pot,D.a[1].pot],['Breaks 20+',D.a[0].b20,D.a[1].b20],['Fautes',D.a[0].fouls,D.a[1].fouls]];
     var y=590;
@@ -4012,7 +4023,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   $('#rcPX').addEventListener('click',function(){$('#rcPrev').hidden=true;});
   $('#rcDetail').addEventListener('click',function(){scope=rcSel==='m'?'total':S.frames.length-1;openStats();});
   $('#rcNext').addEventListener('click',function(){
-    if(matchDecided()!==null){finishMatch();return;}
+    if(matchOver()){finishMatch();return;}
     nextFrame();
   });
   $('#rcTabs').addEventListener('click',function(e){var b=e.target.closest('[data-sel]');if(!b)return;rcSel=b.dataset.sel;renderRecap();});
@@ -7190,7 +7201,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var eq=mqE(m.id);if(eq){eq.pz=0;eq.tc=1;eq.h=mqSig();}
     setCtx('game');save();closeSheets();render();mqKick(50);
     var f=F();
-    if(f.done&&matchDecided()===null)nextFrame();
+    if(f.done&&!matchOver())nextFrame();
     else if(f.done)showRecap();
     else if(pristine(f))openStart('frame');
   }
