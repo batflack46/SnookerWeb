@@ -757,6 +757,10 @@ html[data-nav=back] .sheet:not([hidden])>.panel{animation-name:pnBack}
 :root[data-tone=l] body.beta.mm .menu .mi[data-go=new]>svg{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
 #sh-end .sheetfoot{flex-direction:column;align-items:stretch}#sh-end .sheetfoot .btn{flex:none;width:100%}
 :root[data-tone=l] body.beta .sheetfoot{background:var(--bz-0)}
+.hasd{position:relative;overflow:visible!important}.ond{display:inline-block;width:11px;height:11px;border-radius:50%;background:#35c56b;flex:none}.hasd>.ond{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border:2px solid var(--bz-2);box-sizing:border-box}.uav.s>.ond{width:11px;height:11px}
+.onl{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font:600 13px var(--f-body);letter-spacing:0;text-transform:none;color:var(--win);vertical-align:middle}.onl::before{content:"";width:9px;height:9px;border-radius:50%;background:#35c56b}
+.vwb{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.vwl{display:flex;flex-wrap:wrap;gap:8px}.vwc{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--bz-line);background:var(--bz-2);font-size:14px}.vwc small{color:var(--ink-dim)}.vwc:not(.on) b{font-weight:500}
+#openStats{position:relative}.vwn{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:#35c56b;color:#04240f;font:800 12px/1 var(--f-body)}.vwn[hidden]{display:none}
 .trsyn{margin:0;font-size:14px;color:var(--ink-dim);display:flex;align-items:center;gap:8px}.trsyn::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink-dim)}.trsyn.ok::before{background:var(--win)}.trsyn.ko::before{background:var(--amber)}
 .pbar{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.fwrap{display:flex;flex-direction:column}.pbar .seg{font-size:16px;padding:6px 4px;letter-spacing:.02em}.pnav{display:flex;align-items:center;gap:10px}.pnav .btn{min-width:48px;min-height:48px;font-size:24px;padding:0}.pnav .btn:disabled{opacity:.3}.plb{flex:1;text-align:center;display:flex;flex-direction:column}.plb b{font-family:var(--f-display);font-size:26px;letter-spacing:.04em;color:var(--amber)}.plb small{color:var(--ink-dim);font-size:13px}.prng{display:flex;gap:10px;flex-wrap:wrap}.prng label{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-weight:600}.prng input{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--chalk);padding:0 10px;font:inherit}.pchips .seg{min-height:36px;font-size:15px;padding:2px 12px}.pall{margin:0}
 .fdet{border:1px solid var(--bz-line);border-radius:14px;background:var(--bz-1);padding:0 12px}
@@ -1305,7 +1309,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     <div class="r hr">
       <button class="btn ghost" id="openStats" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        Stats
+        Stats<i class="vwn" id="vwN" hidden></i>
       </button>
       <button class="btn ghost" id="voiceBtn" type="button" aria-label="Commentateur" aria-pressed="true">
         <svg id="vOn" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -1566,6 +1570,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     <div class="ph"><h2 id="stT">Statistiques</h2><button class="x" data-close type="button" aria-label="Fermer">×</button></div>
     <div class="scopes" id="scopes"></div>
     <p class="note" id="stNote"></p>
+    <div id="stView" hidden></div>
     <div class="stable" id="stable"></div>
     <div id="stChartBox"><h3>Évolution de l’écart</h3><div id="stChart"></div></div>
     <div><h3>Détail des breaks</h3><div id="stBreaks" style="margin-top:8px;display:flex;flex-direction:column;gap:10px"></div></div>
@@ -1797,6 +1802,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
 
 <details class="fl acc" data-gd="live"><summary><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><h3>Suivi en direct et spectateur</h3><span class="acs">Voir un match à distance</span></summary>
 <ul><li><b>Suivi en direct</b> (menu) : liste des matchs en cours du club, avec le symbole du type de partie. Toucher un match ouvre son suivi : score, break en cours, statistiques et courbe d’avance en temps réel, sans rien pouvoir modifier.</li>
+<li><b>Spectateurs :</b> les membres connectés qui regardent un match apparaissent sous le score du suivi, dans Stats sur l’appareil de jeu (pastille verte = nombre de spectateurs en ce moment) et dans le récapitulatif. Les spectateurs sans compte ne sont pas comptés. Pour ne pas apparaître : Paramètres → Affichage → <kbd>Me montrer en ligne</kbd>.</li>
 <li><b>Lien spectateur (sans compte) :</b> le bouton <kbd>Copier le lien spectateur</kbd> du suivi en direct crée un lien à partager ; il ouvre le suivi directement.</li></ul>
 </details>
 
@@ -2037,6 +2043,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     <details class="fl acc" data-acc="aff"><summary><h3>Affichage</h3><span class="acs">Thème, tailles, animations</span></summary>
       <div class="skins" id="skins"></div>
       <label class="tgl"><span>Garder l'écran allumé<small>Évite la mise en veille pendant la partie</small></span><input type="checkbox" data-tg="keepAwake"></label>
+      <label class="tgl"><span>Me montrer en ligne<small>Les membres du club voient une puce verte quand j’utilise l’application, et mon nom quand je regarde un match en direct</small></span><input type="checkbox" data-tg="presOn"></label>
       <label class="tgl"><span>Chiffres sur les billes<small>Affiche la valeur de chaque bille</small></span><input type="checkbox" data-tg="showNums"></label>
       <label class="tgl"><span>Photo de profil sur le tableau de score<small>Affiche la photo du joueur (si elle existe dans son profil) à côté de son nom</small></span><input type="checkbox" data-tg="showPhoto"></label>
       <label class="lab" for="tsz"><span>Taille des scores et des noms : <b id="tszVal">100</b> %</span><input type="range" id="tsz" min="100" max="180" step="10" value="100"></label>
@@ -2244,7 +2251,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   ];
   var S={players:['Joueur 1','Joueur 2'],seats:['Joueur 1','Joueur 2'],frames:[newFrame()],
     history:[],paused:[],match:{id:Date.now(),date:new Date().toISOString(),bestOf:0},
-    theme:'baize',vibrate:true,keepAwake:true,showNums:true,showPhoto:true,autoClock:true,sayPot:true,sayEnd:true,beeps:true,bpS:'classic',crowd:true,fxs:true,fxb:true,soT1:15,soT2:10,
+    theme:'baize',presOn:true,vibrate:true,keepAwake:true,showNums:true,showPhoto:true,autoClock:true,sayPot:true,sayEnd:true,beeps:true,bpS:'classic',crowd:true,fxs:true,fxb:true,soT1:15,soT2:10,
     voice:true,vLang:'en',vGender:'m',voiceName:'',vTone:100,vAcc:'',vRate:100,vAge:'adult',pocket:true,tsz:100,micOn:false,vOff:false,micLang:'auto',startReds:15,prof:{},sync:{on:false,live:true,acct:false,pid:'',key:'',club:'',dev:'',lm:0,lp:0,pushed:{},pp:{},dels:[],pdels:[],popt:[]}};
   var hist=[];
   var ACC={members:[],view:'in',okUid:null,pwM:null,pend:0};
@@ -2291,7 +2298,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     if(o.theme==='bordeaux')o.theme='rouge';
     if(!SKINS.some(function(k){return k.id===o.theme;}))o.theme='baize';
     if(typeof o.fx==='boolean'){if(typeof o.fxs!=='boolean')o.fxs=o.fx;if(typeof o.fxb!=='boolean')o.fxb=o.fx;}
-    ['vibrate','keepAwake','showNums','showPhoto','autoClock','sayPot','sayEnd','voice','beeps','crowd','fxs','fxb'].forEach(function(k){if(typeof o[k]!=='boolean')o[k]=true;});
+    ['presOn','vibrate','keepAwake','showNums','showPhoto','autoClock','sayPot','sayEnd','voice','beeps','crowd','fxs','fxb'].forEach(function(k){if(typeof o[k]!=='boolean')o[k]=true;});
     if(o.vLang!=='fr'&&o.vLang!=='en')o.vLang='en';
     if(o.vGender!=='m'&&o.vGender!=='f')o.vGender='m';
     if(typeof o.voiceName!=='string')o.voiceName='';
@@ -3827,6 +3834,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     wrap.hidden=false;box.appendChild(c);
   }
   function renderStats(){
+    vwStats();
     var sc=$('#scopes');sc.textContent='';
     S.frames.forEach(function(fr,k){
       var b=h('button','seg'+(scope===k?' sel':''),'Frame '+(k+1));b.type='button';b.dataset.scope=k;sc.appendChild(b);
@@ -3935,6 +3943,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       });
       box.appendChild(fl);
     }
+    if(rcSel==='m'){var vv=vwRows(S.match.id,true);if(vv.length)box.appendChild(h('p','note','Suivi en direct par '+vv.map(function(v){return mname(v.uid)!=='Membre'?mname(v.uid):v.n;}).join(', ')+'.'));}
     var ch=buildCharts(D.frames,S.seats);
     if(ch){box.appendChild(h('h3','',rcSel==='m'?'Avance au fil des frames':'Avance au fil de la frame'));box.appendChild(ch);}
     var cur=F();
@@ -4189,7 +4198,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     var m=memberByUid(u),nm=m?m.name:'?',ph=m?photoOfAcct(m):'';
     var e=h('span','uav'+(cls?' '+cls:''),ph?'':(String(nm).trim().charAt(0).toUpperCase()||'?'));
     if(ph)e.style.backgroundImage='url("'+ph+'")';
-    return e;
+    return prDot(e,u);
   }
   function msgUnread(){
     var a=acMe();if(!a||!socOk())return 0;
@@ -4275,7 +4284,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       body.appendChild(l);return;
     }
     if(mg.view==='thread'){
-      $('#msgT').textContent=mname(mg.peer);comp.hidden=false;
+      $('#msgT').textContent=mname(mg.peer);prHead();comp.hidden=false;
       var bx=h('div','mbox');
       var its=st.items.filter(function(i){return i.p===mg.peer&&!i.x;});
       if(!its.length)bx.appendChild(h('p','note','Aucun message. Écrivez le premier !'));
@@ -5791,6 +5800,102 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   window.addEventListener('online',function(){mq.bad=0;mqKick(300);});
   setTimeout(mqTick,1200);
 
+  /* ---------- membres en ligne et spectateurs des matchs en direct ----------
+     presence/{uid}_{appareil} : signe de vie toutes les 90 s tant que l'application est affichée (x = quitté)
+     lview/{rencontre}_{uid}   : qui a regardé la rencontre ; u = dernier instant */
+  var pr={last:0,on:{},key:'',poll:0,busy:false,vm:'',vr:[],vt:0,vw:0,vb:false};
+  function srvNow(){return Date.now()+mq.off;}
+  function prOk(){return !OVC&&!SPC&&socOk();}
+  function prPut(col,id,d,x,opt){
+    var a=acMe();
+    return fsFetch('/'+col+'/'+encodeURIComponent(id),Object.assign({method:'PATCH',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},u:{integerValue:String(srvNow())},x:{booleanValue:!!x},f:{stringValue:a.uid}}})},opt||{}));
+  }
+  function prBeat(off){
+    if(!prOk())return;
+    var a=acMe();
+    if(off){if(!pr.last)return;pr.last=0;}else{if(S.presOn===false||document.hidden)return;pr.last=Date.now();}
+    prPut('presence',a.uid+'_'+S.sync.dev,{},off,off?{keepalive:true}:null).catch(function(){});
+  }
+  function prIs(uid){return !!pr.on[uid];}
+  function prShown(){return !$('#sh-players').hidden||!$('#sh-msg').hidden;}
+  function prPoll(){
+    if(!prOk()||pr.busy)return;
+    pr.busy=true;pr.poll=Date.now();
+    fsQ('','presence',srvNow()-200000).then(function(rows){
+      var on={},me=acMe()&&acMe().uid;
+      rows.forEach(function(w){if(!w.x&&w.f)on[w.f]=1;});
+      if(me){if(S.presOn===false)delete on[me];else on[me]=1;}
+      var k=Object.keys(on).sort().join();pr.on=on;
+      if(k===pr.key)return;pr.key=k;
+      if(!$('#sh-players').hidden&&pe.idx===null&&!pe.mg)renderPlayersSheet();
+      if(!$('#sh-msg').hidden){if(mg.view==='thread')prHead();else msgRender(true);}
+    }).catch(function(){}).then(function(){pr.busy=false;});
+  }
+  function prDot(el,uid){if(uid&&prIs(uid)){var i=h('i','ond');i.title='En ligne';i.setAttribute('role','img');i.setAttribute('aria-label','En ligne');el.appendChild(i);el.classList.add('hasd');}return el;}
+  function prOfPlayer(n){
+    var u='';ACC.members.forEach(function(m){if(m.status==='active'&&m.player&&(m.player===n||alTarget(m.player)===n)&&(!u||prIs(m.uid)))u=m.uid;});
+    return u;
+  }
+  function prHead(){
+    var t=$('#msgT'),o=t.querySelector('.onl');if(o)o.remove();
+    if(mg.view==='thread'&&prIs(mg.peer))t.appendChild(h('span','onl','en ligne'));
+  }
+  /* rencontre que cet appareil regarde en direct */
+  function vwCur(){
+    if(document.hidden||!prOk())return null;
+    var dv=!$('#fw').hidden?fwDev:(!$('#sh-live').hidden?lvSel:null);if(!dv)return null;
+    var o=null;liveDocs.forEach(function(w){if(w.d&&!w.x&&String(w.d.dev)===String(dv)&&w.d.mi)o=w.d;});
+    return o&&Date.now()?String(o.mi):null;
+  }
+  function vwMine(){return prOk()&&matchActive()&&mctx==='game'&&S.sync.live?String(S.match.id):null;}
+  function vwPoll(id){
+    if(pr.vb)return;pr.vb=true;pr.vt=Date.now();
+    if(pr.vm!==id){pr.vm=id;pr.vr=[];}
+    fsQ('','lview',Math.max(0,(+id||0)-6e5)).then(function(rows){
+      if(pr.vm!==id)return;
+      pr.vr=rows.filter(function(w){return w.d&&String(w.d.m)===id;}).map(function(w){return {uid:w.f,n:String(w.d.n||'Membre').slice(0,40),u:w.u};}).sort(function(a,b){return b.u-a.u;});
+      vwUi();if(!$('#sh-live').hidden&&lvSel)renderLive();
+      if(!$('#sh-stats').hidden)vwStats();
+    }).catch(function(){}).then(function(){pr.vb=false;});
+  }
+  function vwRows(id,mine){
+    if(pr.vm!==String(id))return [];
+    var a=acMe(),me=a&&a.uid;return pr.vr.filter(function(v){return !mine||v.uid!==me;});
+  }
+  function vwNow(v){return srvNow()-v.u<100000;}
+  function vwBox(L){
+    var a=acMe(),me=a&&a.uid,n=L.filter(vwNow).length,box=h('div','vwb');
+    box.appendChild(h('h3','','Spectateurs'+(n?' · '+n+' en ce moment':'')));
+    var w=h('div','vwl');
+    L.forEach(function(v){
+      var on=vwNow(v),c=h('span','vwc'+(on?' on':''));
+      if(on)c.appendChild(h('i','ond'));
+      c.appendChild(h('b','',v.uid===me?'Vous':mname(v.uid)!=='Membre'?mname(v.uid):v.n));
+      if(!on)c.appendChild(h('small','',relTime(v.u-mq.off)));
+      w.appendChild(c);
+    });
+    box.appendChild(w);return box;
+  }
+  function vwStats(){var b=$('#stView');b.textContent='';var L=vwRows(S.match.id,true);b.hidden=!L.length;if(L.length)b.appendChild(vwBox(L));}
+  function vwUi(){
+    var n=vwRows(S.match.id,true).filter(vwNow).length,b=$('#vwN');
+    b.hidden=!n;b.textContent=n;b.title=plural(n,'spectateur','spectateurs');
+  }
+  function prTick(){
+    if(!prOk()||document.hidden)return;
+    var now=Date.now(),a=acMe();
+    if(S.presOn!==false&&now-pr.last>90000)prBeat();
+    if(prShown()&&now-pr.poll>30000)prPoll();
+    var c=vwCur(),m=vwMine();
+    if(c&&S.presOn!==false&&(now-pr.vw>45000||pr.vwm!==c)){pr.vw=now;pr.vwm=c;prPut('lview',c+'_'+a.uid,{m:c,n:a.name||''},false).then(function(){vwPoll(c);}).catch(function(){});}
+    var id=c||m;if(id&&(pr.vm!==id||now-pr.vt>(c?25000:40000)))vwPoll(id);
+    vwUi();
+  }
+  setInterval(prTick,3000);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)prBeat(true);else prTick();});
+  document.addEventListener('change',function(e){if(e.target&&e.target.dataset&&e.target.dataset.tg==='presOn')setTimeout(function(){prBeat(S.presOn===false);},50);});
+
   /* ---------- synchronisation entre tablettes (Firestore, API REST, sans bibliothèque) ---------- */
   var syBusy=false,syTimer=null,liveT=null,liveLast=0,liveWas=false,liveDocs=[],liveErr='';
   function syOk(){var y=S.sync;return !!(y&&y.on&&y.pid&&y.key&&y.club&&y.club.length>=8&&(!y.acct||acActive()));}
@@ -5919,7 +6024,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   }
   function livePayload(){
     var f=F();
-    return {dev:lvDev(),seats:S.seats.slice(),sc:f.score.slice(),w:[wins(0),wins(1)],act:f.active,brk:f.brk?f.brk.p:0,fr:S.frames.length,bo:S.match.bestOf||0,so:!!S.match.shoot,reds:f.reds,sr:(S.frames[0]?redsStart(S.frames[0]):0),lg:(f.log||[]).slice(-140).map(function(e){return e[0]-e[1];}),rem:remaining(f),el:elapsed(f),run:!!f.ts,ap:liveAp,st:liveStats(),fl:[0,1].map(function(i){try{return flagOf((profOf(S.seats[i])||{}).nat)||'';}catch(e){return '';}}),bc:(function(){var c=[0,0,0,0,0,0,0,0];try{(f.brk.seq||[]).forEach(function(v){if(v>=1&&v<=7)c[v]++;});}catch(e){}return c.slice(1);})(),t:Date.now()};
+    return {dev:lvDev(),mi:S.match.id,seats:S.seats.slice(),sc:f.score.slice(),w:[wins(0),wins(1)],act:f.active,brk:f.brk?f.brk.p:0,fr:S.frames.length,bo:S.match.bestOf||0,so:!!S.match.shoot,reds:f.reds,sr:(S.frames[0]?redsStart(S.frames[0]):0),lg:(f.log||[]).slice(-140).map(function(e){return e[0]-e[1];}),rem:remaining(f),el:elapsed(f),run:!!f.ts,ap:liveAp,st:liveStats(),fl:[0,1].map(function(i){try{return flagOf((profOf(S.seats[i])||{}).nat)||'';}catch(e){return '';}}),bc:(function(){var c=[0,0,0,0,0,0,0,0];try{(f.brk.seq||[]).forEach(function(v){if(v>=1&&v<=7)c[v]++;});}catch(e){}return c.slice(1);})(),t:Date.now()};
   }
   function liveSoon(){if(OVC||SPC)return;
     if(!syOk()||!S.sync.live||liveT)return;
@@ -5990,6 +6095,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     bt.appendChild(b1);
     if(twCh()){var b2=h('button','btn primary lvtw','▶ Live streaming');b2.type='button';b2.style.flex='1';bt.appendChild(b2);}
     b.appendChild(bt);
+    if(!SPC&&d.mi){var VL=vwRows(d.mi);if(VL.length)b.appendChild(vwBox(VL));}
     if(d.lg&&d.lg.length>1){
       var cvx=buildChart([{log:d.lg.map(function(v){return [v,0];})}],d.seats);
       if(cvx){b.appendChild(h('h3','','Avance au fil de la frame'));b.appendChild(cvx);}
@@ -6602,6 +6708,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         var p=profOf(n)||{},li=h('li');li.dataset.k=k;
         var av=h('span','pav',p.photo?'':n.charAt(0).toUpperCase());
         if(p.photo)av.style.backgroundImage='url("'+p.photo+'")';
+        prDot(av,prOfPlayer(n));
         li.appendChild(av);
         var t=h('span','pt');
         var nb=h('b','',n);var vc=vchk(n);if(vc)nb.appendChild(vc);t.appendChild(nb);
