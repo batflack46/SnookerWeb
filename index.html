@@ -236,6 +236,52 @@ html.ov,body.ov{background:transparent!important;background-image:none!important
 .ovb.ctr{grid-column:1/-1;justify-content:center;gap:1.6em;font-size:.8em}
 .ovd{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;font-size:.8em;line-height:1.15em;text-align:center;color:#fff;font-weight:800;border:1px solid rgba(0,0,0,.35)}
 .ovbk{font-weight:800;margin-left:.3em}
+.ovfr i{font-style:normal}
+/* style 2 : bleu marine, cadres de score blancs, filet rouge */
+.ovw.s2{font-family:Arial,Helvetica,sans-serif}
+.s2 .ovr1{grid-template-columns:minmax(0,1fr) 2.5em auto 2.5em minmax(0,1fr);height:1.85em;line-height:1.6em;text-transform:none;padding:.12em 0;box-sizing:border-box;border-bottom:.11em solid #e23b3b;background:radial-gradient(60% 160% at 12% 120%,rgba(46,98,190,.55),transparent 60%),radial-gradient(50% 180% at 86% -40%,rgba(46,98,190,.5),transparent 60%),repeating-linear-gradient(118deg,transparent 0 3.4em,rgba(226,59,59,.2) 3.4em 3.55em,transparent 3.55em 7em),#0b1c56}
+.s2 .ovnm,.s2 .ovnm.on{background:none;color:#fff;justify-content:center;position:relative;letter-spacing:0;padding:0 1.1em}
+.s2 .ovnx{overflow:hidden;text-overflow:ellipsis}
+.s2 .ovfl{font-size:.7em}
+.s2 .ovt{position:absolute;top:0;bottom:0;margin:0!important;padding:0!important;width:.55em;font-size:1em;color:transparent}
+.s2 .ovt::before{content:"";position:absolute;top:50%;transform:translateY(-50%);border:.32em solid transparent}
+.s2 .ovnm .ovt{left:0}.s2 .ovnm.r .ovt{left:auto;right:0}
+.s2 .ovnm .ovt::before{left:0;border-left:.5em solid #ff5a50;border-right:0}
+.s2 .ovnm.r .ovt::before{right:0;border-right:.5em solid #ff5a50;border-left:0}
+.s2 .ovsc{background:#f4f4f1;color:#14193a;font-weight:700}
+.s2 .ovfr{background:none;color:#ffe03a;font-weight:700;padding:0 .55em}
+.s2 .ovfr small{color:#fff;font-size:.95em;opacity:1;margin:0 .3em;font-weight:700}
+.s2 .ovr2{margin-top:0;height:1.3em}
+.s2 .ovb,.s2 .ovb.nfo{background:rgba(8,19,60,.93);color:#fff}
+.s2 .ovb.nfo b,.s2 .ovbk{color:#ffe03a}
+/* style 3 : bande transparente sur toute la largeur, scores en biseau */
+#ovWrap.s3{width:100vw;max-width:none}
+.ovw.s3{font-family:Arial,Helvetica,sans-serif;filter:none}
+.s3 .ovr1{grid-template-columns:minmax(0,1fr) 3em auto 3em minmax(0,1fr);height:1.8em;line-height:1.5em;padding:.15em 0;box-sizing:border-box;text-transform:none;font-weight:400;background:rgba(14,14,16,.82)}
+.s3 .ovnm,.s3 .ovnm.on{background:none;color:#fff;letter-spacing:0;gap:.6em;padding:0 .35em}
+.s3 .ovnm{justify-content:flex-end}.s3 .ovnm.r{justify-content:flex-start}
+.s3 .ovnm .ovnx{order:1;font-size:.94em;overflow:hidden;text-overflow:ellipsis}.s3 .ovnm .ovfl{order:2}.s3 .ovnm .ovt{order:3}
+.s3 .ovnm.r .ovt{order:1}.s3 .ovnm.r .ovfl{order:2}.s3 .ovnm.r .ovnx{order:3}
+.s3 .ovnx b{font-weight:700}
+.s3 .ovfl{flex:none;display:inline-flex;align-items:center;font-size:.95em}.s3 .ovfl:empty{display:none}
+.s3 .ovfl img{display:block;height:.88em;width:1.32em;object-fit:cover}
+.s3 .ovt{flex:none;margin:0!important;padding:0!important;width:.5em;height:.7em;font-size:1em;color:transparent;overflow:hidden;background:#2f7bff}
+.s3 .ovnm .ovt{clip-path:polygon(100% 0,100% 100%,0 50%)}.s3 .ovnm.r .ovt{clip-path:polygon(0 0,100% 50%,0 100%)}
+.s3 .ovsc{background:#f6f5ee;color:#1a1a1a;font-weight:400;border-radius:.12em;clip-path:polygon(0 0,100% 0,calc(100% - .52em) 100%,0 100%);padding-right:.45em}
+.s3 .ovsc.r{clip-path:polygon(0 0,100% 0,100% 100%,.52em 100%);padding:0 0 0 .45em}
+.s3 .ovfr{background:#0d57e0;margin:0 -.42em;padding:0 1em;clip-path:polygon(.52em 0,calc(100% - .52em) 0,100% 100%,0 100%);font-weight:400}
+.s3 .ovfr small{font-size:.72em;margin:0 .6em;font-weight:400;opacity:1;vertical-align:.08em}
+.s3 .ovr2{margin-top:0;height:1.3em;background:rgba(14,14,16,.82);border-top:1px solid rgba(255,255,255,.14)}
+.s3 .ovb,.s3 .ovb.nfo{background:none;color:#fff;font-weight:400}
+.s3 .ovb{justify-content:flex-end;padding:0 2em}.s3 .ovb.r{justify-content:flex-start}.s3 .ovb.ctr{justify-content:center}
+.s3 .ovb.nfo b{color:#7fb0ff}.s3 .ovbk{font-weight:700}
+.s2 .ovd,.s3 .ovd{border-color:rgba(255,255,255,.65)}
+/* choix du style, avec aperçu */
+.ovpb{display:flex;flex-direction:column;gap:8px;margin:12px 0}.ovpks{display:grid;gap:10px}
+.ovpk{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--bz-line);background:var(--bz-2);color:var(--ink);text-align:left;font:inherit}
+.ovpk.sel{border-color:var(--amber)}.ovpk>b{font-size:15px;padding:0 4px}
+.ovpv{display:block;container-type:inline-size;border-radius:8px;overflow:hidden;padding:22px 0 10px;background:linear-gradient(#2f8a38,#1d6a2a 55%,#4a1712 56%,#2a0d0a)}
+.ovpv .ovw{width:97%;margin:0 auto;font-size:max(11px,2.9cqw)}.ovpv .ovw.s3{width:100%}
 #fw{position:fixed;inset:0;z-index:260;background:var(--bz-0,#06150e);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 2vw;gap:2vh}
 #fw[hidden]{display:none}
 #fwX{position:absolute;top:10px;right:14px;height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font:700 18px var(--f-display,sans-serif);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
@@ -1400,15 +1446,15 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   </div>
 </div>
 
-<div id="ov" class="off"><div id="ovWrap">
+<div id="ov" class="off"><div id="ovWrap" class="ovw">
   <div class="ovr1">
-    <div class="ovnm" id="ovn0"><span class="ovfl" id="ovf0"></span><span class="ovnx" id="ovx0"></span><span class="ovt" id="ovt0">◀</span></div>
-    <div class="ovsc" id="ovs0">0</div>
-    <div class="ovfr" id="ovfr">0 <small>-</small> 0</div>
-    <div class="ovsc" id="ovs1">0</div>
-    <div class="ovnm r" id="ovn1"><span class="ovt" id="ovt1">▶</span><span class="ovnx" id="ovx1"></span><span class="ovfl" id="ovf1"></span></div>
+    <div class="ovnm" data-o="n0"><span class="ovfl" data-o="f0"></span><span class="ovnx" data-o="x0"></span><span class="ovt">◀</span></div>
+    <div class="ovsc" data-o="s0">0</div>
+    <div class="ovfr" data-o="fr">0 <small>-</small> 0</div>
+    <div class="ovsc r" data-o="s1">0</div>
+    <div class="ovnm r" data-o="n1"><span class="ovt">▶</span><span class="ovnx" data-o="x1"></span><span class="ovfl" data-o="f1"></span></div>
   </div>
-  <div class="ovr2"><div class="ovb hid" id="ovb0"></div><div class="ovb hid r" id="ovb1"></div></div>
+  <div class="ovr2"><div class="ovb hid" data-o="b0"></div><div class="ovb hid r" data-o="b1"></div></div>
 </div></div>
 <div id="fw" hidden>
   <button id="fwV" type="button" hidden>Score seul</button>
@@ -2119,6 +2165,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
         <label class="full">Code du club (au moins 8 caractères, à garder secret)<input id="syClub" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="40"></label>
         <label class="full">Code d’invitation d’un autre joueur<input id="syInvite" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Collez ici le code du club reçu (ex. BCFsnooker)"></label>
       </div>
+      <div class="ovpb"><b>Style du bandeau de streaming</b><div id="ovPick" class="ovpks"></div></div>
       <div class="row">
         <button class="btn" id="syPaste" type="button">Appliquer le code reçu</button>
         <button class="btn" id="syCopy" type="button">Copier mon code d’invitation</button>
@@ -2128,7 +2175,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       </div>
       <label class="full">Chaîne Twitch (vidéo du live dans « Suivi en direct »)<input id="syTw" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="batflack46"></label>
       <label class="full">Adresse web de l’application (pour le bandeau de streaming)<input id="syWeb" type="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://batflack46.github.io/SnookerWeb/"></label>
-      <p class="note">Bandeau de score façon télé pour un live (Streamlabs, OBS…) : collez le lien copié comme « page web / URL » dans votre logiciel de streaming. Ne le publiez pas : il contient l’accès à votre club.</p>
+      <p class="note">Bandeau de score façon télé pour un live (Streamlabs, OBS…) : collez le lien copié comme « page web / URL » dans votre logiciel de streaming. Le style choisi est inscrit dans le lien : après un changement de style, copiez de nouveau le lien. Ne le publiez pas : il contient l’accès à votre club.</p>
       <p class="note" id="syStat"></p>
     </details>
     <details class="fl acc" data-acc="data"><summary><h3>Données</h3><span class="acs">Sauvegarde et historique</span></summary>
@@ -6117,6 +6164,57 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
   /* bandeau de streaming */
   var ovSeen={t:0,at:0};
   var OVCOL={1:'#d62b2b',2:'#f2d11c',3:'#1c8a3c',4:'#7a4a1c',5:'#1f55d8',6:'#ef6fa8',7:'#111'};
+  var OVST=[[1,'Classique'],[2,'Télé bleu marine'],[3,'Télé transparent']];
+  /* drapeau rectangulaire (style 3) ; si l'image ne charge pas, le drapeau emoji reste affiché */
+  function ovFlag(el,fl,img){
+    fl=fl||'';if(el._fl===fl+img)return;el._fl=fl+img;el.textContent=fl;
+    var c=Array.from(fl).map(function(x){var p=x.codePointAt(0)-127397;return p>=65&&p<=90?String.fromCharCode(p):'';}).join('').toLowerCase();
+    if(!img||c.length!==2)return;
+    var im=new Image();im.alt='';im.onload=function(){if(el._fl===fl+img){el.textContent='';el.appendChild(im);}};
+    im.src='https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/'+c+'.svg';
+  }
+  function ovPaint(root,d,el,st){
+    function q(k){return root.querySelector('[data-o="'+k+'"]');}
+    st=st===2||st===3?st:1;
+    root.classList.toggle('s2',st===2);root.classList.toggle('s3',st===3);
+    [0,1].forEach(function(i){
+      var x=q('x'+i),n=String(d.seats[i]),k=n.lastIndexOf(' ');
+      x.textContent='';
+      if(st===3&&k>0){x.appendChild(document.createTextNode(n.slice(0,k+1)));x.appendChild(h('b','',n.slice(k+1)));}
+      else if(st===3)x.appendChild(h('b','',n));else x.textContent=n;
+      ovFlag(q('f'+i),d.fl&&d.fl[i],st===3);
+      q('s'+i).textContent=d.sc[i];
+      q('n'+i).classList.toggle('on',d.act===i);
+    });
+    q('fr').innerHTML='<i>'+(+d.w[0]||0)+'</i> <small>'+(d.bo?'('+(+d.bo)+')':'-')+'</small> <i>'+(+d.w[1]||0)+'</i>';
+    var act=(d.act===0||d.act===1)?d.act:0,oth=1-act;
+    var bA=q('b'+act),bO=q('b'+oth),b0=q('b0'),b1=q('b1');
+    var nfo='<span>⏱ <b>'+fmt(el)+'</b></span><span>Écart <b>'+Math.abs(d.sc[0]-d.sc[1])+'</b></span>'+(d.rem!=null?'<span>Reste <b>'+(+d.rem||0)+'</b></span>':'');
+    if(d.brk>0&&d.act!=null){
+      /* break en cours : sous le joueur à la table, billes rouges / couleurs empochées */
+      b1.style.display='';
+      bA.className='ovb brk'+(act===1?' r':'');bA.textContent='';
+      var bc=d.bc||[];
+      for(var v=1;v<=7;v++){var n=bc[v-1]||0;if(!n)continue;var o=document.createElement('span');o.className='ovd';o.style.background=OVCOL[v];o.textContent=n;bA.appendChild(o);}
+      var t=document.createElement('span');t.className='ovbk';t.textContent='Break '+d.brk;bA.appendChild(t);
+      bO.className='ovb nfo'+(oth===1?' r':'');bO.innerHTML=nfo;
+    }else{
+      /* pas de break : infos centrées sur toute la largeur */
+      b0.className='ovb nfo ctr';b0.innerHTML=nfo;
+      b1.className='ovb hid';b1.textContent='';b1.style.display='none';
+    }
+  }
+  function ovPick(){
+    var box=$('#ovPick');if(!box)return;box.textContent='';
+    var cur=S.sync.ovs||1,ch='\uD83C\uDDE8\uD83C\uDDED';
+    OVST.forEach(function(t){
+      var b=h('button','ovpk'+(cur===t[0]?' sel':''));b.type='button';b.dataset.ovs=t[0];b.setAttribute('aria-pressed',cur===t[0]?'true':'false');
+      var pv=h('span','ovpv'),w=$('#ovWrap').cloneNode(true);w.removeAttribute('id');
+      w.querySelectorAll('[data-o^=f]').forEach(function(e){if(e.dataset.o!=='fr')e.textContent='';});
+      pv.appendChild(w);b.appendChild(pv);b.appendChild(h('b','',t[1]));box.appendChild(b);
+      ovPaint(w,{seats:['Bat','Alex'],fl:[ch,ch],sc:[41,45],w:[2,1],bo:5,act:1,brk:24,bc:[3,0,0,0,0,0,3],rem:51},754000,t[0]);
+    });
+  }
   function ovTick(){
     fsSince('live',Date.now()-150000).then(function(rows){
       var best=null;
@@ -6129,29 +6227,7 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
       if(!best){ov.classList.add('off');return;}
       var d=best.d;ov.classList.remove('off');
       if(ovSeen.t!==d.t){ovSeen.t=d.t;ovSeen.at=Date.now();}
-      [0,1].forEach(function(i){
-        $('#ovx'+i).textContent=d.seats[i];$('#ovf'+i).textContent=(d.fl&&d.fl[i])||'';
-        $('#ovs'+i).textContent=d.sc[i];
-        $('#ovn'+i).classList.toggle('on',d.act===i);
-      });
-      $('#ovfr').innerHTML=d.w[0]+' <small>'+(d.bo?'('+d.bo+')':'-')+'</small> '+d.w[1];
-      var act=(d.act===0||d.act===1)?d.act:0,oth=1-act;
-      var bA=$('#ovb'+act),bO=$('#ovb'+oth),b0=$('#ovb0'),b1=$('#ovb1');
-      var el=(d.el||0)+(d.run?Math.max(0,Date.now()-ovSeen.at):0);
-      var nfo='<span>⏱ <b>'+fmt(el)+'</b></span><span>Écart <b>'+Math.abs(d.sc[0]-d.sc[1])+'</b></span>'+(d.rem!=null?'<span>Reste <b>'+d.rem+'</b></span>':'');
-      if(d.brk>0&&d.act!=null){
-        /* break en cours : sous le joueur à la table, billes rouges / couleurs empochées */
-        bA.className='ovb'+(act===1?' r':'');bA.textContent='';
-        var bc=d.bc||[];
-        for(var v=1;v<=7;v++){var n=bc[v-1]||0;if(!n)continue;var o=document.createElement('span');o.className='ovd';o.style.background=OVCOL[v];o.textContent=n;bA.appendChild(o);}
-        var t=document.createElement('span');t.className='ovbk';t.textContent='Break '+d.brk;bA.appendChild(t);
-        bO.className='ovb nfo'+(oth===1?' r':'');bO.innerHTML=nfo;
-      }else{
-        /* pas de break : infos centrées sur toute la largeur */
-        b0.className='ovb nfo ctr';b0.innerHTML=nfo;
-        b1.className='ovb hid';b1.textContent='';b1.style.display='none';
-      }
-      if(d.brk>0&&d.act!=null){b1.style.display='';}
+      ovPaint($('#ovWrap'),d,(d.el||0)+(d.run?Math.max(0,Date.now()-ovSeen.at):0),OVC.s);
     }).catch(function(){});
   }
   if(OVC){
@@ -6379,12 +6455,14 @@ button.btn.danger{background:color-mix(in srgb,var(--loss) 22%,var(--bz-2));bord
     w.value=wu||(loc?(location.origin+location.pathname):DEF);
     w.addEventListener('change',function(){S.sync.webUrl=w.value.trim();save();});
   })();
+  $('#ovPick').addEventListener('click',function(e){var b=e.target.closest('[data-ovs]');if(!b)return;S.sync.ovs=+b.dataset.ovs;save();ovPick();toast('Style choisi. Copiez le lien du bandeau et remplacez l’ancien dans votre logiciel de streaming.',5000);});
+  ovPick();
   $('#syOv').addEventListener('click',function(){
     syRead();var y=S.sync,base=($('#syWeb').value||'').trim().split('#')[0];
     if(!y.pid||!y.key||!y.club){toast('Renseignez d’abord le projet, la clé et le code du club.');return;}
     if(!/^https?:\/\//.test(base)){toast('Indiquez l’adresse web de l’application (celle de GitHub Pages) juste en dessous.');return;}
     S.sync.webUrl=base;save();
-    var link=base+'#ov='+btoa(encodeURIComponent(JSON.stringify({pid:y.pid,key:y.key,club:y.club})));
+    var link=base+'#ov='+btoa(encodeURIComponent(JSON.stringify(Object.assign({pid:y.pid,key:y.key,club:y.club},y.ovs>1?{s:y.ovs}:{}))));
     try{navigator.clipboard.writeText(link).then(function(){toast('Lien du bandeau copié : collez-le dans votre logiciel de streaming.');},function(){$('#syInvite').value=link;toast('Copiez le lien affiché dans le champ.');});}
     catch(e){$('#syInvite').value=link;toast('Copiez le lien affiché dans le champ.');}
   });
